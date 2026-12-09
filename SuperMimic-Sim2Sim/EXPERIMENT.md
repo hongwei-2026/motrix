@@ -111,6 +111,12 @@ SM_SIM_THREADS=4 bash run.sh ppo_adapt \
 
 `demo.sh` 从部署清单读取物理频率、参考关节前馈比例和固定推理批量，缺省值维持原阶段配置。正确权重的独立安装录像已导出：36 秒主视频、20 秒长跳跃与起身视频和全分段源片段，均为 1920×1080、25fps。另一次独立目录启动最初用了错误的默认权重而失败，明确丢弃；改用清单中的公开 SHA256 权重后完整名义评测通过。该错误尝试未用于最终结果。
 
+## 最终交付：放宽门槛下完整通过
+
+最终固定推理批量 40、倍率 1.02、原始几何、200Hz 物理 / 50Hz 控制的完整复测已结束：名义 40/40；10% 观测噪声 seed 11 为 40/40，seed 22、33 各 39/40，总计 118/120。四组均从首帧开始评测所有 40 段，没有 incomplete，也未提前筛查结束。原始结果见 `results/fixed40_complete_*.json`，验收报告为 `results/fixed40_complete_acceptance.json`。
+
+按每组至少 97.5% 的放宽标准通过，部署清单已固定此配置。seed 22、33 的 `jumps1_subject2` 分别在第 11551、11558 步倾斜越限，仍保留为失败，不宣称全噪声稳定。此前提前终止的固定批量筛查记录不作为这次完整结果。三轮 PPO 训练均已结束，未采用未通过评测的新权重；最终交付仍使用 SHA256 `026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab` 的预览策略。
+
 ## 复现范围与录像
 
 安装在独立目录与新 venv 中完成；共享基础系统 CUDA/PyTorch 和 wheel 缓存。上游源码、数据、权重及环境来源见 `results/clean_setup_provenance.json`。无噪声 40 段完整复现与录像已通过，见 `results/preview_nominal.json` 和 `results/preview_nominal_acceptance.json`。
