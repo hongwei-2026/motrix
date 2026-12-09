@@ -56,6 +56,7 @@ def main():
                 result.get("collision_geometry", "original"),
                 result.get("floor_gain"),
                 result.get("physics_hz", 200),
+                result.get("reference_joint_blend", 0.0),
             )
         )
         reports.append(

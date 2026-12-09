@@ -62,6 +62,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--checkpoints", nargs="+", type=Path, required=True)
     p.add_argument("--gains", nargs="+", type=float, default=[1.0])
+    p.add_argument("--reference-joint-blends", nargs="+", type=float, default=[0.0])
     p.add_argument(
         "--floor-gain",
         type=float,
@@ -97,6 +98,8 @@ def main():
         p.error("start-fraction must be in [0,1), noise-scale must be nonnegative")
     if any(not 0 < g < 2 for g in a.gains):
         p.error("gains must be in (0,2)")
+    if any(not 0 <= b <= 1 for b in a.reference_joint_blends):
+        p.error("reference-joint-blends must be in [0,1]")
     if a.physics_hz < 50 or a.physics_hz % 50:
         p.error("physics-hz must be a positive multiple of 50")
     torch.set_num_threads(8)
@@ -121,15 +124,19 @@ def main():
     if len(set(seeds)) != len(seeds):
         p.error("Duplicate repetition seeds")
     cohorts = [
-        (path, gain, seed)
+        (path, gain, blend, seed)
         for path in a.checkpoints
         for gain in a.gains
+        for blend in a.reference_joint_blends
         for seed in seeds
     ]
     ids = torch.tensor(selected * len(cohorts), device="cuda")
-    gains = torch.tensor([g for _, g, _ in cohorts], device="cuda").repeat_interleave(
-        width
-    )
+    gains = torch.tensor(
+        [g for _, g, _, _ in cohorts], device="cuda"
+    ).repeat_interleave(width)
+    blends = torch.tensor(
+        [b for _, _, b, _ in cohorts], device="cuda"
+    ).repeat_interleave(width)
     scene = Path(
         "tasks/g1_super_mimic/src/unisupermimic_g1/assets/robots/g1/scene_supermimic.xml"
     ).resolve()
@@ -152,13 +159,14 @@ def main():
         gains[:, None],
         floor_gain=a.floor_gain,
         physics_hz=a.physics_hz,
+        reference_joint_blend=blends[:, None],
     )
     offsets = ((mdp.motion.clip_len[ids] - 2) * a.start_fraction).long()
     env.initial_frames += offsets
     env.initialize()
     current = env.record()
     runners = []
-    group_width = width * len(a.gains) * len(seeds)
+    group_width = width * len(a.gains) * len(a.reference_joint_blends) * len(seeds)
     for path in a.checkpoints:
         saved = torch.load(path, map_location="cuda", weights_only=True)
         actor = load_policy(
@@ -197,7 +205,7 @@ def main():
         i: {"policy": [], "reference": []}
         for i in range(count)
         if names[i % width] in a.record
-        and (not a.include_nominal or cohorts[i // width][2] is None)
+        and (not a.include_nominal or cohorts[i // width][3] is None)
     }
     record_ids = torch.tensor(list(recordings), device="cuda", dtype=torch.long)
     terminal = {}
@@ -286,7 +294,7 @@ def main():
     expected = mdp.motion.clip_len[ids] - 1 - offsets
     normalized = totals / (expected * mdp.max_step_reward)
     summary = []
-    for k, (path, gain, seed) in enumerate(cohorts):
+    for k, (path, gain, blend, seed) in enumerate(cohorts):
         dest = a.output / f"candidate_{k:02d}"
         dest.mkdir(exist_ok=True)
         per_clip = {}
@@ -318,6 +326,7 @@ def main():
             "checkpoint_sha256": sha256(path),
             "checkpoint": str(path),
             "action_gain": gain,
+            "reference_joint_blend": blend,
             "inference_precision": a.precision,
             "collision_geometry": a.collision_geometry,
             "floor_gain": a.floor_gain,

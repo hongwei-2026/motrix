@@ -90,6 +90,7 @@ class MotrixLabG1(DirectEnv):
         floor_gain=None,
         reset_windows=None,
         physics_hz=200,
+        reference_joint_blend=0.0,
     ):
         import mujoco
         import motrixsim
@@ -136,6 +137,16 @@ class MotrixLabG1(DirectEnv):
         self.initial_frames = self.frames.clone()
         self.previous = torch.zeros(count, 29, device=self.device)
         self.action_gain = action_gain
+        self.reference_joint_blend = torch.as_tensor(
+            reference_joint_blend, device=self.device, dtype=torch.float32
+        )
+        if not bool(
+            (
+                (self.reference_joint_blend >= 0) & (self.reference_joint_blend <= 1)
+            ).all()
+        ):
+            raise ValueError("reference_joint_blend must be in [0,1]")
+        self.use_reference_feedforward = bool((self.reference_joint_blend != 0).any())
         self.floor_gain = floor_gain
         self.reset_windows = reset_windows
         self.training = training
@@ -291,6 +302,13 @@ class MotrixLabG1(DirectEnv):
             blend = blend.square() * (3 - 2 * blend)
             gain = self.floor_gain + (self.action_gain - self.floor_gain) * blend
         target = self.mdp.default_q + self.alpha * self.current_action * gain
+        if self.use_reference_feedforward:
+            # This changes actuator position targets, never the physical state.
+            # A single fixed blend applies to every frame of every motion.
+            reference_q = self.mdp.motion.ref_state(self.frames)[4].clamp(
+                self.mdp.kin.q_lo, self.mdp.kin.q_hi
+            )
+            target = torch.lerp(target, reference_q, self.reference_joint_blend)
         self.controls.buffer("target").copy_(target.cpu())
         self.controls.execute()
 

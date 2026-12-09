@@ -77,7 +77,7 @@ SM_SIM_THREADS=4 bash run.sh ppo_adapt \
 
 两个单因素检查也未通过完整稳定性要求：仅把阶段策略的输出层改为 FP32，seed 33 在起身片段第 3911 步发生倾斜越限，见 `results/mixed_head_initial_rejection.json`；400Hz、倍率 1.0 虽通过困难长动作最后 10% 的四组短测，但从首帧评测时，seed 11 在另一段起身动作第 1298 步发生高度越限，见 `results/timestep400_full_seed11_rejected_incomplete.json`。后段短测汇总保留在 `results/timestep400_late_probe_summary.json`，不能据此宣称完整通过。
 
-原始几何的第二轮训练已完成 750 次迭代、1536000 条转移，见 `results/ppo_original_train.csv`，最终权重仍在评测。第 200 次权重在 20 环境的困难片段筛查中直到第 11578 步才因噪声失败，但在 160 环境完整动作筛查中，无噪声起身回合第 3901 步即越限，见 `results/ppo_original200_full_rejected_incomplete.json`。不同批量下轨迹不同，不能把小批量短测推广为稳定性结论。
+原始几何的第二轮训练已完成 750 次迭代、1536000 条转移，见 `results/ppo_original_train.csv`，最终权重的 seed 11 起身片段仍发生硬终止，见 `results/ppo_original_final_seed11_rejected_incomplete.json`。第 200 次权重在 20 环境的困难片段筛查中直到第 11578 步才因噪声失败，但在 160 环境完整动作筛查中，无噪声起身回合第 3901 步即越限，见 `results/ppo_original200_full_rejected_incomplete.json`。不同批量下轨迹不同，不能把小批量短测推广为稳定性结论。
 
 第三轮尝试固定整个推理网络为 FP32，同时把焦点训练环境分配给长动作 90%–99%、起身动作 40%–52%、另一段起身动作 0%–40% 的窗口；其余环境仍覆盖全部 40 段。训练噪声增至训练半宽的 30%，评测仍使用独立的 10% 噪声。新增精度标记随权重保存并在推理加载时恢复；短程训练与精度标记重新加载检查已通过。这是正在运行的实验，尚未通过稳定版验收。
 
@@ -94,6 +94,10 @@ SM_SIM_THREADS=4 bash run.sh ppo_adapt \
   --epochs 3 --minibatch 1280 --critic-warmup 100 --save-every 100 \
   --output ../outputs/ppo_fp32_v4
 ```
+
+另设参考关节前馈的控制器对照：`benchmark.py --reference-joint-blends 0.01 0.025 0.05` 将原策略的关节控制目标与当前参考关节目标按固定比例混合。公式为 `q_target = (1-beta) * q_policy + beta * q_reference`，参考关节目标按模型关节限位裁剪。每个 beta 在所有片段、所有时刻保持不变；控制目标交给同一执行器和真实物理引擎，未覆盖身体或关节的实际状态。
+
+该对照与纯策略是不同控制器，beta 会进入验收身份，不能混合各自的噪声证据。三段动作、100 步、含噪声的短测已验证数据流有限；完整 40 段评测正在进行。默认 beta 仍为 0，公开预览的控制器不变。仅全 FP32 推理也未自动解决所有动作，seed 22 在另一段起身动作中失败，记录见 `results/preview_full_fp32_seed22_rejected_incomplete.json`。
 
 ## 复现范围与录像
 

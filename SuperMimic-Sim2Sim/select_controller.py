@@ -30,6 +30,7 @@ def main():
                     result.get("collision_geometry", "original"),
                     result.get("floor_gain"),
                     result.get("physics_hz", 200),
+                    result.get("reference_joint_blend", 0.0),
                 )
             ].append((path, result))
     candidates = []
@@ -40,6 +41,7 @@ def main():
         geometry,
         floor_gain,
         physics_hz,
+        reference_joint_blend,
     ), trials in groups.items():
         errors = []
         for path, result in trials:
@@ -70,6 +72,7 @@ def main():
             "collision_geometry": geometry,
             "floor_gain": floor_gain,
             "physics_hz": physics_hz,
+            "reference_joint_blend": reference_joint_blend,
             "eligible": not errors,
             "errors": errors,
             "nominal_return": min(
