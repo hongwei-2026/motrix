@@ -1,0 +1,15 @@
+{
+  "release_url": "https://github.com/hongwei-2026/motrix/releases/tag/supermimic-sim2sim-v2-preview",
+  "commit": "6e003efc2171725c59248fde70c50787e09c6f1e",
+  "prerelease": true,
+  "verified_utc": "2026-12-09T10:07:29Z",
+  "public_weight_download": "passed",
+  "verification_environment": "/root/autodl-tmp/supermimic_repro_v2",
+  "verification_command": "Uni-SuperMimic/.venv-fast/bin/python fetch_policy.py --output checkpoints/public_release_verified.pt",
+  "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+  "github_asset_digest_matches": true,
+  "nominal_completed_clips": 40,
+  "noise_completed_clips": 117,
+  "noise_total_clips": 120,
+  "final_stability_complete": false
+}

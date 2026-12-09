@@ -1,0 +1,380 @@
+{
+  "backend": "mujoco",
+  "checkpoint_sha256": "2ee3cb2a4e4c12518087bd595a23e6ab9a0e47e2f53170d14dc449539f8a8ff3",
+  "source_run_snapshot_available": false,
+  "action_gain": 1.0,
+  "control_hz": 50,
+  "physics_hz": 200,
+  "observation_frame_dim": 99,
+  "history_frames": 10,
+  "goal_dim": 730,
+  "action_dim": 29,
+  "clips": 40,
+  "failed_clips": 0,
+  "incomplete_clips": 0,
+  "success_rate": 1.0,
+  "normalized_return": 0.827701210975647,
+  "elapsed_seconds": 718.0220919870771,
+  "per_clip": {
+    "dance1_subject1": {
+      "normalized_return": 0.8260746598243713,
+      "steps": 6573,
+      "expected_steps": 6573,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.0232046842575073,
+      "joint_rmse_rad": 0.13084661960601807
+    },
+    "dance1_subject2": {
+      "normalized_return": 0.7919220328330994,
+      "steps": 6573,
+      "expected_steps": 6573,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.2890405654907227,
+      "joint_rmse_rad": 0.13061895966529846
+    },
+    "dance1_subject3": {
+      "normalized_return": 0.8758758902549744,
+      "steps": 6573,
+      "expected_steps": 6573,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.44449910521507263,
+      "joint_rmse_rad": 0.11675381660461426
+    },
+    "dance2_subject1": {
+      "normalized_return": 0.8115932941436768,
+      "steps": 11283,
+      "expected_steps": 11283,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.0432642698287964,
+      "joint_rmse_rad": 0.1287904977798462
+    },
+    "dance2_subject2": {
+      "normalized_return": 0.7988330721855164,
+      "steps": 11283,
+      "expected_steps": 11283,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.7859907150268555,
+      "joint_rmse_rad": 0.13011454045772552
+    },
+    "dance2_subject3": {
+      "normalized_return": 0.8592883348464966,
+      "steps": 11283,
+      "expected_steps": 11283,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.5969446897506714,
+      "joint_rmse_rad": 0.11354272812604904
+    },
+    "dance2_subject4": {
+      "normalized_return": 0.8171381950378418,
+      "steps": 11283,
+      "expected_steps": 11283,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.1393707990646362,
+      "joint_rmse_rad": 0.1325264573097229
+    },
+    "dance2_subject5": {
+      "normalized_return": 0.8394887447357178,
+      "steps": 11283,
+      "expected_steps": 11283,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 2.7281506061553955,
+      "joint_rmse_rad": 0.10716215521097183
+    },
+    "fallAndGetUp1_subject1": {
+      "normalized_return": 0.7740486264228821,
+      "steps": 8410,
+      "expected_steps": 8410,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.1849323511123657,
+      "joint_rmse_rad": 0.18556445837020874
+    },
+    "fallAndGetUp1_subject4": {
+      "normalized_return": 0.7599374651908875,
+      "steps": 8410,
+      "expected_steps": 8410,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.2422258853912354,
+      "joint_rmse_rad": 0.2041383683681488
+    },
+    "fallAndGetUp1_subject5": {
+      "normalized_return": 0.7406206130981445,
+      "steps": 8410,
+      "expected_steps": 8410,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.3127057552337646,
+      "joint_rmse_rad": 0.1928832232952118
+    },
+    "fallAndGetUp2_subject2": {
+      "normalized_return": 0.8001294732093811,
+      "steps": 8195,
+      "expected_steps": 8195,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.36595892906188965,
+      "joint_rmse_rad": 0.20067748427391052
+    },
+    "fallAndGetUp2_subject3": {
+      "normalized_return": 0.758233904838562,
+      "steps": 8195,
+      "expected_steps": 8195,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.0318955183029175,
+      "joint_rmse_rad": 0.2491133213043213
+    },
+    "fallAndGetUp3_subject1": {
+      "normalized_return": 0.806991457939148,
+      "steps": 5108,
+      "expected_steps": 5108,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.0244089365005493,
+      "joint_rmse_rad": 0.15547239780426025
+    },
+    "fight1_subject2": {
+      "normalized_return": 0.8098215460777283,
+      "steps": 12243,
+      "expected_steps": 12243,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.9953989386558533,
+      "joint_rmse_rad": 0.13360829651355743
+    },
+    "fight1_subject3": {
+      "normalized_return": 0.8186938166618347,
+      "steps": 12243,
+      "expected_steps": 12243,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 2.3303213119506836,
+      "joint_rmse_rad": 0.13922862708568573
+    },
+    "fight1_subject5": {
+      "normalized_return": 0.8382424116134644,
+      "steps": 12243,
+      "expected_steps": 12243,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.887190341949463,
+      "joint_rmse_rad": 0.12336838990449905
+    },
+    "fightAndSports1_subject1": {
+      "normalized_return": 0.8026369214057922,
+      "steps": 12256,
+      "expected_steps": 12256,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.3844139575958252,
+      "joint_rmse_rad": 0.14041098952293396
+    },
+    "fightAndSports1_subject4": {
+      "normalized_return": 0.8261270523071289,
+      "steps": 12256,
+      "expected_steps": 12256,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.757989525794983,
+      "joint_rmse_rad": 0.1329200565814972
+    },
+    "jumps1_subject1": {
+      "normalized_return": 0.8259246349334717,
+      "steps": 12221,
+      "expected_steps": 12221,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.0913399457931519,
+      "joint_rmse_rad": 0.12360752373933792
+    },
+    "jumps1_subject2": {
+      "normalized_return": 0.7969180345535278,
+      "steps": 12221,
+      "expected_steps": 12221,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.6200075745582581,
+      "joint_rmse_rad": 0.19236037135124207
+    },
+    "jumps1_subject5": {
+      "normalized_return": 0.8036037087440491,
+      "steps": 12221,
+      "expected_steps": 12221,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.3433572053909302,
+      "joint_rmse_rad": 0.1410043090581894
+    },
+    "run1_subject2": {
+      "normalized_return": 0.8535493016242981,
+      "steps": 11890,
+      "expected_steps": 11890,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.44104450941085815,
+      "joint_rmse_rad": 0.13245922327041626
+    },
+    "run1_subject5": {
+      "normalized_return": 0.7924569845199585,
+      "steps": 11890,
+      "expected_steps": 11890,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 2.3399860858917236,
+      "joint_rmse_rad": 0.1445305347442627
+    },
+    "run2_subject1": {
+      "normalized_return": 0.8146020174026489,
+      "steps": 12240,
+      "expected_steps": 12240,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.051020622253418,
+      "joint_rmse_rad": 0.13017508387565613
+    },
+    "run2_subject4": {
+      "normalized_return": 0.7990783452987671,
+      "steps": 12240,
+      "expected_steps": 12240,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.544923186302185,
+      "joint_rmse_rad": 0.14231909811496735
+    },
+    "sprint1_subject2": {
+      "normalized_return": 0.833591639995575,
+      "steps": 13655,
+      "expected_steps": 13655,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.290526032447815,
+      "joint_rmse_rad": 0.1335935890674591
+    },
+    "sprint1_subject4": {
+      "normalized_return": 0.8136026859283447,
+      "steps": 13655,
+      "expected_steps": 13655,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 3.301769971847534,
+      "joint_rmse_rad": 0.1366603970527649
+    },
+    "walk1_subject1": {
+      "normalized_return": 0.8814737796783447,
+      "steps": 13065,
+      "expected_steps": 13065,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.783606231212616,
+      "joint_rmse_rad": 0.10706758499145508
+    },
+    "walk1_subject2": {
+      "normalized_return": 0.86851966381073,
+      "steps": 13065,
+      "expected_steps": 13065,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.6674308180809021,
+      "joint_rmse_rad": 0.10514145344495773
+    },
+    "walk1_subject5": {
+      "normalized_return": 0.8717043995857239,
+      "steps": 13065,
+      "expected_steps": 13065,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.0272455215454102,
+      "joint_rmse_rad": 0.11303894966840744
+    },
+    "walk2_subject1": {
+      "normalized_return": 0.8568888306617737,
+      "steps": 11908,
+      "expected_steps": 11908,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.7112769484519958,
+      "joint_rmse_rad": 0.11788666248321533
+    },
+    "walk2_subject3": {
+      "normalized_return": 0.8848347663879395,
+      "steps": 11908,
+      "expected_steps": 11908,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.6462730169296265,
+      "joint_rmse_rad": 0.13612346351146698
+    },
+    "walk2_subject4": {
+      "normalized_return": 0.8658030033111572,
+      "steps": 11908,
+      "expected_steps": 11908,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.8873286843299866,
+      "joint_rmse_rad": 0.1094360277056694
+    },
+    "walk3_subject1": {
+      "normalized_return": 0.8651437759399414,
+      "steps": 12330,
+      "expected_steps": 12330,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.834219753742218,
+      "joint_rmse_rad": 0.11013220250606537
+    },
+    "walk3_subject2": {
+      "normalized_return": 0.9060994386672974,
+      "steps": 12330,
+      "expected_steps": 12330,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.2989445626735687,
+      "joint_rmse_rad": 0.10663890838623047
+    },
+    "walk3_subject3": {
+      "normalized_return": 0.7902845740318298,
+      "steps": 12330,
+      "expected_steps": 12330,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.2127043008804321,
+      "joint_rmse_rad": 0.23366382718086243
+    },
+    "walk3_subject4": {
+      "normalized_return": 0.8654646277427673,
+      "steps": 12330,
+      "expected_steps": 12330,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.6897792220115662,
+      "joint_rmse_rad": 0.12836742401123047
+    },
+    "walk3_subject5": {
+      "normalized_return": 0.8627986311912537,
+      "steps": 12330,
+      "expected_steps": 12330,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 1.6584771871566772,
+      "joint_rmse_rad": 0.11299560964107513
+    },
+    "walk4_subject1": {
+      "normalized_return": 0.9000059366226196,
+      "steps": 8195,
+      "expected_steps": 8195,
+      "failed": false,
+      "incomplete": false,
+      "root_rmse_m": 0.5046427845954895,
+      "joint_rmse_rad": 0.0953773558139801
+    }
+  }
+}

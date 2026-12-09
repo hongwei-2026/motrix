@@ -1,0 +1,35 @@
+{
+  "status": "rejected_early",
+  "full_evaluation_completed": false,
+  "reason": "Changing only the final-layer inference precision is insufficient: seed 33 fails a floor/get-up motion. No complete score is assigned.",
+  "checkpoint_sha256": "ad3d195049524684bf1d3d60b3f51106312db161aac9ee248f09069405285103",
+  "action_gain": 1.02,
+  "collision_geometry": "original",
+  "physics_hz": 200,
+  "inference_head_precision": "fp32",
+  "cohort_order": [
+    "nominal",
+    "noise_seed11",
+    "noise_seed22",
+    "noise_seed33"
+  ],
+  "noise_scale": 0.1,
+  "failures": [
+    {
+      "cohort": 3,
+      "clip": "fallAndGetUp1_subject5",
+      "terminal": {
+        "step": 3911,
+        "reference_frame": 96874,
+        "height_error_m": 0.0077949464321136475,
+        "tilt_error": 0.8005660772323608,
+        "root_xyz": [
+          -2.974081039428711,
+          2.6943466663360596,
+          0.40362605452537537
+        ],
+        "finite": true
+      }
+    }
+  ]
+}
