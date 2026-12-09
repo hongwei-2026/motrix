@@ -1,6 +1,6 @@
 # G1 SuperMimic：MotrixLab Sim2Sim
 
-**当前是阶段版本 v2-preview：无噪声 40/40 完整通过；噪声复测为 117/120，最终稳定版仍在修复。**
+**当前是阶段版本 v2-preview：无噪声 40/40 完整通过；噪声复测仍为 117/120，稳定版尚未达标。固定推理批量 40 已在独立环境再次取得 40/40，并生成新的 1080p 视频。**
 
 将官方 G1 预训练策略迁移到 MotrixLab / MotrixSim，恢复历史输入与世界模型契约，开展真实物理评测、保守微调和 3D 录像。选题聚焦跨引擎迁移与可验证的控制器改进。
 
@@ -10,10 +10,11 @@
 - MotrixLab 对齐后的原迁移基线：39/40，回报 0.797382。
 - 保守微调 + 1.02 动作倍率：40/40，回报 0.797739；在独立安装目录再次完整复现。
 - 三组观测噪声评测：每组 39/40，总计 117/120；长片段末段仍有倾斜越限，**未宣称压力测试全部通过**。
+- 固定推理批量 40：在独立安装中无噪声 40/40、归一化回报仍为 0.797739。它使不同环境数和 GPU 批大小的策略输出一致；原生三组噪声评测仍有 1 次失败，因此不提升为稳定版。
 
 回报差异很小，本阶段改善主要体现在无噪声完整片段的通过数。原始 JSON、训练 CSV 和独立环境记录均在 [results/](results/) 中。
 
-观看 [36 秒 1080p 原生物理轨迹视频](media/supermimic_sim2sim_demo.mp4)，查看 [跳跃截图](media/jumps1_subject1_peak.png)、[实验记录](EXPERIMENT.md) 和 [V1 原始实验](EXPERIMENT_V1.md)。
+观看 [36 秒 1080p 原生物理轨迹视频](media/fixed_batch40_full_preview.mp4)，查看 [固定批量跳跃截图](media/fixed_batch40_mid.png)、[固定批量长跳跃与起身视频](media/fixed_batch40_jumps_getup.mp4)、[实验记录](EXPERIMENT.md) 和 [V1 原始实验](EXPERIMENT_V1.md)。旧版首轮视频仍保留在 media/。
 
 另附 [长片段末段翻滚及起身录像](media/jumps_getup_nominal.mp4)。它来自通过整段验收的无噪声运行；参考动作在最后重新站立。
 
@@ -39,12 +40,12 @@ bash demo.sh
 - `contract.py` / `legacy_contract.py`：恢复 99 维观测、10 帧历史、730 维未来条件和原始增量世界模型。
 - `motrixlab_g1.py`：原生 MotrixLab DirectEnv、名称映射、四元数转换、重置和真实动力学 step。
 - `benchmark.py`：完整片段、参数对照和独立噪声种子的批量评测。
-- `actor_loader.py`：恢复权重标注的推理精度，并提供固定批量推理对照；批量数值差异与实测范围见实验记录。
+- `actor_loader.py`：恢复权重标注的推理精度，并可将网络推理固定为 40 行；批量数值差异与实测范围见实验记录。
 - `fine_tune.py` / `interpolate_policy.py`：恢复预训练世界模型，约束输出层更新，再回溯筛选更新幅度。
 - `acceptance.py` / `select_controller.py`：拒绝部分片段、NaN、失败回合和未通过噪声验证的正式推广。
 - `render_demo.py`：通过 GPU EGL 将实测 qpos 导出为 3D 视频；可显示参考 ghost 与明确的失败停帧提示。
 - `collision_hulls.py` / `compound_hulls.py`：正在验证的碰撞网格处理工具；额外依赖 SciPy 1.18.1，阶段默认控制器尚未使用。
-- `ppo_adapt.py`：正在运行的原生真实动力学 PPO 实验；冻结主干、约束策略漂移，使用 FP32 输出层；训练、导出与短测链路已验证，尚未获得正式完整验收结论。
+- `ppo_adapt.py`：原生真实动力学 PPO 训练工具；已完成三轮超过 700 万真实物理转移，但候选仍未通过全部片段，拒绝记录和训练数据公开保留。
 
 参考姿态仅在回合重置时写入；回合内机器人由策略、关节控制与 MotrixSim 物理驱动。录像用 MuJoCo/EGL 绘制 MotrixSim 的实测状态。蓝色 ghost 可选、仅供显示，不参与控制。阶段演示关闭 ghost，以便清楚观察实际机器人。
 
