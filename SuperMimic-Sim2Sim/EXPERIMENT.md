@@ -75,6 +75,8 @@ SM_SIM_THREADS=4 bash run.sh ppo_adapt \
 
 `benchmark.py --reject-on-failure` 可在筛查中首次失败时提前结束，未完成回合仍被验收拒绝。默认评测继续跑完整段。另提供 `--physics-hz` 研究物理离散步长的影响，控制频率固定为 50Hz；默认仍为 200Hz。不同物理频率会分组保存，不能混合充当同一控制器的噪声证据；选择其他频率时，`select_controller.py` 也必须显式指定相同的 `--physics-hz`。
 
+两个单因素检查也未通过完整稳定性要求：仅把阶段策略的输出层改为 FP32，seed 33 在起身片段第 3911 步发生倾斜越限，见 `results/mixed_head_initial_rejection.json`；400Hz、倍率 1.0 虽通过困难长动作最后 10% 的四组短测，但从首帧评测时，seed 11 在另一段起身动作第 1298 步发生高度越限，见 `results/timestep400_full_seed11_rejected_incomplete.json`。后段短测汇总保留在 `results/timestep400_late_probe_summary.json`，不能据此宣称完整通过。
+
 ## 复现范围与录像
 
 安装在独立目录与新 venv 中完成；共享基础系统 CUDA/PyTorch 和 wheel 缓存。上游源码、数据、权重及环境来源见 `results/clean_setup_provenance.json`。无噪声 40 段完整复现与录像已通过，见 `results/preview_nominal.json` 和 `results/preview_nominal_acceptance.json`。
