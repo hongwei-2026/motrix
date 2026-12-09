@@ -28,7 +28,7 @@
 ```bash
 apt-get update -qq
 apt-get install -y ffmpeg libegl1 libgl1 libglib2.0-0 fonts-dejavu-core
-git clone --depth 1 --branch supermimic-sim2sim-v2-preview https://github.com/hongwei-2026/motrix.git
+git clone --depth 1 --branch codex/supermimic-sim2sim https://github.com/hongwei-2026/motrix.git
 cd motrix/SuperMimic-Sim2Sim
 bash setup.sh
 bash demo.sh

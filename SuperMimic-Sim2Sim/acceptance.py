@@ -14,7 +14,15 @@ def validate(result, expected_clips=40, minimum_success_rate=1.0):
     if len(rows) != expected_clips or result.get("clips") != expected_clips:
         errors.append(f"Expected {expected_clips} distinct clips")
     successful = 0
+    if result.get("screening_rejected_early"):
+        errors.append("Early screening cannot count as a full evaluation")
+    if result.get("incomplete_clips", 0):
+        errors.append("Evaluation contains incomplete clips")
     for name, row in rows.items():
+        if row["incomplete"] or (
+            not row["failed"] and row["steps"] != row["expected_steps"]
+        ):
+            errors.append(f"{name}: incomplete episode")
         complete = (
             not row["failed"]
             and not row["incomplete"]

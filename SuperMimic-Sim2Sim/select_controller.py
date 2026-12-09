@@ -102,7 +102,7 @@ def main():
     report = {
         "selected": eligible[0] if eligible else None,
         "candidates": candidates,
-        "rule": "All 40 clips must complete in every supplied run, with identical physical thresholds; require nominal plus independent observation-noise seeds; rank passing controllers by nominal normalized return, then worst stress return.",
+        "rule": "Evaluate all 40 clips in every supplied run with no incomplete episodes and identical physical thresholds; require the configured minimum success rate, nominal plus independent observation-noise seeds; rank passing controllers by nominal normalized return, then worst stress return.",
         "required_stress_seeds": a.require_noise_seeds,
         "minimum_noise_scale": a.minimum_noise_scale,
         "minimum_success_rate": a.minimum_success_rate,
