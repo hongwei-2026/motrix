@@ -26,6 +26,9 @@ class MixedHeadPolicy(Policy):
 
 def load_policy(env, checkpoint, device=None):
     actor = upstream_load_policy(env, checkpoint, device=device)
+    if checkpoint.get("inference_backbone_precision") == "fp32":
+        actor.amp_dtype = None
+        torch.set_float32_matmul_precision("highest")
     if checkpoint.get("inference_head_precision") == "fp32":
         if not isinstance(actor, Policy):
             raise ValueError("FP32 decoder metadata requires the original MLP policy")

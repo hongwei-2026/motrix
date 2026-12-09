@@ -46,6 +46,16 @@ def main():
     p.add_argument("--action-gain", type=float, default=1.0)
     p.add_argument("--anchor-warm-start", action="store_true")
     p.add_argument(
+        "--backbone-precision", choices=["checkpoint", "fp32"], default="checkpoint"
+    )
+    p.add_argument(
+        "--focus-window",
+        action="append",
+        default=[],
+        metavar="CLIP:START:END",
+        help="Repeat to distribute training-only focus environments across motion windows",
+    )
+    p.add_argument(
         "--collision-geometry",
         choices=["original", "compound-hulls"],
         default="compound-hulls",
@@ -79,6 +89,8 @@ def main():
         device="cuda",
     )
     actor.__class__ = MixedHeadPolicy
+    if a.backbone_precision == "fp32":
+        actor.amp_dtype = None
     actor.requires_grad_(False)
     head = actor.dec[-1]
     head.requires_grad_(True)
@@ -95,8 +107,21 @@ def main():
     upper = torch.ones_like(lower)
     focus = int(a.num_envs * a.focus_fraction)
     if focus:
-        clip_ids[-focus:] = mdp.motion.names.index("jumps1_subject2")
-        lower[-focus:], upper[-focus:] = a.focus_start, a.focus_end
+        windows = a.focus_window or [f"jumps1_subject2:{a.focus_start}:{a.focus_end}"]
+        if len(windows) > focus:
+            p.error("Each focus-window requires at least one focus environment")
+        for index, window in enumerate(windows):
+            try:
+                name, start, end = window.rsplit(":", 2)
+                lo, hi = float(start), float(end)
+                clip_id = mdp.motion.names.index(name)
+                if not 0 <= lo < hi <= 1:
+                    raise ValueError("window bounds must satisfy 0 <= start < end <= 1")
+            except ValueError as error:
+                p.error(f"Invalid focus-window {window!r}: {error}")
+            ids = torch.arange(a.num_envs - focus + index, a.num_envs, len(windows))
+            ids = ids.to("cuda")
+            clip_ids[ids], lower[ids], upper[ids] = clip_id, lo, hi
     scene = Path(
         "tasks/g1_super_mimic/src/unisupermimic_g1/assets/robots/g1/scene_supermimic.xml"
     ).resolve()
@@ -175,6 +200,9 @@ def main():
             pi=policy,
             iteration=iteration,
             inference_head_precision="fp32",
+            inference_backbone_precision=(
+                "fp32" if actor.amp_dtype is None else "checkpoint"
+            ),
             ppo_critic={
                 key: value.detach().cpu() for key, value in critic.state_dict().items()
             },

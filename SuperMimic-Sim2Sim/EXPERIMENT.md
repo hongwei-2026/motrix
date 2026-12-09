@@ -42,7 +42,7 @@ V1 的 39/40 迁移结果和 0/40 的失败微调已原样保存在 [EXPERIMENT_
 
 原生导入器还报告骨盆凸包达到面数限制并保留部分凸包。实验工具已把 11162 面的凸包用平面精确分成两个 6156 面凸包，并集体积相对误差 2.65e-15，编译后支撑函数最大误差 5.50e-9m；质量、惯量、关节及执行器数组保持一致。该工具消除了截断警告，但纯几何修复和分段动作倍率的完整评测仍有失败，尚不把它宣称为完成的行为修复。
 
-后续实验在修复凸包的原生引擎中直接采集轨迹进行 PPO 微调。冻结预训练主干与归一化，仅训练输出层；输出层使用 FP32，避免很小的更新在输出处被 BF16 舍入。使用教师 KL 约束、真实回报与终止信号，并在训练重置中增加困难片段后段的采样。训练、保存、重新加载和短程推理已通过；正式完整评测仍待训练完成后执行，当前发布的预览权重不包含这一轮 PPO。
+后续实验在修复凸包的原生引擎中直接采集轨迹进行 PPO 微调。冻结预训练主干与归一化，仅训练输出层；输出层使用 FP32，避免很小的更新在输出处被 BF16 舍入。使用教师 KL 约束、真实回报与终止信号，并在训练重置中增加困难片段后段的采样。第一轮完成 1000 次迭代、4096000 条真实物理转移，最终权重仍在起身动作第 1301 步发生高度越限，被完整片段筛查提前拒绝。训练日志、检查点来源和部分验收见 `results/ppo_native_train.csv`、`results/ppo_native_provenance.json`、`results/ppo_native_final_rejected_incomplete.json`。当前发布的预览权重不包含这一轮 PPO。
 
 原始几何的第二条 PPO 实验从阶段策略开始，保留动作倍率 1.02，并以阶段策略为教师；困难片段的训练重置窗口收窄至 90%–99%，其余环境仍覆盖全部动作。该窗口只用于训练，验收始终从首帧开始。新参数已完成 8 环境、3 次迭代的真实物理短测，96 条转移全部有限；短测不构成完整动作成功证据。新增非有限动作、损失和梯度检查，防止导出数值损坏的训练结果。
 
@@ -76,6 +76,24 @@ SM_SIM_THREADS=4 bash run.sh ppo_adapt \
 `benchmark.py --reject-on-failure` 可在筛查中首次失败时提前结束，未完成回合仍被验收拒绝。默认评测继续跑完整段。另提供 `--physics-hz` 研究物理离散步长的影响，控制频率固定为 50Hz；默认仍为 200Hz。不同物理频率会分组保存，不能混合充当同一控制器的噪声证据；选择其他频率时，`select_controller.py` 也必须显式指定相同的 `--physics-hz`。
 
 两个单因素检查也未通过完整稳定性要求：仅把阶段策略的输出层改为 FP32，seed 33 在起身片段第 3911 步发生倾斜越限，见 `results/mixed_head_initial_rejection.json`；400Hz、倍率 1.0 虽通过困难长动作最后 10% 的四组短测，但从首帧评测时，seed 11 在另一段起身动作第 1298 步发生高度越限，见 `results/timestep400_full_seed11_rejected_incomplete.json`。后段短测汇总保留在 `results/timestep400_late_probe_summary.json`，不能据此宣称完整通过。
+
+原始几何的第二轮训练已完成 750 次迭代、1536000 条转移，见 `results/ppo_original_train.csv`，最终权重仍在评测。第 200 次权重在 20 环境的困难片段筛查中直到第 11578 步才因噪声失败，但在 160 环境完整动作筛查中，无噪声起身回合第 3901 步即越限，见 `results/ppo_original200_full_rejected_incomplete.json`。不同批量下轨迹不同，不能把小批量短测推广为稳定性结论。
+
+第三轮尝试固定整个推理网络为 FP32，同时把焦点训练环境分配给长动作 90%–99%、起身动作 40%–52%、另一段起身动作 0%–40% 的窗口；其余环境仍覆盖全部 40 段。训练噪声增至训练半宽的 30%，评测仍使用独立的 10% 噪声。新增精度标记随权重保存并在推理加载时恢复；短程训练与精度标记重新加载检查已通过。这是正在运行的实验，尚未通过稳定版验收。
+
+```bash
+SM_SIM_THREADS=4 bash run.sh ppo_adapt \
+  --checkpoint ../checkpoints/lafan1/pretrained.pt \
+  --warm-start ../checkpoints/g1_motrixsim_v2.pt --anchor-warm-start \
+  --collision-geometry original --action-gain 1.02 --backbone-precision fp32 \
+  --focus-window jumps1_subject2:0.90:0.99 \
+  --focus-window fallAndGetUp1_subject5:0.40:0.52 \
+  --focus-window fallAndGetUp3_subject1:0.0:0.4 \
+  --teacher-kl 0.05 --actor-lr 0.000001 --action-std 0.04 \
+  --observation-noise 0.3 --iterations 750 --num-envs 160 --rollout 16 \
+  --epochs 3 --minibatch 1280 --critic-warmup 100 --save-every 100 \
+  --output ../outputs/ppo_fp32_v4
+```
 
 ## 复现范围与录像
 
