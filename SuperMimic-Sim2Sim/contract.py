@@ -40,6 +40,14 @@ def make_environment(checkpoint: Path, backend: str):
         f"env.commands.motion.goal_frames={args.get('goal_frames', 10)}",
         f"env.commands.motion.history_length={args.get('hist', 10)}",
     ]
+    if "wm" in saved:
+        # The released model predicts plain local increments. Current task
+        # defaults use semi-implicit residual targets, which have the same
+        # tensor sizes but different meanings and cannot reuse these weights.
+        overrides.append("env.commands.motion.wm_structured=false")
+    elif "task" in saved:
+        structured = saved["task"].get("structured", True)
+        overrides.append(f"env.commands.motion.wm_structured={str(structured).lower()}")
     with initialize_config_dir(version_base="1.3", config_dir=str(config_dir)):
         cfg = compose(config_name="config", overrides=overrides)
     # UniLab 1.6.4's generic asset resolver matches any path containing

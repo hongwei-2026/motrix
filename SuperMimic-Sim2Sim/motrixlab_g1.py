@@ -7,6 +7,9 @@ MotrixLab xyzw <-> SuperMimic wxyz / rotation matrices.
 """
 
 from pathlib import Path
+import hashlib
+import os
+import xml.etree.ElementTree as ET
 
 import gymnasium as gym
 import numpy as np
@@ -32,9 +35,12 @@ from motrix_env_core.sim.write import (
     JointPositionWrite,
     JointVelocityWrite,
     CtrlTargetsWrite,
+    GeomFrictionWrite,
 )
 from unisupermimic.contracts.geometry import mat_to_quat
 from unisupermimic_g1.tasks.g1_super_mimic.robot import G1_JOINT_NAMES, action_scale
+
+_POOL_INITIALIZED = False
 
 
 @configclass
@@ -44,10 +50,83 @@ class G1TrackingCfg(DirectEnvCfg):
     max_episode_seconds: float | None = None
 
 
+def named_scene_copy(scene: Path, runtime: Path) -> Path:
+    """Add names and absolute resource paths, retaining numeric strings exactly."""
+    root = ET.parse(scene).getroot()
+    prefix = hashlib.sha256(str(scene.resolve()).encode()).hexdigest()[:10]
+    compiler = root.find("compiler")
+    if compiler is not None:
+        for key in ("meshdir", "texturedir"):
+            if key in compiler.attrib:
+                compiler.set(key, str((scene.parent / compiler.get(key)).resolve()))
+    world = root.find("worldbody")
+    if world is not None:
+        for i, node in enumerate(world.iter("geom")):
+            if "name" not in node.attrib:
+                node.set("name", f"sm_{prefix}_geom_{i:04d}")
+    for include in root.iter("include"):
+        target = named_scene_copy(
+            (scene.parent / include.attrib["file"]).resolve(), runtime
+        )
+        include.set("file", str(target))
+    content = ET.tostring(root, encoding="utf-8")
+    target = runtime / ("g1_" + hashlib.sha256(content).hexdigest()[:16] + ".xml")
+    if not target.exists():
+        temp = target.with_suffix(f".{os.getpid()}.tmp")
+        temp.write_bytes(content)
+        temp.replace(target)
+    return target
+
+
 class MotrixLabG1(DirectEnv):
     def __init__(
-        self, scene: Path, mdp, clip_ids: torch.Tensor, action_gain=1.0, training=False
+        self,
+        scene: Path,
+        mdp,
+        clip_ids: torch.Tensor,
+        action_gain=1.0,
+        training=False,
+        friction=1.0,
+        floor_gain=None,
+        reset_windows=None,
     ):
+        import mujoco
+        import motrixsim
+
+        global _POOL_INITIALIZED
+        if not _POOL_INITIALIZED:
+            motrixsim.init_thread_pool(
+                num_threads=int(os.environ.get("SM_SIM_THREADS", "4"))
+            )
+            _POOL_INITIALIZED = True
+
+        # Do not export compiled MJCF: that rounds physical parameters. Only
+        # name anonymous geoms, so runtime friction writes can address them.
+        source_model = mujoco.MjModel.from_xml_path(str(scene))
+        runtime = Path.cwd().parent / "runtime_assets"
+        runtime.mkdir(exist_ok=True)
+        scene = named_scene_copy(scene, runtime)
+        model = mujoco.MjModel.from_xml_path(str(scene))
+        for key in (
+            "body_mass",
+            "body_inertia",
+            "body_pos",
+            "body_quat",
+            "jnt_pos",
+            "jnt_axis",
+            "dof_armature",
+            "dof_damping",
+            "geom_pos",
+            "geom_quat",
+            "geom_size",
+            "geom_friction",
+            "actuator_gainprm",
+            "actuator_biasprm",
+            "actuator_forcerange",
+            "actuator_ctrlrange",
+        ):
+            if not np.array_equal(getattr(model, key), getattr(source_model, key)):
+                raise ValueError(f"Naming copy changed physical field {key}")
         self.mdp = mdp
         self.device = mdp.default_q.device
         self.clip_ids = clip_ids.to(self.device)
@@ -56,8 +135,12 @@ class MotrixLabG1(DirectEnv):
         self.initial_frames = self.frames.clone()
         self.previous = torch.zeros(count, 29, device=self.device)
         self.action_gain = action_gain
+        self.floor_gain = floor_gain
+        self.reset_windows = reset_windows
         self.training = training
         self.context = torch.zeros(count, 33, device=self.device)
+        self.context[:, 0] = friction
+        self.friction = friction
         self.alpha = torch.tensor(
             [action_scale(n) for n in G1_JOINT_NAMES], device=self.device
         )
@@ -87,9 +170,25 @@ class MotrixLabG1(DirectEnv):
             reset=True,
         )
         # Actuator names are read from the exact training MJCF, not guessed.
-        import mujoco
-
         model = mujoco.MjModel.from_xml_path(str(scene))
+        # The source environment overwrites sliding friction to 1.0 for both
+        # robot and floor at startup/reset. Raw MJCF has a 0.3 floor and is NOT
+        # the evaluated physical configuration. Mirror those runtime overrides.
+        geom_names = tuple(model.geom(i).name for i in range(model.ngeom))
+        self.material_geom_names = geom_names
+        if any(not name for name in geom_names):
+            raise ValueError("All geoms must be named for friction contract recovery")
+        self.materials = self.sim.compile_writes(
+            {"friction": GeomFrictionWrite(geom_names)}
+        )
+        material_values = torch.as_tensor(
+            model.geom_friction.copy(), dtype=torch.float32
+        )
+        material_values[:, 0] = friction
+        self.materials.buffer("friction").copy_(
+            material_values[None].expand(count, -1, -1)
+        )
+        self.materials.execute()
         actuator_by_joint = {
             model.joint(int(model.actuator_trnid[i, 0])).name: model.actuator(i).name
             for i in range(model.nu)
@@ -150,9 +249,11 @@ class MotrixLabG1(DirectEnv):
         self.frames[ids] = self.initial_frames[ids]
         if self.training:
             lengths = self.mdp.motion.clip_len[self.clip_ids[ids]] - 12
-            self.frames[ids] += (
-                torch.rand(len(ids), device=self.device) * lengths.clamp(min=1)
-            ).long()
+            fraction = torch.rand(len(ids), device=self.device)
+            if self.reset_windows is not None:
+                lo, hi = self.reset_windows
+                fraction = lo[ids] + fraction * (hi[ids] - lo[ids])
+            self.frames[ids] += (fraction * lengths.clamp(min=1)).long()
         parts = self.mdp.motion.ref_state(self.frames[ids])
         p, R, v, w, q, qd = [x.cpu() for x in parts]
         quat = mat_to_quat(R)[:, [1, 2, 3, 0]]
@@ -167,6 +268,7 @@ class MotrixLabG1(DirectEnv):
         for key, value in values.items():
             self.resets.buffer(key)[env_ids] = value
         self.resets.execute(env_ids)
+        self.materials.execute(env_ids)
         self.previous[ids] = 0
         self.reads.execute(env_ids)
         self._physical_state = None
@@ -174,9 +276,13 @@ class MotrixLabG1(DirectEnv):
     def apply_action(self, actions, state):
         self.before = self.record()
         self.current_action.copy_(actions.to(self.device))
-        target = (
-            self.mdp.default_q + self.alpha * self.current_action * self.action_gain
-        )
+        gain = self.action_gain
+        if self.floor_gain is not None:
+            height = self.mdp.motion.ref_state(self.frames)[0][:, 2, None]
+            blend = ((height - 0.3) / 0.3).clamp(0, 1)
+            blend = blend.square() * (3 - 2 * blend)
+            gain = self.floor_gain + (self.action_gain - self.floor_gain) * blend
+        target = self.mdp.default_q + self.alpha * self.current_action * gain
         self.controls.buffer("target").copy_(target.cpu())
         self.controls.execute()
 

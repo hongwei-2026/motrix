@@ -1,0 +1,16 @@
+{
+  "status": "validated_nominal_only",
+  "method": "Native world-model fitting; anchored final-decoder update; backtracking alpha=0.05; global amplitude calibration",
+  "action_gain": 1.02,
+  "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+  "download_url": "https://github.com/hongwei-2026/motrix/releases/download/supermimic-sim2sim-v2-preview/g1_motrixsim_v2.pt",
+  "inference_precision": "checkpoint",
+  "collision_geometry": "original",
+  "floor_gain": null,
+  "observation_dim": 99,
+  "history_frames": 10,
+  "goal_dim": 730,
+  "control_hz": 50,
+  "physics_hz": 200,
+  "runtime_friction": 1.0
+}

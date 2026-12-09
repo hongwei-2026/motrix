@@ -23,6 +23,12 @@ def main():
     )
     p.add_argument("--seconds", type=float, default=10)
     p.add_argument("--start", type=float, default=0)
+    p.add_argument("--width", type=int, default=1920)
+    p.add_argument("--height", type=int, default=1080)
+    p.add_argument("--ghost-alpha", type=float, default=0.18)
+    p.add_argument(
+        "--note", help="Optional explanatory caption; does not alter simulation"
+    )
     p.add_argument("--left-label")
     p.add_argument("--right-label")
     p.add_argument(
@@ -38,15 +44,21 @@ def main():
         ),
     )
     a = p.parse_args()
+    if not 0 <= a.ghost_alpha <= 1:
+        p.error("ghost-alpha must be in [0,1]")
+    if a.width < 640 or a.width % 2 or a.height < 360 or a.seconds <= 0 or a.start < 0:
+        p.error(
+            "Use even width >=640, height >=360, positive duration and nonnegative start"
+        )
     a.output.mkdir(parents=True, exist_ok=True)
     model = load_comparison_model(a.scene)
     for geom_id in range(model.ngeom):
         body_name = model.body(int(model.geom_bodyid[geom_id])).name
         if body_name.startswith("ref_"):
-            model.geom_rgba[geom_id] = (0.25, 0.65, 1.0, 0.18)
-    width, height = (640, 720) if a.baseline else (1280, 720)
-    model.vis.global_.offwidth = 1280
-    model.vis.global_.offheight = 720
+            model.geom_rgba[geom_id] = (0.25, 0.65, 1.0, a.ghost_alpha)
+    width, height = (a.width // 2, a.height) if a.baseline else (a.width, a.height)
+    model.vis.global_.offwidth = a.width
+    model.vis.global_.offheight = a.height
     model.vis.headlight.ambient[:] = 0.5
     model.vis.headlight.diffuse[:] = 0.65
     renderer = mujoco.Renderer(model, height=height, width=width)
@@ -62,14 +74,23 @@ def main():
     camera.distance = 3.2
     camera.azimuth = 135
     camera.elevation = -12
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20)
-    small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
+    scale = height / 720
+    font = ImageFont.truetype(
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", round(20 * scale)
+    )
+    small = ImageFont.truetype(
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", round(16 * scale)
+    )
+
+    def box(coords):
+        return tuple(round(v * scale) for v in coords)
+
     metrics = json.loads((a.results / "metrics.json").read_text())
     baseline_label = None
+    baseline_metrics = None
     if a.baseline:
-        baseline_backend = json.loads((a.baseline / "metrics.json").read_text())[
-            "backend"
-        ]
+        baseline_metrics = json.loads((a.baseline / "metrics.json").read_text())
+        baseline_backend = baseline_metrics["backend"]
         baseline_label = {
             "mujoco": "UniLab / MuJoCo",
             "mjwarp": "UniLab / MuJoCo-Warp",
@@ -88,10 +109,21 @@ def main():
     try:
         for clip in a.clips:
             target = np.load(a.results / (clip + ".npz"))
-            sources = [(target, a.right_label or "MotrixLab / MotrixSim")]
+            sources = [
+                (
+                    target,
+                    a.right_label or "MotrixLab / MotrixSim",
+                    metrics["per_clip"][clip],
+                )
+            ]
             if a.baseline:
                 sources.insert(
-                    0, (np.load(a.baseline / (clip + ".npz")), baseline_label)
+                    0,
+                    (
+                        np.load(a.baseline / (clip + ".npz")),
+                        baseline_label,
+                        baseline_metrics["per_clip"][clip],
+                    ),
                 )
             first = round(a.start * 50)
             last = min(len(target["policy"]), round((a.start + a.seconds) * 50))
@@ -117,7 +149,7 @@ def main():
             try:
                 for index in range(first, last, 2):
                     panels = []
-                    for track, label in sources:
+                    for track, label, clip_metrics in sources:
                         j = min(index, len(track["policy"]) - 1)
                         pol = track["policy"][j]
                         ref = track["reference"][j]
@@ -130,37 +162,78 @@ def main():
                         renderer.update_scene(data, camera=camera)
                         im = Image.fromarray(renderer.render())
                         d = ImageDraw.Draw(im)
-                        d.rectangle((0, 0, width, 84), fill=(16, 24, 39))
-                        d.text((16, 10), label, font=font, fill=(255, 255, 255))
+                        d.rectangle(
+                            (0, 0, width, round((112 if a.note else 84) * scale)),
+                            fill=(16, 24, 39),
+                        )
+                        d.text(box((16, 10)), label, font=font, fill=(255, 255, 255))
                         d.text(
-                            (16, 43),
+                            box((16, 43)),
                             f"{clip}   t={index / 50:.2f}s",
                             font=font,
                             fill=(190, 216, 245),
                         )
-                        if index >= len(track["policy"]):
-                            d.rectangle((10, 94, width - 10, 147), fill=(135, 25, 35))
+                        if a.note:
                             d.text(
-                                (18, 100),
+                                box((16, 77)), a.note, font=small, fill=(190, 216, 245)
+                            )
+                        if clip_metrics["incomplete"]:
+                            badge, color = "PARTIAL", (133, 93, 15)
+                        elif clip_metrics["failed"]:
+                            badge, color = "FULL: FAIL", (135, 25, 35)
+                        else:
+                            badge, color = "FULL: PASS", (20, 104, 73)
+                        d.rectangle(
+                            (
+                                width - round(132 * scale),
+                                round(8 * scale),
+                                width - round(8 * scale),
+                                round(34 * scale),
+                            ),
+                            fill=color,
+                        )
+                        d.text(
+                            (width - round(126 * scale), round(10 * scale)),
+                            badge,
+                            font=small,
+                            fill="white",
+                        )
+                        if index >= len(track["policy"]):
+                            d.rectangle(
+                                (
+                                    round(10 * scale),
+                                    round(94 * scale),
+                                    width - round(10 * scale),
+                                    round(147 * scale),
+                                ),
+                                fill=(135, 25, 35),
+                            )
+                            d.text(
+                                box((18, 100)),
                                 "ROLLOUT ENDED - last frame held",
                                 font=small,
                                 fill="white",
                             )
                             d.text(
-                                (18, 122),
+                                box((18, 122)),
                                 f"Last recorded t={j / 50:.2f}s; no further simulation",
                                 font=small,
                                 fill="white",
                             )
-                        d.rectangle((0, height - 74, width, height), fill=(16, 24, 39))
+                        d.rectangle(
+                            (0, height - round(74 * scale), width, height),
+                            fill=(16, 24, 39),
+                        )
                         d.text(
-                            (16, height - 65),
-                            "Solid: policy + physics | Blue: reference ghost",
+                            (round(16 * scale), height - round(65 * scale)),
+                            "Solid: policy + physics | Blue: reference ghost"
+                            if a.ghost_alpha
+                            else "Recorded policy-driven physical rollout",
                             font=small,
                             fill=(230, 240, 250),
                         )
                         d.text(
-                            (16, height - 38),
+                            (round(16 * scale), height - round(38 * scale)),
                             "50 Hz policy / 200 Hz physics | no external support",
                             font=small,
                             fill=(190, 216, 245),
@@ -196,6 +269,10 @@ def main():
         json.dumps(
             {
                 "graphics": graphics,
+                "resolution": [a.width, a.height],
+                "fps": 25,
+                "reference_ghost_alpha": a.ghost_alpha,
+                "note": a.note,
                 "clips": all_meta,
                 "reference_ghost": "XY aligned for display only; never applied to physical simulation",
             },

@@ -1,0 +1,93 @@
+"""Fail closed on partial episodes, invalid metrics, or an unvalidated promotion."""
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+
+def validate(result, expected_clips=40):
+    errors = []
+    rows = result.get("per_clip", {})
+    if result.get("start_fraction", 0.0) != 0.0:
+        errors.append("Full-clip acceptance requires starting at frame zero")
+    if len(rows) != expected_clips or result.get("clips") != expected_clips:
+        errors.append(f"Expected {expected_clips} distinct clips")
+    for name, row in rows.items():
+        if (
+            row["failed"]
+            or row["incomplete"]
+            or row["steps"] != row["expected_steps"]
+            or row["steps"] <= 0
+        ):
+            errors.append(f"{name}: episode did not complete successfully")
+        for key in ("normalized_return", "joint_rmse_rad", "root_rmse_m"):
+            if not math.isfinite(row[key]):
+                errors.append(f"{name}: non-finite {key}")
+    if (
+        result.get("failed_clips")
+        or result.get("incomplete_clips")
+        or result.get("success_rate") != 1.0
+    ):
+        errors.append("Aggregate success is not 100%")
+    return errors
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--metrics", nargs="+", required=True, type=Path)
+    p.add_argument("--expected-clips", type=int, default=40)
+    p.add_argument("--output", type=Path)
+    p.add_argument("--require-distinct-noise-seeds", type=int, default=0)
+    a = p.parse_args()
+    reports = []
+    noise_seeds = set()
+    policies = set()
+    for path in a.metrics:
+        result = json.loads(path.read_text())
+        errors = validate(result, a.expected_clips)
+        if result.get("noise_scale", 0) > 0:
+            noise_seeds.add(result["seed"])
+        policies.add(
+            (
+                result["checkpoint_sha256"],
+                result.get("action_gain", 1.0),
+                result.get("inference_precision", "checkpoint"),
+                result.get("collision_geometry", "original"),
+                result.get("floor_gain"),
+            )
+        )
+        reports.append(
+            {
+                "file": str(path),
+                "passed": not errors,
+                "errors": errors,
+                "checkpoint_sha256": result["checkpoint_sha256"],
+                "action_gain": result.get("action_gain", 1.0),
+                "seed": result.get("seed", 0),
+                "noise_scale": result.get("noise_scale", 0),
+                "normalized_return": result["normalized_return"],
+            }
+        )
+    errors = []
+    if len(noise_seeds) < a.require_distinct_noise_seeds:
+        errors.append("Insufficient distinct seeds with nonzero observation noise")
+    if a.require_distinct_noise_seeds and len(policies) != 1:
+        errors.append(
+            "Noise repetitions must evaluate one identical deployed controller"
+        )
+    report = {
+        "passed": all(row["passed"] for row in reports) and not errors,
+        "errors": errors,
+        "runs": reports,
+        "noise_seeds": sorted(noise_seeds),
+    }
+    if a.output:
+        a.output.parent.mkdir(parents=True, exist_ok=True)
+        a.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    raise SystemExit(0 if report["passed"] else 1)
+
+
+if __name__ == "__main__":
+    main()

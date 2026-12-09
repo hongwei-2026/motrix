@@ -6,6 +6,8 @@ if [[ -f /etc/network_turbo ]]; then source /etc/network_turbo >/dev/null 2>&1; 
 export PATH="/root/miniconda3/bin:$HOME/.local/bin:$PATH"
 export UV_CACHE_DIR=${UV_CACHE_DIR:-$ROOT/.cache/uv}
 export HF_HOME=${HF_HOME:-$ROOT/.cache/huggingface}
+export UV_HTTP_TIMEOUT=${UV_HTTP_TIMEOUT:-120}
+export UV_HTTP_RETRIES=${UV_HTTP_RETRIES:-8}
 UNI_PIN=da1f0a57e23d0dc59f52365c46cfbce9c8db2be3
 MXL_PIN=b59ac406dff4a9ee02b601ef98f994322fac02ae
 command -v uv >/dev/null || python -m pip install --index-url https://pypi.org/simple uv
@@ -31,7 +33,7 @@ if ! "$PY" -c 'import torch; assert torch.__version__.startswith("2.8.0"); asser
 fi
 # Explicit wheel set: current upstream's lock now requests torch 2.14, which is
 # unnecessary for this validated legacy checkpoint port. Do not resync that lock.
-uv pip install --python "$PY" --no-deps -r "$ROOT/requirements-runtime.txt"
+uv pip install --python "$PY" --index-url "${SM_PYPI_INDEX:-https://pypi.org/simple}" --no-deps -r "$ROOT/requirements-runtime.txt"
 uv pip install --python "$PY" --no-deps --no-binary imageio-ffmpeg imageio-ffmpeg==0.6.0
 uv pip install --python "$PY" --no-deps --index-url https://pypi.motphys.com/simple 'motrixsim-core===1.0.1.dev143439+nightly'
 uv pip install --python "$PY" --no-deps -e "$ROOT/MotrixLab/motrix_env_core" -e "$ROOT/MotrixLab/motrix_env_motrixsim" array-api-compat==1.15.0
@@ -39,6 +41,7 @@ mkdir -p "$ROOT/checkpoints/lafan1" "$ROOT/outputs"
 WEIGHT=$ROOT/checkpoints/lafan1/pretrained.pt
 if [[ ! -f "$WEIGHT" ]]; then
   curl -fL --retry 3 https://github.com/Motphys/Uni-SuperMimic/releases/download/checkpoints-v1/lafan1_ckpt_012000.pt -o "$WEIGHT.part"
+  echo "2ee3cb2a4e4c12518087bd595a23e6ab9a0e47e2f53170d14dc449539f8a8ff3  $WEIGHT.part" | sha256sum --check
   mv "$WEIGHT.part" "$WEIGHT"
 fi
 echo "2ee3cb2a4e4c12518087bd595a23e6ab9a0e47e2f53170d14dc449539f8a8ff3  $WEIGHT" | sha256sum --check

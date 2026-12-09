@@ -3,19 +3,29 @@
     "renderer": "b'NVIDIA RTX PRO 6000 Blackwell Workstation Edition/PCIe/SSE2'",
     "vendor": "b'NVIDIA Corporation'"
   },
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 25,
+  "reference_ghost_alpha": 0.0,
+  "note": null,
   "clips": [
     {
       "clip": "dance1_subject1",
       "frames": 300,
       "fps": 25,
       "metrics": {
-        "normalized_return": 0.7937883734703064,
+        "normalized_return": 0.7951772212982178,
         "steps": 6573,
         "expected_steps": 6573,
         "failed": false,
         "incomplete": false,
-        "root_rmse_m": 0.9437815546989441,
-        "joint_rmse_rad": 0.13114461302757263
+        "root_rmse_m": 0.5673189759254456,
+        "joint_rmse_rad": 0.14009618759155273,
+        "height_margin_m": 0.17805856466293335,
+        "tilt_margin": 0.3049096465110779,
+        "terminal": null
       }
     },
     {
@@ -23,13 +33,16 @@
       "frames": 300,
       "fps": 25,
       "metrics": {
-        "normalized_return": 0.7931663393974304,
+        "normalized_return": 0.7930437922477722,
         "steps": 12221,
         "expected_steps": 12221,
         "failed": false,
         "incomplete": false,
-        "root_rmse_m": 1.1857264041900635,
-        "joint_rmse_rad": 0.12482025474309921
+        "root_rmse_m": 1.312950611114502,
+        "joint_rmse_rad": 0.13304807245731354,
+        "height_margin_m": 0.16224324703216553,
+        "tilt_margin": 0.7275780439376831,
+        "terminal": null
       }
     },
     {
@@ -37,13 +50,16 @@
       "frames": 300,
       "fps": 25,
       "metrics": {
-        "normalized_return": 0.8723131418228149,
+        "normalized_return": 0.8721296191215515,
         "steps": 13065,
         "expected_steps": 13065,
         "failed": false,
         "incomplete": false,
-        "root_rmse_m": 0.7577266693115234,
-        "joint_rmse_rad": 0.10776682943105698
+        "root_rmse_m": 0.8180742263793945,
+        "joint_rmse_rad": 0.11268956959247589,
+        "height_margin_m": 0.20722991228103638,
+        "tilt_margin": 0.765475869178772,
+        "terminal": null
       }
     }
   ],

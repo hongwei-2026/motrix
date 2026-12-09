@@ -11,7 +11,7 @@ import numpy as np
 import torch
 
 from unisupermimic.inference import ActorRunner
-from unisupermimic_g1.tasks.g1_super_mimic.evaluate import load_policy
+from actor_loader import load_policy
 from unisupermimic_g1.tasks.g1_super_mimic.render import flattened_qpos, reference_qpos
 from unisupermimic.contracts import STATE_KEY, TRANSITION_KEY
 from contract import make_environment
@@ -42,6 +42,8 @@ def main():
         default=["dance1_subject1", "jumps1_subject1", "walk1_subject1"],
     )
     a = p.parse_args()
+    if a.backend != "motrixlab" and a.action_gain != 1.0:
+        p.error("--action-gain calibrates only the native MotrixLab controller")
     torch.set_num_threads(8)
     torch.manual_seed(0)
     a.output.mkdir(parents=True, exist_ok=True)
@@ -59,6 +61,7 @@ def main():
     )
     if a.clips and len(ids) != len(a.clips):
         raise ValueError("Unknown or duplicate clip name")
+    selected_ids = ids.clone()
     if a.backend == "motrixlab":
         from motrixlab_g1 import MotrixLabG1
 
@@ -92,6 +95,10 @@ def main():
     runner.restart(current)
     dev = mdp.default_q.device
     active = torch.ones(num, dtype=torch.bool, device=dev)
+    if a.backend != "motrixlab" and a.clips:
+        active.zero_()
+        active[selected_ids] = True
+    selection = active.clone()
     totals = torch.zeros(num, device=dev)
     steps = torch.zeros(num, dtype=torch.long, device=dev)
     failed = torch.zeros(num, dtype=torch.bool, device=dev)
@@ -99,7 +106,9 @@ def main():
     joint_sq = torch.zeros_like(root_sq)
     names = [mdp.motion.names[i] for i in ids.tolist()]
     recordings = {
-        i: {"policy": [], "reference": []} for i, n in enumerate(names) if n in a.record
+        i: {"policy": [], "reference": []}
+        for i, n in enumerate(names)
+        if n in a.record and selection[i]
     }
     start = time.monotonic()
     tick = 0
@@ -120,10 +129,10 @@ def main():
             tr = out.info[TRANSITION_KEY]
             nxt = out.info[STATE_KEY]
         ps = mdp.codec.unflatten(tr["s1"])
-        ref = mdp.motion.ref_state(torch.minimum(tr["f"] + 1, mdp.motion.clip_end[ids]))
-        root_sq += ((ps[0] - ref[0]) ** 2).sum(-1) * active
-        joint_sq += ((ps[4] - ref[4]) ** 2).mean(-1) * active
-        totals += tr["r"] * active
+        ref = mdp.motion.ref_state(tr["f"])
+        root_sq += torch.where(active, ((ps[0] - ref[0]) ** 2).sum(-1), 0.0)
+        joint_sq += torch.where(active, ((ps[4] - ref[4]) ** 2).mean(-1), 0.0)
+        totals += torch.where(active, tr["r"], 0.0)
         steps += active.long()
         failed |= tr["term"] & active
         active &= ~tr["done"]
@@ -153,6 +162,7 @@ def main():
             "joint_rmse_rad": float((joint_sq[i] / steps[i].clamp(min=1)).sqrt()),
         }
         for i, n in enumerate(names)
+        if selection[i]
     }
     result = {
         "backend": a.backend,
@@ -167,11 +177,13 @@ def main():
         "history_frames": mdp.history_length,
         "goal_dim": mdp.goal_dim,
         "action_dim": 29,
-        "clips": len(names),
+        "metric_protocol": "v2: errors use current reference, matching reward and termination",
+        "runtime_friction": 1.0,
+        "clips": len(rows),
         "failed_clips": int(failed.sum()),
         "incomplete_clips": int(active.sum()),
         "success_rate": float((~failed & ~active).float().mean()),
-        "normalized_return": float(normalized.mean()),
+        "normalized_return": float(normalized[selection].mean()),
         "elapsed_seconds": time.monotonic() - start,
         "per_clip": rows,
     }

@@ -10,7 +10,7 @@ cd "$UPSTREAM"
 ACTION=${1:-evaluate}
 shift || true
 case "$ACTION" in
-  evaluate|render_demo|fine_tune) exec "$PYTHON" "$ROOT/$ACTION.py" "$@" ;;
+  evaluate|render_demo|fine_tune|ppo_adapt|benchmark|verify_contract|interpolate_policy|fetch_policy|acceptance) exec "$PYTHON" "$ROOT/$ACTION.py" "$@" ;;
   python) exec "$PYTHON" "$@" ;;
-  *) echo "Usage: bash run.sh {evaluate|render_demo|fine_tune|python} [arguments]" >&2; exit 2 ;;
+  *) echo "Usage: bash run.sh {evaluate|render_demo|fine_tune|benchmark|verify_contract|interpolate_policy|fetch_policy|acceptance|python} [arguments]" >&2; exit 2 ;;
 esac
