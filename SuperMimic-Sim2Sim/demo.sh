@@ -13,7 +13,11 @@ GAIN=$(bash run.sh python -c 'import json,os; print(json.load(open(os.environ["S
 PRECISION=$(bash run.sh python -c 'import json,os; print(json.load(open(os.environ["SM_DEPLOY_MANIFEST"])).get("inference_precision", "checkpoint"))')
 GEOMETRY=$(bash run.sh python -c 'import json,os; print(json.load(open(os.environ["SM_DEPLOY_MANIFEST"])).get("collision_geometry", "original"))')
 FLOOR_GAIN=$(bash run.sh python -c 'import json,os; p=json.load(open(os.environ["SM_DEPLOY_MANIFEST"])); print("" if p.get("floor_gain") is None else p["floor_gain"])')
-OPTIONS=(--collision-geometry "$GEOMETRY")
+PHYSICS_HZ=$(bash run.sh python -c 'import json,os; print(json.load(open(os.environ["SM_DEPLOY_MANIFEST"])).get("physics_hz", 200))')
+REFERENCE_BLEND=$(bash run.sh python -c 'import json,os; print(json.load(open(os.environ["SM_DEPLOY_MANIFEST"])).get("reference_joint_blend", 0.0))')
+INFERENCE_BATCH=$(bash run.sh python -c 'import json,os; print(json.load(open(os.environ["SM_DEPLOY_MANIFEST"])).get("inference_batch_size", 0))')
+OPTIONS=(--collision-geometry "$GEOMETRY" --physics-hz "$PHYSICS_HZ"
+  --reference-joint-blends "$REFERENCE_BLEND" --inference-batch-size "$INFERENCE_BATCH")
 if [[ -n "$FLOOR_GAIN" ]]; then OPTIONS+=(--floor-gain "$FLOOR_GAIN"); fi
 TORCHDYNAMO_DISABLE=1 bash run.sh benchmark \
   --checkpoints "$POLICY" --gains "$GAIN" --precision "$PRECISION" "${OPTIONS[@]}" \
