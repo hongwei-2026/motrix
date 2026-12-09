@@ -9,6 +9,38 @@ from unisupermimic_g1.tasks.g1_super_mimic.evaluate import (
 )
 
 
+class FixedBatchPolicy(torch.nn.Module):
+    """Use one GEMM batch shape, padding the final inference chunk with copies.
+
+    Normalizers are frozen during evaluation. Padding therefore cannot change
+    another row's observation or goal; only the CUDA matrix kernel shape is fixed.
+    """
+
+    def __init__(self, actor, batch_size):
+        super().__init__()
+        if batch_size < 1 or getattr(actor, "uses_aux", False):
+            raise ValueError(
+                "Fixed inference batches require a positive size and MLP actor"
+            )
+        self.actor = actor
+        self.batch_size = batch_size
+
+    def forward(self, history, goal):
+        outputs = []
+        for start in range(0, len(history), self.batch_size):
+            count = min(self.batch_size, len(history) - start)
+            padded_history = history.new_empty((self.batch_size, *history.shape[1:]))
+            padded_history[:count].copy_(history[start : start + count])
+            padded_history[count:].copy_(history[start + count - 1])
+            padded_goal = None
+            if goal is not None:
+                padded_goal = goal.new_empty((self.batch_size, *goal.shape[1:]))
+                padded_goal[:count].copy_(goal[start : start + count])
+                padded_goal[count:].copy_(goal[start + count - 1])
+            outputs.append(self.actor(padded_history, padded_goal)[:count])
+        return torch.cat(outputs)
+
+
 class MixedHeadPolicy(Policy):
     """Retain the pretrained BF16 backbone; compute its final linear head in FP32."""
 

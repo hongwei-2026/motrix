@@ -99,6 +99,14 @@ SM_SIM_THREADS=4 bash run.sh ppo_adapt \
 
 该对照与纯策略是不同控制器，beta 会进入验收身份，不能混合各自的噪声证据。三段动作、100 步、含噪声的短测已验证数据流有限；完整 40 段评测正在进行。默认 beta 仍为 0，公开预览的控制器不变。仅全 FP32 推理也未自动解决所有动作，seed 22 在另一段起身动作中失败，记录见 `results/preview_full_fp32_seed22_rejected_incomplete.json`。
 
+## 推理批量的数值检查
+
+在同一张 GPU 上，取每段动作 46% 处的参考状态组成 40 行相同输入，分别按 40 行与重复后的 160 行运行网络。原 BF16 网络输出的动作最大绝对差为 0.0625；仅输出层 FP32 仍有 0.03118；全 FP32 降至 2.38e-6。这里的数值是动作单位，不是关节角。完整输入协议、精度和设备信息见 `results/inference_batch_precision_probe.json`；该数值检查不能单独证明全部物理失败的唯一原因。
+
+增加 `benchmark.py --inference-batch-size 40`：将推理拆成固定的 40 行，最后不足 40 行时复制本行输入作填充，输出时丢弃填充行。网络是逐行 MLP，归一化统计冻结，不会从其他行获取信息，也不增加物理环境。数值检查中，固定批量后 40 行与 160 行输入的同一输出完全相同，单行输入填充后与原 40 行的对应输出也完全相同（最大差均为 0）。
+
+固定推理批量同样作为控制器身份的一部分，不能与自适应批量混合提交噪声证据。完整动作验收仍在运行，未据此更改公开预览权重或宣称稳定性问题已解决。
+
 ## 复现范围与录像
 
 安装在独立目录与新 venv 中完成；共享基础系统 CUDA/PyTorch 和 wheel 缓存。上游源码、数据、权重及环境来源见 `results/clean_setup_provenance.json`。无噪声 40 段完整复现与录像已通过，见 `results/preview_nominal.json` 和 `results/preview_nominal_acceptance.json`。

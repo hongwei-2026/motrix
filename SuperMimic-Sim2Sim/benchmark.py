@@ -17,7 +17,7 @@ from contract import make_environment
 from evaluate import sha256
 from motrixlab_g1 import MotrixLabG1
 from unisupermimic.inference import ActorRunner
-from actor_loader import load_policy
+from actor_loader import FixedBatchPolicy, load_policy
 from unisupermimic_g1.tasks.g1_super_mimic.render import flattened_qpos, reference_qpos
 
 
@@ -87,6 +87,7 @@ def main():
     p.add_argument("--start-fraction", type=float, default=0.0)
     p.add_argument("--max-steps", type=int, default=0)
     p.add_argument("--physics-hz", type=int, default=200)
+    p.add_argument("--inference-batch-size", type=int, default=0)
     p.add_argument(
         "--reject-on-failure",
         action="store_true",
@@ -102,6 +103,8 @@ def main():
         p.error("reference-joint-blends must be in [0,1]")
     if a.physics_hz < 50 or a.physics_hz % 50:
         p.error("physics-hz must be a positive multiple of 50")
+    if a.inference_batch_size < 0:
+        p.error("inference-batch-size must be nonnegative (0 means adaptive)")
     torch.set_num_threads(8)
     torch.manual_seed(a.seed)
     if a.precision == "fp32":
@@ -174,6 +177,8 @@ def main():
         )
         if a.precision == "fp32":
             actor.amp_dtype = None
+        if a.inference_batch_size:
+            actor = FixedBatchPolicy(actor, a.inference_batch_size)
         runner = StressRunner(
             actor,
             mdp,
@@ -328,6 +333,7 @@ def main():
             "action_gain": gain,
             "reference_joint_blend": blend,
             "inference_precision": a.precision,
+            "inference_batch_size": a.inference_batch_size,
             "collision_geometry": a.collision_geometry,
             "floor_gain": a.floor_gain,
             "seed": seed,

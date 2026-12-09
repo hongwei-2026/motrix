@@ -39,6 +39,7 @@ bash demo.sh
 - `contract.py` / `legacy_contract.py`：恢复 99 维观测、10 帧历史、730 维未来条件和原始增量世界模型。
 - `motrixlab_g1.py`：原生 MotrixLab DirectEnv、名称映射、四元数转换、重置和真实动力学 step。
 - `benchmark.py`：完整片段、参数对照和独立噪声种子的批量评测。
+- `actor_loader.py`：恢复权重标注的推理精度，并提供固定批量推理对照；批量数值差异与实测范围见实验记录。
 - `fine_tune.py` / `interpolate_policy.py`：恢复预训练世界模型，约束输出层更新，再回溯筛选更新幅度。
 - `acceptance.py` / `select_controller.py`：拒绝部分片段、NaN、失败回合和未通过噪声验证的正式推广。
 - `render_demo.py`：通过 GPU EGL 将实测 qpos 导出为 3D 视频；可显示参考 ghost 与明确的失败停帧提示。

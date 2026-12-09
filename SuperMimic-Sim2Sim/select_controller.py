@@ -31,6 +31,7 @@ def main():
                     result.get("floor_gain"),
                     result.get("physics_hz", 200),
                     result.get("reference_joint_blend", 0.0),
+                    result.get("inference_batch_size", 0),
                 )
             ].append((path, result))
     candidates = []
@@ -42,6 +43,7 @@ def main():
         floor_gain,
         physics_hz,
         reference_joint_blend,
+        inference_batch_size,
     ), trials in groups.items():
         errors = []
         for path, result in trials:
@@ -73,6 +75,7 @@ def main():
             "floor_gain": floor_gain,
             "physics_hz": physics_hz,
             "reference_joint_blend": reference_joint_blend,
+            "inference_batch_size": inference_batch_size,
             "eligible": not errors,
             "errors": errors,
             "nominal_return": min(

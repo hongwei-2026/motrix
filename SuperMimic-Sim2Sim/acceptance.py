@@ -57,6 +57,7 @@ def main():
                 result.get("floor_gain"),
                 result.get("physics_hz", 200),
                 result.get("reference_joint_blend", 0.0),
+                result.get("inference_batch_size", 0),
             )
         )
         reports.append(
