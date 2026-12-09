@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "errors": [],
+  "runs": [
+    {
+      "file": "SuperMimic-Sim2Sim\\results\\preview_nominal.json",
+      "passed": true,
+      "errors": [],
+      "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+      "action_gain": 1.02,
+      "seed": 0,
+      "noise_scale": 0.0,
+      "normalized_return": 0.7977392047643661
+    },
+    {
+      "file": "SuperMimic-Sim2Sim\\results\\preview_noise_seed11.json",
+      "passed": true,
+      "errors": [],
+      "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+      "action_gain": 1.02,
+      "seed": 11,
+      "noise_scale": 0.1,
+      "normalized_return": 0.7973857462406159
+    },
+    {
+      "file": "SuperMimic-Sim2Sim\\results\\preview_noise_seed22.json",
+      "passed": true,
+      "errors": [],
+      "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+      "action_gain": 1.02,
+      "seed": 22,
+      "noise_scale": 0.1,
+      "normalized_return": 0.7972449749708176
+    },
+    {
+      "file": "SuperMimic-Sim2Sim\\results\\preview_noise_seed33.json",
+      "passed": true,
+      "errors": [],
+      "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+      "action_gain": 1.02,
+      "seed": 33,
+      "noise_scale": 0.1,
+      "normalized_return": 0.7977777883410454
+    }
+  ],
+  "noise_seeds": [
+    11,
+    22,
+    33
+  ],
+  "minimum_success_rate": 0.975
+}
