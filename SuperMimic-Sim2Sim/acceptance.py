@@ -55,6 +55,7 @@ def main():
                 result.get("inference_precision", "checkpoint"),
                 result.get("collision_geometry", "original"),
                 result.get("floor_gain"),
+                result.get("physics_hz", 200),
             )
         )
         reports.append(

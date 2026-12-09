@@ -71,6 +71,10 @@ SM_SIM_THREADS=4 bash run.sh ppo_adapt \
 
 评测第二条实验的输出时必须同样指定 `--gains 1.02 --collision-geometry original`。训练配置和倍率保存在检查点中；`benchmark.py` 仍要求显式传入评测倍率，避免隐式改变已有实验的行为。
 
+精确凸包 PPO 的第 200、300 次检查点在起身动作筛查中分别出现噪声回合、无噪声回合硬终止，已拒绝；第 500 次检查点也在第 1299 步发生高度误差越限。前两个检查点的提前拒绝记录见 `results/ppo200300_screen_rejection.json`；第 500 次的部分评测见 `results/ppo500_screen_nominal_incomplete.json`，其中剩余片段明确标为 incomplete，不能当作完整平均分。
+
+`benchmark.py --reject-on-failure` 可在筛查中首次失败时提前结束，未完成回合仍被验收拒绝。默认评测继续跑完整段。另提供 `--physics-hz` 研究物理离散步长的影响，控制频率固定为 50Hz；默认仍为 200Hz。不同物理频率会分组保存，不能混合充当同一控制器的噪声证据；选择其他频率时，`select_controller.py` 也必须显式指定相同的 `--physics-hz`。
+
 ## 复现范围与录像
 
 安装在独立目录与新 venv 中完成；共享基础系统 CUDA/PyTorch 和 wheel 缓存。上游源码、数据、权重及环境来源见 `results/clean_setup_provenance.json`。无噪声 40 段完整复现与录像已通过，见 `results/preview_nominal.json` 和 `results/preview_nominal_acceptance.json`。

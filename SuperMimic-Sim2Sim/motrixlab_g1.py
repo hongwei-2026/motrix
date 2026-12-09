@@ -89,6 +89,7 @@ class MotrixLabG1(DirectEnv):
         friction=1.0,
         floor_gain=None,
         reset_windows=None,
+        physics_hz=200,
     ):
         import mujoco
         import motrixsim
@@ -145,7 +146,14 @@ class MotrixLabG1(DirectEnv):
             [action_scale(n) for n in G1_JOINT_NAMES], device=self.device
         )
         self.current_action = self.previous.clone()
-        cfg = G1TrackingCfg(scene=SceneCfg(file=str(scene)))
+        if physics_hz < 50 or physics_hz % 50:
+            raise ValueError(
+                "physics_hz must be a positive multiple of control Hz (50)"
+            )
+        self.physics_hz = physics_hz
+        cfg = G1TrackingCfg(
+            scene=SceneCfg(file=str(scene)), sim=SimCfg(dt=1.0 / physics_hz)
+        )
         super().__init__(cfg, count, backend="motrixsim", headless=True)
         names = tuple(G1_JOINT_NAMES)
         self.reads = self.sim.compile_reads(

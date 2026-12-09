@@ -1,7 +1,7 @@
 """Batched native-physics controller selection and independent stress evaluation.
 
-Every cohort uses the same clips and hard termination. Only a constant global
-control gain is calibrated; no per-clip correction or reference-state overwrite.
+Every cohort uses the same clips and hard termination. Checkpoints and explicit
+control/physics settings are compared without reference-state overwrite.
 """
 
 import argparse
@@ -85,12 +85,20 @@ def main():
     p.add_argument("--noise-scale", type=float, default=0.0)
     p.add_argument("--start-fraction", type=float, default=0.0)
     p.add_argument("--max-steps", type=int, default=0)
+    p.add_argument("--physics-hz", type=int, default=200)
+    p.add_argument(
+        "--reject-on-failure",
+        action="store_true",
+        help="Stop screening at the first hard failure; unfinished episodes remain incomplete",
+    )
     p.add_argument("--record", nargs="*", default=[])
     a = p.parse_args()
     if not 0 <= a.start_fraction < 1 or a.noise_scale < 0:
         p.error("start-fraction must be in [0,1), noise-scale must be nonnegative")
     if any(not 0 < g < 2 for g in a.gains):
         p.error("gains must be in (0,2)")
+    if a.physics_hz < 50 or a.physics_hz % 50:
+        p.error("physics-hz must be a positive multiple of 50")
     torch.set_num_threads(8)
     torch.manual_seed(a.seed)
     if a.precision == "fp32":
@@ -137,7 +145,14 @@ def main():
         scene = prepare_compound_hulls(
             scene, Path.cwd().parent / "runtime_assets/compound_collision_hulls"
         )
-    env = MotrixLabG1(scene, mdp, ids, gains[:, None], floor_gain=a.floor_gain)
+    env = MotrixLabG1(
+        scene,
+        mdp,
+        ids,
+        gains[:, None],
+        floor_gain=a.floor_gain,
+        physics_hz=a.physics_hz,
+    )
     offsets = ((mdp.motion.clip_len[ids] - 2) * a.start_fraction).long()
     env.initial_frames += offsets
     env.initialize()
@@ -188,6 +203,7 @@ def main():
     terminal = {}
     start = time.monotonic()
     tick = 0
+    rejected_early = False
     while bool(active.any()) and (not a.max_steps or tick < a.max_steps):
         if recordings:
             # One readback for all displayed episodes; no per-clip GPU stalls.
@@ -252,6 +268,13 @@ def main():
         active &= ~tr["done"]
         current = env.record()
         tick += 1
+        if a.reject_on_failure and bool(new_fail.any()):
+            rejected_early = True
+            print(
+                "REJECTED_EARLY: hard failure; remaining episodes incomplete",
+                flush=True,
+            )
+            break
         if tick % 1000 == 0:
             print(
                 "PROGRESS",
@@ -304,8 +327,9 @@ def main():
             "noise_scale": 0.0 if seed is None else a.noise_scale,
             "noise_distribution": "uniform +/- scaled training observation half-widths",
             "start_fraction": a.start_fraction,
+            "screening_rejected_early": rejected_early,
             "control_hz": 50,
-            "physics_hz": 200,
+            "physics_hz": a.physics_hz,
             "clips": width,
             "failed_clips": failures,
             "incomplete_clips": incomplete,

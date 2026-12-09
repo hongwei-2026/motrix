@@ -13,6 +13,7 @@ def main():
     p.add_argument("--runs", nargs="+", type=Path, required=True)
     p.add_argument("--require-noise-seeds", type=int, default=3)
     p.add_argument("--minimum-noise-scale", type=float, default=0.1)
+    p.add_argument("--physics-hz", type=int, default=200)
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
     groups = defaultdict(list)
@@ -28,6 +29,7 @@ def main():
                     result.get("inference_precision", "checkpoint"),
                     result.get("collision_geometry", "original"),
                     result.get("floor_gain"),
+                    result.get("physics_hz", 200),
                 )
             ].append((path, result))
     candidates = []
@@ -37,6 +39,7 @@ def main():
         precision,
         geometry,
         floor_gain,
+        physics_hz,
     ), trials in groups.items():
         errors = []
         for path, result in trials:
@@ -45,7 +48,7 @@ def main():
                 result.get("runtime_friction"),
                 result.get("control_hz"),
                 result.get("physics_hz"),
-            ) != (1.0, 50, 200):
+            ) != (1.0, 50, a.physics_hz):
                 errors.append(f"{path}: physical evaluation contract differs")
         nominal = [(path, r) for path, r in trials if r.get("noise_scale", 0) == 0]
         stress = [
@@ -66,6 +69,7 @@ def main():
             "inference_precision": precision,
             "collision_geometry": geometry,
             "floor_gain": floor_gain,
+            "physics_hz": physics_hz,
             "eligible": not errors,
             "errors": errors,
             "nominal_return": min(
