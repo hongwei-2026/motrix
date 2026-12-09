@@ -41,6 +41,10 @@ def main():
     p.add_argument("--target-kl", type=float, default=0.02)
     p.add_argument("--observation-noise", type=float, default=0.1)
     p.add_argument("--focus-fraction", type=float, default=0.5)
+    p.add_argument("--focus-start", type=float, default=0.7)
+    p.add_argument("--focus-end", type=float, default=0.9)
+    p.add_argument("--action-gain", type=float, default=1.0)
+    p.add_argument("--anchor-warm-start", action="store_true")
     p.add_argument(
         "--collision-geometry",
         choices=["original", "compound-hulls"],
@@ -51,6 +55,12 @@ def main():
     a = p.parse_args()
     if a.action_std <= 0 or not 0 <= a.focus_fraction < 1:
         p.error("Require positive action std and focus fraction in [0,1)")
+    if not 0 <= a.focus_start < a.focus_end <= 1:
+        p.error("Require 0 <= focus-start < focus-end <= 1")
+    if not 0 < a.action_gain < 2:
+        p.error("Require action-gain in (0,2)")
+    if a.anchor_warm_start and not a.warm_start:
+        p.error("anchor-warm-start requires warm-start")
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("highest")
     torch.manual_seed(a.seed)
@@ -73,7 +83,9 @@ def main():
     head = actor.dec[-1]
     head.requires_grad_(True)
     reference_actor = load_policy(
-        SimpleNamespace(supermimic_mdp=mdp, device="cuda"), original, device="cuda"
+        SimpleNamespace(supermimic_mdp=mdp, device="cuda"),
+        start_checkpoint if a.anchor_warm_start else original,
+        device="cuda",
     )
     teacher_weight = reference_actor.dec[-1].weight.detach().clone()
     teacher_bias = reference_actor.dec[-1].bias.detach().clone()
@@ -84,7 +96,7 @@ def main():
     focus = int(a.num_envs * a.focus_fraction)
     if focus:
         clip_ids[-focus:] = mdp.motion.names.index("jumps1_subject2")
-        lower[-focus:], upper[-focus:] = 0.7, 0.9
+        lower[-focus:], upper[-focus:] = a.focus_start, a.focus_end
     scene = Path(
         "tasks/g1_super_mimic/src/unisupermimic_g1/assets/robots/g1/scene_supermimic.xml"
     ).resolve()
@@ -94,7 +106,14 @@ def main():
         scene = prepare_compound_hulls(
             scene, Path.cwd().parent / "runtime_assets/compound_collision_hulls"
         )
-    env = MotrixLabG1(scene, mdp, clip_ids, training=True, reset_windows=(lower, upper))
+    env = MotrixLabG1(
+        scene,
+        mdp,
+        clip_ids,
+        action_gain=a.action_gain,
+        training=True,
+        reset_windows=(lower, upper),
+    )
     env.initialize()
     record = env.record()
     history = ObservationHistory(a.num_envs, mdp.history_length, mdp.obs_dim, "cuda")
@@ -166,6 +185,7 @@ def main():
             adaptation={
                 "method": "PPO on native MotrixLab transitions; frozen backbone; teacher KL; FP32 final decoder",
                 "collision_geometry": a.collision_geometry,
+                "action_gain": a.action_gain,
             },
         )
         torch.save(data, a.output / name)
@@ -196,6 +216,8 @@ def main():
                     h, vf = feature(record, history.values)
                     mean = F.linear(h, head.weight, head.bias)
                     action = mean + torch.randn_like(mean) * a.action_std
+                    if not torch.isfinite(action).all():
+                        raise RuntimeError("Nonfinite PPO action; refusing to simulate")
                     features[tick], value_features[tick], actions[tick] = h, vf, action
                     logprobs[tick] = logprob(mean, action)
                     values[tick] = critic(vf).squeeze(-1)
@@ -269,9 +291,15 @@ def main():
                                 ratio * adv[ids], ratio.clamp(0.9, 1.1) * adv[ids]
                             )
                             loss_pi = -surrogate.mean() + a.teacher_kl * anchor
+                            if not torch.isfinite(loss_pi):
+                                raise RuntimeError(
+                                    "Nonfinite PPO actor loss; refusing to export"
+                                )
                             opt_pi.zero_grad(set_to_none=True)
                             loss_pi.backward()
-                            nn.utils.clip_grad_norm_(head.parameters(), 0.5)
+                            nn.utils.clip_grad_norm_(
+                                head.parameters(), 0.5, error_if_nonfinite=True
+                            )
                             opt_pi.step()
                             stats.update(
                                 actor_loss=float(loss_pi.detach()),
@@ -286,7 +314,9 @@ def main():
                         )
                     opt_v.zero_grad(set_to_none=True)
                     loss_v.backward()
-                    nn.utils.clip_grad_norm_(critic.parameters(), 1.0)
+                    nn.utils.clip_grad_norm_(
+                        critic.parameters(), 1.0, error_if_nonfinite=True
+                    )
                     opt_v.step()
                     stats["value_loss"] = float(loss_v.detach())
             if iteration % 10 == 0 or iteration == a.iterations:

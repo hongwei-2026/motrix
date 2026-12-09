@@ -44,9 +44,38 @@ V1 的 39/40 迁移结果和 0/40 的失败微调已原样保存在 [EXPERIMENT_
 
 后续实验在修复凸包的原生引擎中直接采集轨迹进行 PPO 微调。冻结预训练主干与归一化，仅训练输出层；输出层使用 FP32，避免很小的更新在输出处被 BF16 舍入。使用教师 KL 约束、真实回报与终止信号，并在训练重置中增加困难片段后段的采样。训练、保存、重新加载和短程推理已通过；正式完整评测仍待训练完成后执行，当前发布的预览权重不包含这一轮 PPO。
 
+原始几何的第二条 PPO 实验从阶段策略开始，保留动作倍率 1.02，并以阶段策略为教师；困难片段的训练重置窗口收窄至 90%–99%，其余环境仍覆盖全部动作。该窗口只用于训练，验收始终从首帧开始。新参数已完成 8 环境、3 次迭代的真实物理短测，96 条转移全部有限；短测不构成完整动作成功证据。新增非有限动作、损失和梯度检查，防止导出数值损坏的训练结果。
+
+阶段权重可通过 `fetch_policy.py` 获取。以下两条是后续实验的复现命令，**训练输出尚未通过稳定版验收**：
+
+```bash
+# 精确凸包上的原生 PPO；需要先安装 requirements-geometry.txt。
+SM_SIM_THREADS=8 bash run.sh ppo_adapt \
+  --checkpoint ../checkpoints/lafan1/pretrained.pt \
+  --output ../outputs/ppo_native_v2 --iterations 1000 \
+  --num-envs 256 --rollout 16 --epochs 3 --minibatch 1024 \
+  --critic-warmup 100 --save-every 100
+
+# 原始几何、阶段权重教师与后段课程。
+Uni-SuperMimic/.venv-fast/bin/python fetch_policy.py
+SM_SIM_THREADS=4 bash run.sh ppo_adapt \
+  --checkpoint ../checkpoints/lafan1/pretrained.pt \
+  --warm-start ../checkpoints/g1_motrixsim_v2.pt --anchor-warm-start \
+  --collision-geometry original --action-gain 1.02 \
+  --focus-start 0.90 --focus-end 0.99 --teacher-kl 0.2 \
+  --actor-lr 0.0000005 --action-std 0.02 \
+  --iterations 750 --num-envs 128 --rollout 16 --epochs 3 \
+  --minibatch 1024 --critic-warmup 100 --save-every 100 \
+  --output ../outputs/ppo_original_v3
+```
+
+评测第二条实验的输出时必须同样指定 `--gains 1.02 --collision-geometry original`。训练配置和倍率保存在检查点中；`benchmark.py` 仍要求显式传入评测倍率，避免隐式改变已有实验的行为。
+
 ## 复现范围与录像
 
 安装在独立目录与新 venv 中完成；共享基础系统 CUDA/PyTorch 和 wheel 缓存。上游源码、数据、权重及环境来源见 `results/clean_setup_provenance.json`。无噪声 40 段完整复现与录像已通过，见 `results/preview_nominal.json` 和 `results/preview_nominal_acceptance.json`。
+
+预览版已公开发布。独立安装目录从公开 Release 链接重新下载权重并通过 SHA256 校验，记录见 `results/preview_release_verification.json`。
 
 视频是由实测物理状态离屏绘制的 3D 录像。每段展示是完整评测中的片段，画面长度不替代完整回合验收。参考 ghost 仅为可视化；失败对照结束后会明确提示并冻结最后记录帧。
 
