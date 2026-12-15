@@ -1,0 +1,50 @@
+name: Mozi 任务卡
+description: 新建一个可以由 PR 关闭的 Mozi 开发任务
+title: "[Mozi] "
+labels:
+  - "project:mozi"
+body:
+  - type: dropdown
+    id: workstream
+    attributes:
+      label: 所属工作流
+      options:
+        - 成员 1：模型、执行器与资产
+        - 成员 2：动作重定向与训练
+        - 成员 3：Sim2Sim、评测与集成
+        - 公共契约或文档
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 这项任务要解决什么
+      description: 写清输入、输出以及为什么要做。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 完成判据
+      description: 每行一个可以检查的结果，例如命令通过、JSON 指标、视频或 PR。
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依赖和交接对象
+      description: 依赖哪个契约、任务或成员？完成后交给谁？
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 计划提交的证据
+      placeholder: 日志、配置、JSON、截图、视频、checkpoint SHA256
+  - type: input
+    id: branch
+    attributes:
+      label: 计划分支
+      placeholder: mozi/assets-contract
+
