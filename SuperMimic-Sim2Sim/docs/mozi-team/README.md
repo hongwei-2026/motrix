@@ -34,9 +34,9 @@
 
 这些结果证明我们已经掌握了“策略契约对齐、跨引擎评测和证据留存”的方法，可以复用代码结构。但这些数字来自 G1 和现有 LAFAN1 重定向动作，**不能当成 Mozi 的成绩，也不能直接称作 Bones seed 的成绩**。动作数据来源需要成员 2 在 Mozi 阶段重新核实并记录。
 
-[查看现有 36 秒 G1 基线视频](../../media/fixed_batch40_full_preview.mp4) · [查看长跳跃与起身视频](../../media/fixed_batch40_jumps_getup.mp4)
+[![现有 G1 基线截图，点击播放 36 秒视频](https://github.com/hongwei-2026/motrix/releases/download/supermimic-sim2sim-v2-preview/fixed_batch40_mid.png)](https://github.com/hongwei-2026/motrix/releases/download/supermimic-sim2sim-v2-preview/fixed_batch40_full_preview.mp4)
 
-![现有 G1 基线截图，仅用于说明我们已跑通评测与录像链路](../../media/fixed_batch40_mid.png)
+上图是现有 G1 基线截图，点击图片可播放 36 秒 1080p 视频。另有一段 [长跳跃与起身视频](https://github.com/hongwei-2026/motrix/releases/download/supermimic-sim2sim-v2-preview/fixed_batch40_jumps_getup.mp4)。这些材料用于说明评测和录像链路已经跑通，不作为 Mozi 的训练结果。
 
 ## 最终要交付什么
 
