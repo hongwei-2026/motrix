@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Mozi 官方训练仓库
+    url: https://github.com/ZhibanpandaRobot/mozi_rl
+    about: 查询 Mozi 模型、训练、Sim2Sim 和安全说明
+

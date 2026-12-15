@@ -1,0 +1,51 @@
+name: Mozi 进度或阻塞汇报
+description: 汇报一段可验证进展，或者请求其他成员解除阻塞
+title: "[Mozi进度] "
+labels:
+  - "project:mozi"
+body:
+  - type: dropdown
+    id: workstream
+    attributes:
+      label: 所属工作流
+      options:
+        - 成员 1：模型、执行器与资产
+        - 成员 2：动作重定向与训练
+        - 成员 3：Sim2Sim、评测与集成
+        - 公共契约或文档
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: 当前状态
+      options:
+        - 已完成，可验收
+        - 进行中
+        - 被依赖阻塞
+        - 实验失败，需讨论
+    validations:
+      required: true
+  - type: textarea
+    id: completed
+    attributes:
+      label: 已经完成的可验证结果
+      description: 写结果和证据链接，不写“研究中”。
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: 下一步
+    validations:
+      required: true
+  - type: textarea
+    id: blockers
+    attributes:
+      label: 阻塞项和需要谁协助
+  - type: input
+    id: related
+    attributes:
+      label: 关联 Issue / PR
+      placeholder: "#12 / #15"
+
