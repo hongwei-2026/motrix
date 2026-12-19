@@ -18,9 +18,10 @@ which `tools/sim2sim.py --stress` copies next to the policy. Contract `mozi-supe
 
 ## How to get the files
 
-The weights are not in git. They are meant to be attached as `mozi_mujoco_checkpoints_r1.zip` to a GitHub Release.
-**The archive is not uploaded yet** (the training machine currently cannot reach `uploads.github.com`). Until it is,
-ask member 2 (@lmj0209) for the archive and verify every file against `SHA256SUMS`.
+The weights are not in git. All 21 runs are attached as `mozi_mujoco_checkpoints_r1.zip` (118 MB) to the GitHub
+Release `mozi-mujoco-r1` on member 2's fork: https://github.com/lmj0209/motrix/releases/tag/mozi-mujoco-r1
+(replay videos: `mozi_mujoco_videos_r1.zip` in the same release). Verify the archives with the `SHA256SUMS.txt` of
+that release, and every file against `SHA256SUMS` here. The tag points at the first commit of the pull request.
 
 ## Licence
 

@@ -10,7 +10,7 @@
 | 动作来源、许可证、训练/验证/未见划分已记录 | 完成 | `data/mozi/motion_sources.md`、`train_manifest.json`、`unseen_manifest.json`、`validation_manifest.json` |
 | 至少一段动作重定向回放无明显穿模、越限和帧率错误 | 完成（11 段都检查了） | `results/mozi/retarget/replay_check.md`、`data/mozi/reexport_report.json` |
 | 完整训练流程可从命令复现 | 完成 | `configs/mozi/TRAINING.md`、`training_runs.json`（50 次训练的命令、种子、步数） |
-| 导出 `policy.onnx`、`policy.json`、checkpoint 和 SHA256 | 完成（权重包待上传） | `checkpoints/mozi/FROZEN_SET.md`、`SHA256SUMS` |
+| 导出 `policy.onnx`、`policy.json`、checkpoint 和 SHA256 | 完成 | `checkpoints/mozi/FROZEN_SET.md`、`SHA256SUMS` |
 | 报告官方 score、关节 RMSE、根部 RMSE、朝向误差和成功率 | 部分完成：官方 score 未计算 | `results/mozi/mujoco/tracking_metrics_*.md` |
 | 训练动作和未见动作分别统计并保留典型失败 | 完成 | `results/mozi/README.md` |
 
@@ -28,7 +28,9 @@
 ## 还没解决的
 
 1. 官方任务回报（normalized return）没有计算，目前只有几何误差和成功率。
-2. 权重包和视频还没上传到 Release（训练机暂时连不上 `uploads.github.com`），SHA256 已经给出。
+2. 权重包和视频在 Release `mozi-mujoco-r1`（成员 2 的 fork `lmj0209/motrix`：
+   https://github.com/lmj0209/motrix/releases/tag/mozi-mujoco-r1），带每个文件的 SHA256；还没有其他成员下载核对过。
+   权重包内置了上游的参考动作，仅限学习、研究与技术展示。
 3. 未见动作上的泛化差。正在做的实验：只用 9 段训练动作做左右镜像和变速得到增强副本（18 段 / 36 段训练集），
    并设置只加迭代步数的对照组；结果出来后单独提 PR。未见动作不参与任何选择。
 4. 没有从原始人体数据重新做重定向：用的是上游已经重定向好的动作，只做了 V1.1 重导出和回放检查。
