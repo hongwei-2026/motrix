@@ -1,0 +1,10 @@
+{
+  "status": "rejected_early",
+  "checkpoint_sha256": "a325f3b5500c0d04cad9be8b4ad07817bcfa0d27ea597c8e07f2099ced7a3bbd",
+  "criterion": "All 40 clips must complete; a confirmed hard termination is enough to reject promotion.",
+  "confirmed_failures": [
+    "FAIL 0 fallAndGetUp1_subject5 {\"step\": 1298, \"reference_frame\": 94261, \"height_error_m\": 0.2603546679019928, \"tilt_error\": 0.41339826583862305, \"root_xyz\": [-4.81823205947876, 4.968621730804443, 0.23611655831336975], \"finite\": true}"
+  ],
+  "full_clip_evaluation_complete": false,
+  "full_mean_return": null
+}

@@ -1,0 +1,2 @@
+# Optional diagnostics: exact convex hulls and oversized-hull partitioning.
+scipy==1.18.1

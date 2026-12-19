@@ -1,0 +1,26 @@
+{
+  "fresh_project_directory": "/root/autodl-tmp/supermimic_repro_v2",
+  "python_executable": "/root/autodl-tmp/supermimic_repro_v2/Uni-SuperMimic/.venv-fast/bin/python",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "numpy": "2.5.4",
+    "mujoco": "4.0.1",
+    "unilab": "1.6.4",
+    "unisim-core": "2.9.0",
+    "motrixsim-core": "1.0.1.dev143439+nightly",
+    "motrix-env-core": "0.5.0",
+    "motrix-env-motrixsim": "0.5.0",
+    "imageio": "2.38.1"
+  },
+  "shared_system_torch": "/root/miniconda3/lib/python3.12/site-packages/torch/__init__.py",
+  "native_env_source": "/root/autodl-tmp/supermimic_repro_v2/MotrixLab/motrix_env_core/src/motrix_env_core/__init__.py",
+  "native_backend_source": "/root/autodl-tmp/supermimic_repro_v2/MotrixLab/motrix_env_motrixsim/src/motrix_env_motrixsim/__init__.py",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "upstream_revisions": {
+    "Uni-SuperMimic": "da1f0a57e23d0dc59f52365c46cfbce9c8db2be3",
+    "MotrixLab": "b59ac406dff4a9ee02b601ef98f994322fac02ae"
+  },
+  "asset_count": 76,
+  "checkpoint_sha256": "2ee3cb2a4e4c12518087bd595a23e6ab9a0e47e2f53170d14dc449539f8a8ff3",
+  "installation_scope": "New project directory and venv; shares the system CUDA/PyTorch installation and wheel cache. Source, data, and checkpoint fetched independently."
+}

@@ -1,0 +1,96 @@
+{
+  "backend": "motrixlab",
+  "checkpoint_sha256": "e920d092fe9665b1ee968ea6f4b790fb48b06a57b349661ead57de658f9d4f8e",
+  "checkpoint": "../outputs/ppo_native_v2/ckpt_000500.pt",
+  "action_gain": 1.0,
+  "inference_precision": "checkpoint",
+  "collision_geometry": "compound-hulls",
+  "floor_gain": null,
+  "seed": null,
+  "metric_protocol": "v2: errors use current reference, matching reward and termination",
+  "runtime_friction": 1.0,
+  "noise_scale": 0.0,
+  "noise_distribution": "uniform +/- scaled training observation half-widths",
+  "start_fraction": 0.0,
+  "screening_rejected_early": true,
+  "control_hz": 50,
+  "physics_hz": 200,
+  "clips": 5,
+  "failed_clips": 1,
+  "incomplete_clips": 4,
+  "success_rate": 0.0,
+  "normalized_return": 0.1215827226638794,
+  "per_clip": {
+    "fallAndGetUp1_subject5": {
+      "normalized_return": 0.10756815969944,
+      "steps": 1299,
+      "expected_steps": 8410,
+      "failed": true,
+      "incomplete": false,
+      "root_rmse_m": 1.3460311889648438,
+      "joint_rmse_rad": 0.20957639813423157,
+      "height_margin_m": -0.015122205018997192,
+      "tilt_margin": 0.10525763034820557,
+      "terminal": {
+        "step": 1299,
+        "reference_frame": 94262,
+        "height_error_m": 0.2651222050189972,
+        "tilt_error": 0.6947423815727234,
+        "root_xyz": [
+          -3.964294672012329,
+          5.322880744934082,
+          0.2533583343029022
+        ],
+        "finite": true
+      }
+    },
+    "fallAndGetUp3_subject1": {
+      "normalized_return": 0.20509587228298187,
+      "steps": 1299,
+      "expected_steps": 5108,
+      "failed": false,
+      "incomplete": true,
+      "root_rmse_m": 0.8693239092826843,
+      "joint_rmse_rad": 0.15370561182498932,
+      "height_margin_m": 0.13221198320388794,
+      "tilt_margin": 0.5387359261512756,
+      "terminal": null
+    },
+    "jumps1_subject2": {
+      "normalized_return": 0.09391262382268906,
+      "steps": 1299,
+      "expected_steps": 12221,
+      "failed": false,
+      "incomplete": true,
+      "root_rmse_m": 0.2579485774040222,
+      "joint_rmse_rad": 0.13788923621177673,
+      "height_margin_m": 0.1591668725013733,
+      "tilt_margin": 0.6565381288528442,
+      "terminal": null
+    },
+    "walk2_subject3": {
+      "normalized_return": 0.10312166064977646,
+      "steps": 1299,
+      "expected_steps": 11908,
+      "failed": false,
+      "incomplete": true,
+      "root_rmse_m": 0.1587914228439331,
+      "joint_rmse_rad": 0.09034067392349243,
+      "height_margin_m": 0.2237125039100647,
+      "tilt_margin": 0.7932605743408203,
+      "terminal": null
+    },
+    "walk3_subject1": {
+      "normalized_return": 0.09821529686450958,
+      "steps": 1299,
+      "expected_steps": 12330,
+      "failed": false,
+      "incomplete": true,
+      "root_rmse_m": 0.22742411494255066,
+      "joint_rmse_rad": 0.0935550257563591,
+      "height_margin_m": 0.2177404761314392,
+      "tilt_margin": 0.7940737009048462,
+      "terminal": null
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "status": "rejected_early",
+  "full_evaluation_completed": false,
+  "reason": "Every fixed reference-feedforward controller has a hard failure in a required nominal/noise cohort; no full score is assigned.",
+  "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+  "action_gain": 1.02,
+  "reference_joint_blends": [
+    0.01,
+    0.025,
+    0.05
+  ],
+  "noise_scale": 0.1,
+  "cohort_order_per_blend": [
+    "nominal",
+    "noise_seed11",
+    "noise_seed22",
+    "noise_seed33"
+  ],
+  "inference_precision": "checkpoint",
+  "adaptive_inference_batch_rows": 480,
+  "collision_geometry": "original",
+  "physics_hz": 200,
+  "failures": [
+    {
+      "cohort": 8,
+      "reference_joint_blend": 0.05,
+      "clip": "fallAndGetUp3_subject1",
+      "terminal": {
+        "step": 500,
+        "reference_frame": 118266,
+        "height_error_m": 0.0990067720413208,
+        "tilt_error": 0.8656349182128906,
+        "root_xyz": [
+          0.04250822216272354,
+          3.1550211906433105,
+          0.3442080020904541
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 11,
+      "reference_joint_blend": 0.05,
+      "clip": "jumps1_subject5",
+      "terminal": {
+        "step": 3389,
+        "reference_frame": 211954,
+        "height_error_m": 0.26336807012557983,
+        "tilt_error": 0.21563154458999634,
+        "root_xyz": [
+          -0.3494088351726532,
+          -2.6770381927490234,
+          0.5125628113746643
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 1,
+      "reference_joint_blend": 0.01,
+      "clip": "fallAndGetUp1_subject5",
+      "terminal": {
+        "step": 3909,
+        "reference_frame": 96872,
+        "height_error_m": 0.024442702531814575,
+        "tilt_error": 0.8283193707466125,
+        "root_xyz": [
+          -3.435037612915039,
+          3.076540470123291,
+          0.378226101398468
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 8,
+      "reference_joint_blend": 0.05,
+      "clip": "fallAndGetUp2_subject2",
+      "terminal": {
+        "step": 3922,
+        "reference_frame": 105296,
+        "height_error_m": 0.020682618021965027,
+        "tilt_error": 0.8018088936805725,
+        "root_xyz": [
+          -1.3836028575897217,
+          -1.273095726966858,
+          0.16196592152118683
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 9,
+      "reference_joint_blend": 0.05,
+      "clip": "fallAndGetUp2_subject2",
+      "terminal": {
+        "step": 3922,
+        "reference_frame": 105296,
+        "height_error_m": 0.02889716625213623,
+        "tilt_error": 0.8246049284934998,
+        "root_xyz": [
+          -0.7164050340652466,
+          -1.1905279159545898,
+          0.15375137329101562
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 11,
+      "reference_joint_blend": 0.05,
+      "clip": "fallAndGetUp2_subject2",
+      "terminal": {
+        "step": 3923,
+        "reference_frame": 105297,
+        "height_error_m": 0.038548290729522705,
+        "tilt_error": 0.8438897132873535,
+        "root_xyz": [
+          -0.9764757752418518,
+          -1.4152538776397705,
+          0.14431649446487427
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 6,
+      "reference_joint_blend": 0.025,
+      "clip": "fallAndGetUp2_subject2",
+      "terminal": {
+        "step": 4384,
+        "reference_frame": 105758,
+        "height_error_m": 0.255809485912323,
+        "tilt_error": 0.08211058378219604,
+        "root_xyz": [
+          -2.0848636627197266,
+          -1.1219054460525513,
+          0.17387622594833374
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 9,
+      "reference_joint_blend": 0.05,
+      "clip": "fallAndGetUp2_subject3",
+      "terminal": {
+        "step": 4874,
+        "reference_frame": 114444,
+        "height_error_m": 0.09348106384277344,
+        "tilt_error": 0.8685064315795898,
+        "root_xyz": [
+          -1.1193833351135254,
+          0.15801763534545898,
+          0.34105050563812256
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 10,
+      "reference_joint_blend": 0.05,
+      "clip": "fallAndGetUp1_subject5",
+      "terminal": {
+        "step": 5284,
+        "reference_frame": 98247,
+        "height_error_m": 0.05529657006263733,
+        "tilt_error": 0.8001717329025269,
+        "root_xyz": [
+          -0.8052356243133545,
+          1.634251594543457,
+          0.31420448422431946
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 0,
+      "reference_joint_blend": 0.01,
+      "clip": "fallAndGetUp2_subject3",
+      "terminal": {
+        "step": 6342,
+        "reference_frame": 115912,
+        "height_error_m": 0.07020306587219238,
+        "tilt_error": 0.8200446963310242,
+        "root_xyz": [
+          -2.784453868865967,
+          0.6719520092010498,
+          0.3270488381385803
+        ],
+        "finite": true
+      }
+    }
+  ]
+}

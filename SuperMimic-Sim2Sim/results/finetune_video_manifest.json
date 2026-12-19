@@ -1,0 +1,23 @@
+{
+  "graphics": {
+    "renderer": "b'NVIDIA RTX PRO 6000 Blackwell Workstation Edition/PCIe/SSE2'",
+    "vendor": "b'NVIDIA Corporation'"
+  },
+  "clips": [
+    {
+      "clip": "dance1_subject1",
+      "frames": 300,
+      "fps": 25,
+      "metrics": {
+        "normalized_return": 0.036798909306526184,
+        "steps": 413,
+        "expected_steps": 6573,
+        "failed": true,
+        "incomplete": false,
+        "root_rmse_m": 3.316999912261963,
+        "joint_rmse_rad": 0.1702658087015152
+      }
+    }
+  ],
+  "reference_ghost": "XY aligned for display only; never applied to physical simulation"
+}

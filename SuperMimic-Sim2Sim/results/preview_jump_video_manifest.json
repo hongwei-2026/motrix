@@ -1,0 +1,33 @@
+{
+  "graphics": {
+    "renderer": "b'NVIDIA RTX PRO 6000 Blackwell Workstation Edition/PCIe/SSE2'",
+    "vendor": "b'NVIDIA Corporation'"
+  },
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 25,
+  "reference_ghost_alpha": 0.0,
+  "note": "Reference includes floor roll and get-up",
+  "clips": [
+    {
+      "clip": "jumps1_subject2",
+      "frames": 500,
+      "fps": 25,
+      "metrics": {
+        "normalized_return": 0.7612279057502747,
+        "steps": 12221,
+        "expected_steps": 12221,
+        "failed": false,
+        "incomplete": false,
+        "root_rmse_m": 1.3899000883102417,
+        "joint_rmse_rad": 0.20415665209293365,
+        "height_margin_m": 0.014394104480743408,
+        "tilt_margin": 0.010741055011749268,
+        "terminal": null
+      }
+    }
+  ],
+  "reference_ghost": "XY aligned for display only; never applied to physical simulation"
+}

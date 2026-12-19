@@ -1,0 +1,59 @@
+{
+  "description": "The 11 reference motions are the ones bundled with mozi_rl@db66e77, already retargeted to moziv1.0. They are re-exported for moziv1.1 with tools.retarget_core.exporter.export_supermimic_npz (script: reexport_motions.py) because the loader rejects the bundled files (24 bodies incl. 4 claws). The npz files are not committed; regenerate them from the upstream repository and check the SHA256 below.",
+  "clips": [
+    {
+      "name": "freestyle_dance",
+      "moziv1_1_npz_sha256": "8a70ba11ad2a44329c798c8d418c514c706c072f580d93bdc7b4a4af98d0ab36",
+      "frames": 971,
+      "fps": 50.0
+    },
+    {
+      "name": "gouxiong_duosuomao",
+      "moziv1_1_npz_sha256": "3f70bf49d130bf354c4d0d381cde3c3e2a8476faf8d1a338b75e6af0376a20ce",
+      "frames": 501,
+      "fps": 50.0
+    },
+    {
+      "name": "hiphop_dance",
+      "moziv1_1_npz_sha256": "83251e186edd004fb941cddc1ba3728371298022f2e9732652aa983027c352f1",
+      "frames": 965,
+      "fps": 50.0
+    },
+    {
+      "name": "jazz_dance",
+      "moziv1_1_npz_sha256": "cc80391805f5d50a9ff02f4eb8fa695e8b93ae159bd4c519bb8ae13477fbefbb",
+      "frames": 756,
+      "fps": 50.0
+    },
+    {
+      "name": "langzi_tiqiu",
+      "moziv1_1_npz_sha256": "6a70e0efcf7752ea26f19a034c708270c29760991241e05e05bd1565cdb8db51",
+      "frames": 461,
+      "fps": 50.0
+    },
+    {
+      "name": "popping_dance",
+      "moziv1_1_npz_sha256": "b826bfe417461ab40ff463693ef741a2f65b171f3fd9b5038af8fe3d77b3944c",
+      "frames": 879,
+      "fps": 50.0
+    },
+    {
+      "name": "shanshenbu",
+      "moziv1_1_npz_sha256": "83fb85ff3cda3a463bc10b045bfa20622308416e3b2f376626ec042adfed907d",
+      "frames": 633,
+      "fps": 50.0
+    },
+    {
+      "name": "waacking_dance",
+      "moziv1_1_npz_sha256": "2f363977fb38a30f4412971fe8a75fa9c761619649f4f5bfd15ee02ec7965cfc",
+      "frames": 689,
+      "fps": 50.0
+    },
+    {
+      "name": "yaotouhuangnao",
+      "moziv1_1_npz_sha256": "fd588124adb4f92a8220ce734e9c4b543a60cb1def4205675d5d6b2ffaf04425",
+      "frames": 399,
+      "fps": 50.0
+    }
+  ]
+}

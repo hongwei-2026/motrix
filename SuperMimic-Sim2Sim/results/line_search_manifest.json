@@ -1,0 +1,38 @@
+[
+  {
+    "file": "actor_alpha_0p025.pt",
+    "sha256": "9a54b0d06eda827f45eb0eb3a7e4fa27be1876edc68bc97c856c16bf037adef7",
+    "alpha": 0.025,
+    "changed_actor_keys": [
+      "dec.8.weight",
+      "dec.8.bias"
+    ]
+  },
+  {
+    "file": "actor_alpha_0p05.pt",
+    "sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+    "alpha": 0.05,
+    "changed_actor_keys": [
+      "dec.8.weight",
+      "dec.8.bias"
+    ]
+  },
+  {
+    "file": "actor_alpha_0p1.pt",
+    "sha256": "3ad870aca5e355e1e930e3fda865883dbc280ad37543e7a3352efc49ec404938",
+    "alpha": 0.1,
+    "changed_actor_keys": [
+      "dec.8.weight",
+      "dec.8.bias"
+    ]
+  },
+  {
+    "file": "actor_alpha_0p25.pt",
+    "sha256": "33cce083b695bd4ec1e5ff9dc1e4b0f81981439ccf4aa5b8696f3988c0e15941",
+    "alpha": 0.25,
+    "changed_actor_keys": [
+      "dec.8.weight",
+      "dec.8.bias"
+    ]
+  }
+]

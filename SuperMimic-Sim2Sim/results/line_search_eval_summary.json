@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "folder": "candidate_00",
+      "backend": "motrixlab",
+      "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+      "checkpoint": "../outputs/line_search/actor_alpha_0p05.pt",
+      "action_gain": 1.02,
+      "seed": 0,
+      "metric_protocol": "v2: errors use current reference, matching reward and termination",
+      "runtime_friction": 1.0,
+      "noise_scale": 0.0,
+      "noise_distribution": "uniform +/- scaled training observation half-widths",
+      "start_fraction": 0.0,
+      "control_hz": 50,
+      "physics_hz": 200,
+      "clips": 40,
+      "failed_clips": 0,
+      "incomplete_clips": 0,
+      "success_rate": 1.0,
+      "normalized_return": 0.7977392047643661
+    },
+    {
+      "folder": "candidate_01",
+      "backend": "motrixlab",
+      "checkpoint_sha256": "3ad870aca5e355e1e930e3fda865883dbc280ad37543e7a3352efc49ec404938",
+      "checkpoint": "../outputs/line_search/actor_alpha_0p1.pt",
+      "action_gain": 1.02,
+      "seed": 0,
+      "metric_protocol": "v2: errors use current reference, matching reward and termination",
+      "runtime_friction": 1.0,
+      "noise_scale": 0.0,
+      "noise_distribution": "uniform +/- scaled training observation half-widths",
+      "start_fraction": 0.0,
+      "control_hz": 50,
+      "physics_hz": 200,
+      "clips": 40,
+      "failed_clips": 2,
+      "incomplete_clips": 0,
+      "success_rate": 0.95,
+      "normalized_return": 0.7934472411870956
+    }
+  ],
+  "elapsed_seconds": 1360.7195775340078,
+  "selection_rule": "Full-clip success first, then mean normalized return; calibration is on the training motion library, not unseen-motion generalization."
+}
