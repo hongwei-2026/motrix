@@ -1,0 +1,4 @@
+{
+  "clips": [],
+  "description": "No separate validation motion: with 11 clips all 9 non-hold-out clips are used for training. Final exports are selected by the MuJoCo stress gate (13 scenarios, seed 42) on the training motion; robustness is then measured on stress seeds 7-11, which were never used for any selection."
+}

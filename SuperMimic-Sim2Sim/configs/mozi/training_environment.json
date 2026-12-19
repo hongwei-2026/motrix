@@ -1,0 +1,23 @@
+{
+  "upstream": "https://github.com/ZhibanpandaRobot/mozi_rl",
+  "upstream_commit": "db66e77",
+  "upstream_modified": false,
+  "robot": "moziv1.1-1128",
+  "contract_version": "mozi-supermimic-v1",
+  "versions": {
+    "torch": "2.9.1+cu128",
+    "mujoco": "3.10.0",
+    "mujoco-warp": "3.8.1",
+    "warp-lang": "1.12.0",
+    "mjlab": "1.3.0",
+    "rsl-rl-lib": "5.0.1",
+    "better-actuator-models": "1.0.1",
+    "tensordict": "0.14.3",
+    "onnxruntime": "1.32.0"
+  },
+  "bam_source_sha256": {
+    "bam.mjlab": "af3de252939ca868712423979c2ab52e198d382d7aca613b5b33c77d74baa440",
+    "bam.mujoco": "62256992ef0d7a4d07e61aff19ff1b930b7e17deb522519f21687764ca02894d"
+  },
+  "training_host": "RTX 4070 12 GB, WSL2 Ubuntu 22.04, one run at a time"
+}

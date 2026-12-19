@@ -1,0 +1,1490 @@
+{
+  "note": "Every full training run with a final export, including the failed ones.",
+  "runs": [
+    {
+      "tag": "single",
+      "motion": "hiphop_dance",
+      "run_id": "20261215_093730",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/hiphop_dance/hiphop_dance.npz",
+      "motion_clips": [
+        "hiphop_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/hiphop_dance/hiphop_dance.npz --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04269868769120337,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "9e4b705279bbec0d18788a52f7c6df3661840ca8cb02ea2d3cd71e37e21525ca",
+      "policy_json_sha256": "030db9e9c1186b7e380a1062b260cc67a78dde490425362133c7acdefcada3dc"
+    },
+    {
+      "tag": "queue1",
+      "motion": "train_v11_9",
+      "run_id": "20261215_095341",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04607641373169017,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "a074d50ca9d6dbeb38092feeab1958893c0b445df1906294e04c2e8a311f509e",
+      "policy_json_sha256": "56250ea82f326621ee71712e4b1699eee3452f3f892000a17f2d9ec0eeedb922"
+    },
+    {
+      "tag": "queue2",
+      "motion": "hiphop_dance",
+      "run_id": "20261215_101233",
+      "iterations": 8000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/hiphop_dance/hiphop_dance.npz",
+      "motion_clips": [
+        "hiphop_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/hiphop_dance/hiphop_dance.npz --seed 42 --iterations 8000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04512650876187329,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "5e5ec1e58bf5cac7b5d928f51a5a03ec9f65af021003ac7d8eb1433ea60a7cf6",
+      "policy_json_sha256": "12f09d95101642360ff826b04a8b54b8a9a672e3c4ba12091882588d7648f944"
+    },
+    {
+      "tag": "queue3",
+      "motion": "hiphop_dance",
+      "run_id": "20261215_102539",
+      "iterations": 5000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/hiphop_dance/hiphop_dance.npz",
+      "motion_clips": [
+        "hiphop_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/hiphop_dance/hiphop_dance.npz --seed 42 --iterations 5000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04998166629894813,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "839adb367f77eeef952a55f49af896d625dfd35c762299f3e8b82f8582bfca85",
+      "policy_json_sha256": "7037b66f9b03d4c7910199ab89d53a1b8c875a566af7c43158a59aa6034c448a"
+    },
+    {
+      "tag": "queue4",
+      "motion": "jazz_dance",
+      "run_id": "20261215_103405",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/jazz_dance/jazz_dance.npz",
+      "motion_clips": [
+        "jazz_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/jazz_dance/jazz_dance.npz --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 11,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt",
+        "S3e_real_hip_splay"
+      ],
+      "nominal_joint_mae_rad": 0.030715812365330317,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "de0f4cf759e0520f92ba055dc4f6489246fd4ad0f90e4ce8bd2bf69e44dd44de",
+      "policy_json_sha256": "93c4ff96f8e6826087ab9d88d2bdeb97abc4bf1eb45b521a3107b8458998868f"
+    },
+    {
+      "tag": "freestyle_dance_10000",
+      "motion": "freestyle_dance",
+      "run_id": "20261215_112141",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/freestyle_dance/freestyle_dance.npz",
+      "motion_clips": [
+        "freestyle_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/freestyle_dance/freestyle_dance.npz --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04566174917995367,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "73645f52182355a4efb4e8cf0f5bdd3954b118f9feb5f95c5b024c24795360c9",
+      "policy_json_sha256": "e9c0aefa454299fa579b26588061e8d7911b56ee54bab52ecaaa0fe8d84758cb"
+    },
+    {
+      "tag": "waacking_dance_10000",
+      "motion": "waacking_dance",
+      "run_id": "20261215_113750",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/waacking_dance/waacking_dance.npz",
+      "motion_clips": [
+        "waacking_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/waacking_dance/waacking_dance.npz --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.03564909663732393,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "8aab44febc262f5035ae437a2aa74c247eebee97c570dba9e3699570115a4aeb",
+      "policy_json_sha256": "3f22568756b2ae22596f32c9e27604dc7d5a9a617b6ab1aebd0dc47ab89a0eb4"
+    },
+    {
+      "tag": "popping_dance_10000",
+      "motion": "popping_dance",
+      "run_id": "20261215_115623",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/popping_dance/popping_dance.npz",
+      "motion_clips": [
+        "popping_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/popping_dance/popping_dance.npz --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04044956722352896,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "50f2b94e32cfc6d796b59b87cbd8c8b8c59d0cd795d6523a64f27e89de35f3d3",
+      "policy_json_sha256": "e7ad043d5ce37a579b7affc285fd897f198a6f3c7b972fb2e53e3c23c4b9c6ed"
+    },
+    {
+      "tag": "gouxiong_duosuomao_10000",
+      "motion": "gouxiong_duosuomao",
+      "run_id": "20261215_121444",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/gouxiong_duosuomao/gouxiong_duosuomao.npz",
+      "motion_clips": [
+        "gouxiong_duosuomao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/gouxiong_duosuomao/gouxiong_duosuomao.npz --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.047624208214233056,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "9927dcff18576514092b6cbdbcdb1d0451959c792245b2903e330781ce8e1830",
+      "policy_json_sha256": "5e27d3696a8329528d385502bcc35e2566cafc58b99f7160909b4afeaaded70a"
+    },
+    {
+      "tag": "langzi_tiqiu_10000",
+      "motion": "langzi_tiqiu",
+      "run_id": "20261215_123322",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/langzi_tiqiu/langzi_tiqiu.npz",
+      "motion_clips": [
+        "langzi_tiqiu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/langzi_tiqiu/langzi_tiqiu.npz --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04943497435672357,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "c3bd38338aa066827a603def65a7d7702030de6cd62bf46ed47d8a95ab1c9ac5",
+      "policy_json_sha256": "9b6e074d13c8e116ec71b2c4cdbd86347b264e5fc03cf3631fb7dfb29ac2425d"
+    },
+    {
+      "tag": "shanshenbu_10000",
+      "motion": "shanshenbu",
+      "run_id": "20261215_125211",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/shanshenbu/shanshenbu.npz",
+      "motion_clips": [
+        "shanshenbu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/shanshenbu/shanshenbu.npz --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.039197461196705516,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "63f6f902b42fbcd6b8b0fae88d0e87061252c75431b2ee4acc3d56bdbddd1cfa",
+      "policy_json_sha256": "919b2080d48fc11723c5cb68ca84e6e2579e0af4df68fe0726a2d4ec7ef4d019"
+    },
+    {
+      "tag": "yaotouhuangnao_10000",
+      "motion": "yaotouhuangnao",
+      "run_id": "20261215_131058",
+      "iterations": 10000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/yaotouhuangnao/yaotouhuangnao.npz",
+      "motion_clips": [
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/yaotouhuangnao/yaotouhuangnao.npz --seed 42 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04466157249267981,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "999b27d2edb2ffe9def3a70420fabe207718556062075c402222e02ca7ac9b3c",
+      "policy_json_sha256": "5ac5b1c3698ace466350683d32b3f829e3887d8cb640f97083a3b4859d49f56f"
+    },
+    {
+      "tag": "train_v11_9_9000",
+      "motion": "train_v11_9",
+      "run_id": "20261215_132934",
+      "iterations": 9000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 42 --iterations 9000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.059378636877295235,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "7c5bd08f0e033b8d5ccd2f236209535c24652bb7d913b1c6d7b8ce75133f4104",
+      "policy_json_sha256": "f06854325ce17e3c93b8c76e1d3b6d27c49e499659ded2b1e66bb71f320ba8f1"
+    },
+    {
+      "tag": "jazz_dance_8000",
+      "motion": "jazz_dance",
+      "run_id": "20261215_134408",
+      "iterations": 8000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/jazz_dance/jazz_dance.npz",
+      "motion_clips": [
+        "jazz_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/jazz_dance/jazz_dance.npz --seed 42 --iterations 8000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.03303137198434327,
+      "heldout_full_pass_seeds": 2,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": false,
+      "policy_onnx_sha256": "4baf4e4908b64821b5760dfd5c86c73977006c2d6a85316a27c8f99fc9e761cd",
+      "policy_json_sha256": "2a6e0e72e3265fef44621a58b0f4ac9bb613463c517f84b9898bf49b8d4a4eda"
+    },
+    {
+      "tag": "freestyle_dance_9000",
+      "motion": "freestyle_dance",
+      "run_id": "20261215_135703",
+      "iterations": 9000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/freestyle_dance/freestyle_dance.npz",
+      "motion_clips": [
+        "freestyle_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/freestyle_dance/freestyle_dance.npz --seed 42 --iterations 9000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 0,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S1_nominal_p12_24ms",
+        "S1b_fast_p12_16ms",
+        "S2_unoq_40ms_drop12",
+        "S3_hw_mismatch_slop_lowv",
+        "S3b_real_soft_legs_com",
+        "S3c_hardfloor_inertia_tilt",
+        "S3d_real_combo_tilt",
+        "S3e_real_hip_splay",
+        "S4a_slippery_floor",
+        "S4b_sticky_floor",
+        "S5_sensor_imu_yaw",
+        "S5b_real_jvel_8p4v_yaw25",
+        "S6_coldstart_push"
+      ],
+      "nominal_joint_mae_rad": 0.17787076216963624,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "5b9dafee57a5386e86cc2eb7bf0d70eae049b7008628228b7dfe8cb671c30fd6",
+      "policy_json_sha256": "01370921906e128990629f2b86128e6f8d6b41f848dfb8b4b741a19741b422ba"
+    },
+    {
+      "tag": "popping_dance_5000",
+      "motion": "popping_dance",
+      "run_id": "20261215_141145",
+      "iterations": 5000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/popping_dance/popping_dance.npz",
+      "motion_clips": [
+        "popping_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/popping_dance/popping_dance.npz --seed 42 --iterations 5000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.06207931472159341,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "77c751aadd1aff356326666bd96b35b32cb8b52ae05f9d7a04116e7ab490c6cb",
+      "policy_json_sha256": "b74db30b4cd5c918a904cb305b2c87c131956678c8a68ca698a4c4468d2a541a"
+    },
+    {
+      "tag": "shanshenbu_9000",
+      "motion": "shanshenbu",
+      "run_id": "20261215_142010",
+      "iterations": 9000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/shanshenbu/shanshenbu.npz",
+      "motion_clips": [
+        "shanshenbu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/shanshenbu/shanshenbu.npz --seed 42 --iterations 9000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04010880948837354,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "44fab7aec47f1eca1470d6674819c1108064369da62e2696d47e2222d3b19b37",
+      "policy_json_sha256": "3acc1cdcbaedb986bc1135aa12ca23edfe9c6bc4892dfa534e14791b4298da25"
+    },
+    {
+      "tag": "langzi_tiqiu_9000_seed1",
+      "motion": "langzi_tiqiu",
+      "run_id": "20261215_144106",
+      "iterations": 9000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/langzi_tiqiu/langzi_tiqiu.npz",
+      "motion_clips": [
+        "langzi_tiqiu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/langzi_tiqiu/langzi_tiqiu.npz --seed 1 --iterations 9000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 0,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S1_nominal_p12_24ms",
+        "S1b_fast_p12_16ms",
+        "S2_unoq_40ms_drop12",
+        "S3_hw_mismatch_slop_lowv",
+        "S3b_real_soft_legs_com",
+        "S3c_hardfloor_inertia_tilt",
+        "S3d_real_combo_tilt",
+        "S3e_real_hip_splay",
+        "S4a_slippery_floor",
+        "S4b_sticky_floor",
+        "S5_sensor_imu_yaw",
+        "S5b_real_jvel_8p4v_yaw25",
+        "S6_coldstart_push"
+      ],
+      "nominal_joint_mae_rad": 0.14463628643664242,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "f49def520fb6dfbf5376545d2edee1decb51f20b9bc4f49cc010b3a7ef1be27d",
+      "policy_json_sha256": "bcb9fb4f74f64a81d1828cf09c3f9966d5bfdff68359bbeb1cb2f1c686608222"
+    },
+    {
+      "tag": "langzi_tiqiu_8000_seed1",
+      "motion": "langzi_tiqiu",
+      "run_id": "20261215_150229",
+      "iterations": 8000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/langzi_tiqiu/langzi_tiqiu.npz",
+      "motion_clips": [
+        "langzi_tiqiu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/langzi_tiqiu/langzi_tiqiu.npz --seed 1 --iterations 8000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04998166686742421,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "3337d570ac2c29dcb0cdc2b9351caf39c976ddb8c276d0b086f192065cdf17a6",
+      "policy_json_sha256": "db5c6c170151aa879f1d9cd2598435f35ccf03c0ebca7eeb76fa0848d5f85b26"
+    },
+    {
+      "tag": "freestyle_dance_10000_seed1",
+      "motion": "freestyle_dance",
+      "run_id": "20261215_152124",
+      "iterations": 10000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/freestyle_dance/freestyle_dance.npz",
+      "motion_clips": [
+        "freestyle_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/freestyle_dance/freestyle_dance.npz --seed 1 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 0,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S1_nominal_p12_24ms",
+        "S1b_fast_p12_16ms",
+        "S2_unoq_40ms_drop12",
+        "S3_hw_mismatch_slop_lowv",
+        "S3b_real_soft_legs_com",
+        "S3c_hardfloor_inertia_tilt",
+        "S3d_real_combo_tilt",
+        "S3e_real_hip_splay",
+        "S4a_slippery_floor",
+        "S4b_sticky_floor",
+        "S5_sensor_imu_yaw",
+        "S5b_real_jvel_8p4v_yaw25",
+        "S6_coldstart_push"
+      ],
+      "nominal_joint_mae_rad": 0.21431860135327346,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "556251e4352da9e8e01ca351c1e7e123d26842c29808b75d3e6f6570607c5cbc",
+      "policy_json_sha256": "f008b22c404a97cba791f53f3f556b0357043d543e65b5b67b616228bfd266e4"
+    },
+    {
+      "tag": "freestyle_dance_10000_seed2",
+      "motion": "freestyle_dance",
+      "run_id": "20261215_154501",
+      "iterations": 10000,
+      "seed": 2,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/freestyle_dance/freestyle_dance.npz",
+      "motion_clips": [
+        "freestyle_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/freestyle_dance/freestyle_dance.npz --seed 2 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04529640350148185,
+      "heldout_full_pass_seeds": 2,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": false,
+      "policy_onnx_sha256": "e8479dd23f225d1e3a9265295425e33e8d79562b7bea61da85f92b686a687af2",
+      "policy_json_sha256": "08697008fb828647192cb1c0315f427e82ec1d1e03d5f9fa1ab2a835940299ef"
+    },
+    {
+      "tag": "jazz_dance_8000_seed1",
+      "motion": "jazz_dance",
+      "run_id": "20261215_160837",
+      "iterations": 8000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/jazz_dance/jazz_dance.npz",
+      "motion_clips": [
+        "jazz_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/jazz_dance/jazz_dance.npz --seed 1 --iterations 8000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.03537914548655064,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "1a6e719251389ec47ec13fb640282583d9fc0d2fb2b1929a035116034bd9a0de",
+      "policy_json_sha256": "af40ca851fb820a8dacb01b7ed34d09e3d1aed1ee44327894fc24078f8e5bad6"
+    },
+    {
+      "tag": "hiphop_dance_8000_seed1",
+      "motion": "hiphop_dance",
+      "run_id": "20261215_162724",
+      "iterations": 8000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/hiphop_dance/hiphop_dance.npz",
+      "motion_clips": [
+        "hiphop_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/hiphop_dance/hiphop_dance.npz --seed 1 --iterations 8000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04479709036579359,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "eb78cd89407ba74153f47b5d19c318722f84694ac67c9c1e8325a04d3caec1ee",
+      "policy_json_sha256": "773786e5303ee8765ba82965ff8d2ab2701a41f3d2c7fde00e66b4a4c6f129f4"
+    },
+    {
+      "tag": "hiphop_dance_8000_seed2",
+      "motion": "hiphop_dance",
+      "run_id": "20261215_164639",
+      "iterations": 8000,
+      "seed": 2,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/hiphop_dance/hiphop_dance.npz",
+      "motion_clips": [
+        "hiphop_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/hiphop_dance/hiphop_dance.npz --seed 2 --iterations 8000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04557511847522686,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "af04f359177f7918924358c3e974a78ecfba50722adf7ce2d97a65ecf781ab34",
+      "policy_json_sha256": "dfaba774dd4c31462350dd97169addb9c321fb304cd2a5713e0b83096999eb82"
+    },
+    {
+      "tag": "train_v11_9_9000_seed1",
+      "motion": "train_v11_9",
+      "run_id": "20261215_170557",
+      "iterations": 9000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 1 --iterations 9000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.06706009858100435,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "91dd17b83dbc919bae25a3768b7fc5840450f545fbd5b99c06ee12e42da247ad",
+      "policy_json_sha256": "3fc379d2c6e2af1e86558cce08b55d3969f27e698b9b0dac45419dc11dd3c944"
+    },
+    {
+      "tag": "train_v11_9_20000",
+      "motion": "train_v11_9",
+      "run_id": "20261215_172720",
+      "iterations": 20000,
+      "seed": 42,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 42 --iterations 20000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 11,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt",
+        "S3e_real_hip_splay"
+      ],
+      "nominal_joint_mae_rad": 0.041251900900666834,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "fcbc424056ff811068684b1c37014d6ab61c08f53e4bc44526cacdc027c1e6d8",
+      "policy_json_sha256": "9d690ecedb24d7a3548fb28753b815002126f7fb6fcf7706ce3fdddec186643d"
+    },
+    {
+      "tag": "langzi_tiqiu_10000_seed2",
+      "motion": "langzi_tiqiu",
+      "run_id": "20261215_181310",
+      "iterations": 10000,
+      "seed": 2,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/langzi_tiqiu/langzi_tiqiu.npz",
+      "motion_clips": [
+        "langzi_tiqiu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/langzi_tiqiu/langzi_tiqiu.npz --seed 2 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04228791220836046,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "8988f609f92729841738ab6622e10ed60cc198bcaabc1ac7ff8dd168ec039771",
+      "policy_json_sha256": "ebbb1fa96790b22ef11a46446cf68d44a437897b1f0426d413d3cb878b42a98a"
+    },
+    {
+      "tag": "train_v11_9_17000_seed2saveinterval500",
+      "motion": "train_v11_9",
+      "run_id": "20261215_194533",
+      "iterations": 17000,
+      "seed": 2,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 2 --iterations 17000 --num-envs 2048 --save-interval 500",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.050293973333806495,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "8ad8b2a104d2fcf30e4bd4b1c58e2e94c9dfc60af9f5d7e0c544caec3c5591aa",
+      "policy_json_sha256": "84148ebbb3538e7565e21d2b72c7a61ba4411b7b9191efab144822a705afc004"
+    },
+    {
+      "tag": "train_v11_9_10000_seed2",
+      "motion": "train_v11_9",
+      "run_id": "20261215_202443",
+      "iterations": 10000,
+      "seed": 2,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 2 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S5_sensor_imu_yaw"
+      ],
+      "nominal_joint_mae_rad": 0.04973731454972064,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "19f50e40f279df1817a35df009e0727ff8fd87ed5f902b0528f2d646b7dc7f50",
+      "policy_json_sha256": "f468ac3d0c1e113153ad065c2dd219f1761923e9eab53c57c61dd7da64ed1fd9"
+    },
+    {
+      "tag": "train_v11_9_17000_seed3saveinterval500",
+      "motion": "train_v11_9",
+      "run_id": "20261215_204811",
+      "iterations": 17000,
+      "seed": 3,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 3 --iterations 17000 --num-envs 2048 --save-interval 500",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04240213516655585,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "cae011a7bfc0fb124842e35354a119d61aa05673b3663bf65c18acb5aea894fb",
+      "policy_json_sha256": "c071cede8c2cf31c71aa1f9ff0f06f23ea2b12a80504a9e0794204d038b70869"
+    },
+    {
+      "tag": "train_v11_9_10000_seed3",
+      "motion": "train_v11_9",
+      "run_id": "20261215_212716",
+      "iterations": 10000,
+      "seed": 3,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 3 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.0534455463646971,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "04b7505451a7ce09c8135aeb3163d0dfb5ab3c3e7dd2d6b7a7dd5a1a061ae84e",
+      "policy_json_sha256": "0c422c23ba40f4915715f3e060e8685ecd2d46d31facbd7e3778019001551311"
+    },
+    {
+      "tag": "jazz_dance_8000_seed2",
+      "motion": "jazz_dance",
+      "run_id": "20261215_215101",
+      "iterations": 8000,
+      "seed": 2,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/jazz_dance/jazz_dance.npz",
+      "motion_clips": [
+        "jazz_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/jazz_dance/jazz_dance.npz --seed 2 --iterations 8000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.03003874855333138,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "2bf5478b03e1fe746397931339b2958919534cd67361463b6121e8727a992edc",
+      "policy_json_sha256": "4f31d854deca047b0d93a9e8358b4c7ef5707a0f08ed94cfca223e1415d12c7d"
+    },
+    {
+      "tag": "train_v11_9_17000_seed4saveinterval500",
+      "motion": "train_v11_9",
+      "run_id": "20261215_220956",
+      "iterations": 17000,
+      "seed": 4,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 4 --iterations 17000 --num-envs 2048 --save-interval 500",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04338750147045613,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "a72d3d088e6a06745e892eac3b3f2197f98d5908ffb03e766b27b3eedffe64b0",
+      "policy_json_sha256": "9df1824ee1c0c3c0bd7bb71304faf2758bbf1482c3f9ec98a25fe69af3bef81f"
+    },
+    {
+      "tag": "freestyle_dance_10000_seed3",
+      "motion": "freestyle_dance",
+      "run_id": "20261215_224857",
+      "iterations": 10000,
+      "seed": 3,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/freestyle_dance/freestyle_dance.npz",
+      "motion_clips": [
+        "freestyle_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/freestyle_dance/freestyle_dance.npz --seed 3 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04380198930458102,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "579341f418837ae7306529d7ba07371d2044a8a9333de8326e47924ab4a6ec42",
+      "policy_json_sha256": "9494d9ca407b09876bef19a1f35ed4a0bf78b4fa8c68f87a25044a650615574c"
+    },
+    {
+      "tag": "train_v11_9_10000_seed4",
+      "motion": "train_v11_9",
+      "run_id": "20261215_231241",
+      "iterations": 10000,
+      "seed": 4,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 4 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 11,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt",
+        "S3e_real_hip_splay"
+      ],
+      "nominal_joint_mae_rad": 0.04705670410630224,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "342b66f45eb06fe588e40315477fcbc5fced91e61a486c17f9248c015c3d4b13",
+      "policy_json_sha256": "1f585464695965de4baedb46c4cc00cf0e0ced685056e2128d2db21b8ef46697"
+    },
+    {
+      "tag": "freestyle_dance_10000_seed4saveinterval500",
+      "motion": "freestyle_dance",
+      "run_id": "20261216_004019",
+      "iterations": 10000,
+      "seed": 4,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/freestyle_dance/freestyle_dance.npz",
+      "motion_clips": [
+        "freestyle_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/freestyle_dance/freestyle_dance.npz --seed 4 --iterations 10000 --num-envs 2048 --save-interval 500",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.03839792916808977,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "f51b31e4253aa4ac45db016fede194d8cb933e268050324f4893a4925b8a49a9",
+      "policy_json_sha256": "0cc08e3e72a5c12ec89106a0b83577bf593d81a098d231cdcd779dfc3e5fb3cf"
+    },
+    {
+      "tag": "freestyle_dance_10000_seed3saveinterval500",
+      "motion": "freestyle_dance",
+      "run_id": "20261218_091256",
+      "iterations": 10000,
+      "seed": 3,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/freestyle_dance/freestyle_dance.npz",
+      "motion_clips": [
+        "freestyle_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/freestyle_dance/freestyle_dance.npz --seed 3 --iterations 10000 --num-envs 2048 --save-interval 500",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04363584008366932,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "a214601219834f92b782173cbba98e8a906c3bc642459245c3462605735cf4c4",
+      "policy_json_sha256": "55c06665ae048dab18c9b070faf70a0d82ecdc567040f3841933ce1716232df3"
+    },
+    {
+      "tag": "jazz_dance_8000_seed3",
+      "motion": "jazz_dance",
+      "run_id": "20261218_092946",
+      "iterations": 8000,
+      "seed": 3,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/jazz_dance/jazz_dance.npz",
+      "motion_clips": [
+        "jazz_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/jazz_dance/jazz_dance.npz --seed 3 --iterations 8000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.03231438431718864,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "1cf57d93e8ce8b858a417a53294be9b080cd661a4365420167020e373d569b88",
+      "policy_json_sha256": "e3b3ff46d76bd054959f197a48e1b97a42b847f34225f1885808b5fe84ed0f38"
+    },
+    {
+      "tag": "waacking_dance_10000_seed1",
+      "motion": "waacking_dance",
+      "run_id": "20261218_094424",
+      "iterations": 10000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/waacking_dance/waacking_dance.npz",
+      "motion_clips": [
+        "waacking_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/waacking_dance/waacking_dance.npz --seed 1 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.038796688860838195,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "57ec25d4cb6cd38636abe5225e396fdbeb1033c7b18d211eab81fe1e1e87ab68",
+      "policy_json_sha256": "277dcbb36078d2800348730e0d74313d11c2ad831446ba9034e3ec351af1f58c"
+    },
+    {
+      "tag": "gouxiong_duosuomao_10000_seed1",
+      "motion": "gouxiong_duosuomao",
+      "run_id": "20261218_100200",
+      "iterations": 10000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/gouxiong_duosuomao/gouxiong_duosuomao.npz",
+      "motion_clips": [
+        "gouxiong_duosuomao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/gouxiong_duosuomao/gouxiong_duosuomao.npz --seed 1 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.051291535404758996,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "7756d4a355de8861fb640cfc65e0aed5bdd6b06fb7cd27d506d1c5229b4dfea3",
+      "policy_json_sha256": "bcecc371478c7c74534745db0568d4bf8d1b5028683ece06cc5764196552cff9"
+    },
+    {
+      "tag": "yaotouhuangnao_10000_seed1",
+      "motion": "yaotouhuangnao",
+      "run_id": "20261218_101937",
+      "iterations": 10000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/yaotouhuangnao/yaotouhuangnao.npz",
+      "motion_clips": [
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/yaotouhuangnao/yaotouhuangnao.npz --seed 1 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04110871885002688,
+      "heldout_full_pass_seeds": 2,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": false,
+      "policy_onnx_sha256": "ee250bab17f114f6640c8cd8b68aabed7c17338fb319a648f1bf9ea8e748da2e",
+      "policy_json_sha256": "b4c4111a698934388075ac935e881cf4f11c825757c0c293e7cbfb637dce9aad"
+    },
+    {
+      "tag": "popping_dance_5000_seed1",
+      "motion": "popping_dance",
+      "run_id": "20261218_103721",
+      "iterations": 5000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/popping_dance/popping_dance.npz",
+      "motion_clips": [
+        "popping_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/popping_dance/popping_dance.npz --seed 1 --iterations 5000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04666004576124171,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "8e9407a5d9c2e0cbe75404c598b14c9e99d46237e740f8dc2ab1d62be9197e7b",
+      "policy_json_sha256": "8b4689c0eb6625e1c98a5158701c732ab2550e79b15fb098be26b3c86329abf7"
+    },
+    {
+      "tag": "shanshenbu_9000_seed1",
+      "motion": "shanshenbu",
+      "run_id": "20261218_104729",
+      "iterations": 9000,
+      "seed": 1,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/shanshenbu/shanshenbu.npz",
+      "motion_clips": [
+        "shanshenbu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/shanshenbu/shanshenbu.npz --seed 1 --iterations 9000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04094532586697741,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "b20305ff41b7efa025fb936231ba278908f70b22f0a12f0646c0bea03764f7ef",
+      "policy_json_sha256": "f06e1fb9cd7faed706629f02989a25a70f9c2c78d1758c37fd94d61889fba244"
+    },
+    {
+      "tag": "langzi_tiqiu_10000_seed3",
+      "motion": "langzi_tiqiu",
+      "run_id": "20261218_110345",
+      "iterations": 10000,
+      "seed": 3,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/langzi_tiqiu/langzi_tiqiu.npz",
+      "motion_clips": [
+        "langzi_tiqiu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/langzi_tiqiu/langzi_tiqiu.npz --seed 3 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.04728556658986629,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "999c062f459b6fb323d5b4e11875fe9c0d34962b24f6db65a8c8aa6580fb8d5f",
+      "policy_json_sha256": "9ab3417f025e248ec93a1d97fe76b3c3e4cf915b5fb1130081a13507d6825592"
+    },
+    {
+      "tag": "train_v11_9_17000_seed8saveinterval500",
+      "motion": "train_v11_9",
+      "run_id": "20261218_112013",
+      "iterations": 17000,
+      "seed": 8,
+      "num_envs": 2048,
+      "motion_source": "<manifests>/train_v11_9.json",
+      "motion_clips": [
+        "freestyle_dance",
+        "gouxiong_duosuomao",
+        "hiphop_dance",
+        "jazz_dance",
+        "langzi_tiqiu",
+        "popping_dance",
+        "shanshenbu",
+        "waacking_dance",
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <manifests>/train_v11_9.json --seed 8 --iterations 17000 --num-envs 2048 --save-interval 500",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04416051991606347,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "8a5f4580ad9cfc9922a685b5d8f3d31c261dcf3bd8c127c51d4b0bf015befabb",
+      "policy_json_sha256": "09e6f71e74c97aa4770629bc9e97e58ae709ed1d5040518b18007a7ca17f2950"
+    },
+    {
+      "tag": "freestyle_dance_10000_seed5saveinterval500",
+      "motion": "freestyle_dance",
+      "run_id": "20261218_114829",
+      "iterations": 10000,
+      "seed": 5,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/freestyle_dance/freestyle_dance.npz",
+      "motion_clips": [
+        "freestyle_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/freestyle_dance/freestyle_dance.npz --seed 5 --iterations 10000 --num-envs 2048 --save-interval 500",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.046741655911863585,
+      "heldout_full_pass_seeds": 2,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": false,
+      "policy_onnx_sha256": "36e5e738400ff6576a8a38a19be48c0b3491fe07cd9f9ef4ba217fc3acdbef8a",
+      "policy_json_sha256": "2d3415540a8a9cc283a9e557ff9719dc46bd6a93a2a03c92cddb93dcf520dea2"
+    },
+    {
+      "tag": "yaotouhuangnao_10000_seed2",
+      "motion": "yaotouhuangnao",
+      "run_id": "20261218_120622",
+      "iterations": 10000,
+      "seed": 2,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/yaotouhuangnao/yaotouhuangnao.npz",
+      "motion_clips": [
+        "yaotouhuangnao"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/yaotouhuangnao/yaotouhuangnao.npz --seed 2 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.03981754759515702,
+      "heldout_full_pass_seeds": 5,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": true,
+      "policy_onnx_sha256": "46366fa121aff558137c1e56b5029ce2b34f7de782ea85294e9b87c1334f9603",
+      "policy_json_sha256": "cdf7fbddbf8c1b610bd6ecf1fe8970a5d202471b468e9086283df4a016f3119b"
+    },
+    {
+      "tag": "langzi_tiqiu_10000_seed4",
+      "motion": "langzi_tiqiu",
+      "run_id": "20261218_122410",
+      "iterations": 10000,
+      "seed": 4,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/langzi_tiqiu/langzi_tiqiu.npz",
+      "motion_clips": [
+        "langzi_tiqiu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/langzi_tiqiu/langzi_tiqiu.npz --seed 4 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.04934719334472361,
+      "heldout_full_pass_seeds": 3,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": false,
+      "policy_onnx_sha256": "36e35691bac48fe0b761fe210b8a138dbc242ce16f9e3177038ac6e655eb2f00",
+      "policy_json_sha256": "f64614dda6f4ff53ad7c21e745439473d7de883000e127da65ebbfb7b19d4a96"
+    },
+    {
+      "tag": "freestyle_dance_10000_seed6saveinterval500",
+      "motion": "freestyle_dance",
+      "run_id": "20261218_124153",
+      "iterations": 10000,
+      "seed": 6,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/freestyle_dance/freestyle_dance.npz",
+      "motion_clips": [
+        "freestyle_dance"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/freestyle_dance/freestyle_dance.npz --seed 6 --iterations 10000 --num-envs 2048 --save-interval 500",
+      "stress_gate_passed": false,
+      "stress_passed": 12,
+      "stress_total": 13,
+      "failing_scenarios": [
+        "S3d_real_combo_tilt"
+      ],
+      "nominal_joint_mae_rad": 0.045672107682774854,
+      "heldout_full_pass_seeds": null,
+      "heldout_seeds": null,
+      "robust": false,
+      "policy_onnx_sha256": "b0ce4408332e8afb69d9a3c6c46596776d84c4ae5790694136b76b088d1bf4e9",
+      "policy_json_sha256": "895ede26f259aa2330c44bb56ea555059ab9f28401b2840af75382b9ed2fe737"
+    },
+    {
+      "tag": "langzi_tiqiu_10000_seed5",
+      "motion": "langzi_tiqiu",
+      "run_id": "20261218_125821",
+      "iterations": 10000,
+      "seed": 5,
+      "num_envs": 2048,
+      "motion_source": "<motions_v11>/langzi_tiqiu/langzi_tiqiu.npz",
+      "motion_clips": [
+        "langzi_tiqiu"
+      ],
+      "command": "python tools/train_supermimic.py --motion <motions_v11>/langzi_tiqiu/langzi_tiqiu.npz --seed 5 --iterations 10000 --num-envs 2048",
+      "stress_gate_passed": true,
+      "stress_passed": 13,
+      "stress_total": 13,
+      "failing_scenarios": [],
+      "nominal_joint_mae_rad": 0.040017227235651764,
+      "heldout_full_pass_seeds": 2,
+      "heldout_seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "robust": false,
+      "policy_onnx_sha256": "10917823228c3475cd8cae6453dea3de7ce6331ec5dc8191200511c5a8e0a45e",
+      "policy_json_sha256": "442fcedf05478373c9d51c6efcceac58af4c325fa3a7ec525a052dd085c4b01d"
+    }
+  ]
+}
