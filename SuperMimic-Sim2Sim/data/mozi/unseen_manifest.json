@@ -1,0 +1,17 @@
+{
+  "description": "The 11 reference motions are the ones bundled with mozi_rl@db66e77, already retargeted to moziv1.0. They are re-exported for moziv1.1 with tools.retarget_core.exporter.export_supermimic_npz (script: reexport_motions.py) because the loader rejects the bundled files (24 bodies incl. 4 claws). The npz files are not committed; regenerate them from the upstream repository and check the SHA256 below. Never used for training, checkpoint selection or iteration-count choice; evaluated only on frozen policies.",
+  "clips": [
+    {
+      "name": "tiktok",
+      "moziv1_1_npz_sha256": "af6336daa2553e400de827a38cb4b1011f64852fa3aa13585ca6e89b79bc6b25",
+      "frames": 1654,
+      "fps": 50.0
+    },
+    {
+      "name": "tieshankao",
+      "moziv1_1_npz_sha256": "99092ad1ad0a4ba9e783c283eced7ffaaf3b28b9dc34a307ea353cae8c8caf88",
+      "frames": 811,
+      "fps": 50.0
+    }
+  ]
+}

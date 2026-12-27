@@ -1,0 +1,13 @@
+.venv/
+vendor/
+checkpoints/
+data/
+__pycache__/
+*.npz
+*.pt
+logs/
+.cache/
+runtime_assets/
+outputs/
+Uni-SuperMimic/
+MotrixLab/

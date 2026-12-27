@@ -1,0 +1,17 @@
+{
+  "run": "independent clean install, corrected policy path and fixed inference batch 40",
+  "project_directory": "/root/autodl-tmp/supermimic_repro_v2",
+  "deployment_manifest": "deployment_fixed40_candidate.json",
+  "policy_file": "checkpoints/g1_motrixsim_v2_candidate.pt",
+  "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+  "inference_batch_size": 40,
+  "evaluation": "40/40 nominal, normalized return 0.7977392047643661, acceptance passed",
+  "videos": {
+    "main": "media/fixed_batch40_full_preview.mp4",
+    "floor_roll_and_get_up": "media/fixed_batch40_jumps_getup.mp4",
+    "resolution": "1920x1080",
+    "fps": 25
+  },
+  "noise_stability": "not accepted; main native installation still has a noise seed failure",
+  "verified_utc": "2026-12-09T11:29:00Z"
+}

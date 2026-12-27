@@ -1,0 +1,380 @@
+[
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/freestyle_dance/freestyle_dance.npz",
+  "clip": "freestyle_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/gouxiong_duosuomao/gouxiong_duosuomao.npz",
+  "clip": "gouxiong_duosuomao",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/hiphop_dance/hiphop_dance.npz",
+  "clip": "hiphop_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/jazz_dance/jazz_dance.npz",
+  "clip": "jazz_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/langzi_tiqiu/langzi_tiqiu.npz",
+  "clip": "langzi_tiqiu",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/popping_dance/popping_dance.npz",
+  "clip": "popping_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/shanshenbu/shanshenbu.npz",
+  "clip": "shanshenbu",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/waacking_dance/waacking_dance.npz",
+  "clip": "waacking_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/yaotouhuangnao/yaotouhuangnao.npz",
+  "clip": "yaotouhuangnao",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/tiktok/tiktok.npz",
+  "clip": "tiktok",
+  "split": "unseen"
+ },
+ {
+  "tag": "multi9_seed3_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_204811/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/tieshankao/tieshankao.npz",
+  "clip": "tieshankao",
+  "split": "unseen"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/freestyle_dance/freestyle_dance.npz",
+  "clip": "freestyle_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/gouxiong_duosuomao/gouxiong_duosuomao.npz",
+  "clip": "gouxiong_duosuomao",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/hiphop_dance/hiphop_dance.npz",
+  "clip": "hiphop_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/jazz_dance/jazz_dance.npz",
+  "clip": "jazz_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/langzi_tiqiu/langzi_tiqiu.npz",
+  "clip": "langzi_tiqiu",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/popping_dance/popping_dance.npz",
+  "clip": "popping_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/shanshenbu/shanshenbu.npz",
+  "clip": "shanshenbu",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/waacking_dance/waacking_dance.npz",
+  "clip": "waacking_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/yaotouhuangnao/yaotouhuangnao.npz",
+  "clip": "yaotouhuangnao",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/tiktok/tiktok.npz",
+  "clip": "tiktok",
+  "split": "unseen"
+ },
+ {
+  "tag": "multi9_seed3_iter10000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_212716/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/tieshankao/tieshankao.npz",
+  "clip": "tieshankao",
+  "split": "unseen"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/freestyle_dance/freestyle_dance.npz",
+  "clip": "freestyle_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/gouxiong_duosuomao/gouxiong_duosuomao.npz",
+  "clip": "gouxiong_duosuomao",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/hiphop_dance/hiphop_dance.npz",
+  "clip": "hiphop_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/jazz_dance/jazz_dance.npz",
+  "clip": "jazz_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/langzi_tiqiu/langzi_tiqiu.npz",
+  "clip": "langzi_tiqiu",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/popping_dance/popping_dance.npz",
+  "clip": "popping_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/shanshenbu/shanshenbu.npz",
+  "clip": "shanshenbu",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/waacking_dance/waacking_dance.npz",
+  "clip": "waacking_dance",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/yaotouhuangnao/yaotouhuangnao.npz",
+  "clip": "yaotouhuangnao",
+  "split": "train"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/tiktok/tiktok.npz",
+  "clip": "tiktok",
+  "split": "unseen"
+ },
+ {
+  "tag": "multi9_seed4_iter17000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_220956/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/tieshankao/tieshankao.npz",
+  "clip": "tieshankao",
+  "split": "unseen"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/freestyle_dance/freestyle_dance.npz",
+  "clip": "freestyle_dance",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/gouxiong_duosuomao/gouxiong_duosuomao.npz",
+  "clip": "gouxiong_duosuomao",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/hiphop_dance/hiphop_dance.npz",
+  "clip": "hiphop_dance",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/jazz_dance/jazz_dance.npz",
+  "clip": "jazz_dance",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/langzi_tiqiu/langzi_tiqiu.npz",
+  "clip": "langzi_tiqiu",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/popping_dance/popping_dance.npz",
+  "clip": "popping_dance",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/shanshenbu/shanshenbu.npz",
+  "clip": "shanshenbu",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/waacking_dance/waacking_dance.npz",
+  "clip": "waacking_dance",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/yaotouhuangnao/yaotouhuangnao.npz",
+  "clip": "yaotouhuangnao",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/tiktok/tiktok.npz",
+  "clip": "tiktok",
+  "split": "unseen"
+ },
+ {
+  "tag": "FAIL_multi9_seed42_iter20000",
+  "onnx": "/root/mozi_rl/rl/runs/train_v11_9/20261215_172720/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/tieshankao/tieshankao.npz",
+  "clip": "tieshankao",
+  "split": "unseen"
+ },
+ {
+  "tag": "single_hiphop_dance",
+  "onnx": "/root/mozi_rl/rl/runs/hiphop_dance/20261215_101233/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/hiphop_dance/hiphop_dance.npz",
+  "clip": "hiphop_dance",
+  "split": "train"
+ },
+ {
+  "tag": "single_waacking_dance",
+  "onnx": "/root/mozi_rl/rl/runs/waacking_dance/20261215_113750/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/waacking_dance/waacking_dance.npz",
+  "clip": "waacking_dance",
+  "split": "train"
+ },
+ {
+  "tag": "single_gouxiong_duosuomao",
+  "onnx": "/root/mozi_rl/rl/runs/gouxiong_duosuomao/20261215_121444/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/gouxiong_duosuomao/gouxiong_duosuomao.npz",
+  "clip": "gouxiong_duosuomao",
+  "split": "train"
+ },
+ {
+  "tag": "single_yaotouhuangnao",
+  "onnx": "/root/mozi_rl/rl/runs/yaotouhuangnao/20261215_131058/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/yaotouhuangnao/yaotouhuangnao.npz",
+  "clip": "yaotouhuangnao",
+  "split": "train"
+ },
+ {
+  "tag": "single_jazz_dance",
+  "onnx": "/root/mozi_rl/rl/runs/jazz_dance/20261215_215101/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/jazz_dance/jazz_dance.npz",
+  "clip": "jazz_dance",
+  "split": "train"
+ },
+ {
+  "tag": "single_popping_dance",
+  "onnx": "/root/mozi_rl/rl/runs/popping_dance/20261215_141145/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/popping_dance/popping_dance.npz",
+  "clip": "popping_dance",
+  "split": "train"
+ },
+ {
+  "tag": "single_shanshenbu",
+  "onnx": "/root/mozi_rl/rl/runs/shanshenbu/20261215_142010/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/shanshenbu/shanshenbu.npz",
+  "clip": "shanshenbu",
+  "split": "train"
+ },
+ {
+  "tag": "single_freestyle_dance",
+  "onnx": "/root/mozi_rl/rl/runs/freestyle_dance/20261216_004019/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/freestyle_dance/freestyle_dance.npz",
+  "clip": "freestyle_dance",
+  "split": "train"
+ },
+ {
+  "tag": "single_langzi_tiqiu",
+  "onnx": "/root/mozi_rl/rl/runs/langzi_tiqiu/20261215_181310/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/langzi_tiqiu/langzi_tiqiu.npz",
+  "clip": "langzi_tiqiu",
+  "split": "train"
+ },
+ {
+  "tag": "FAIL_single_freestyle_seed42_iter9000",
+  "onnx": "/root/mozi_rl/rl/runs/freestyle_dance/20261215_135703/policy.onnx",
+  "npz": "/root/mozi_data/motions_v11/freestyle_dance/freestyle_dance.npz",
+  "clip": "freestyle_dance",
+  "split": "train"
+ }
+]

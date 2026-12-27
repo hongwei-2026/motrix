@@ -1,0 +1,64 @@
+{
+  "status": "rejected_early",
+  "full_evaluation_completed": false,
+  "reason": "Both checkpoints have a hard failure in at least one required nominal/noise cohort. No full-clip score is assigned.",
+  "collision_geometry": "compound-hulls",
+  "clips": [
+    "jumps1_subject2",
+    "fallAndGetUp1_subject5",
+    "fallAndGetUp3_subject1",
+    "walk2_subject3",
+    "walk3_subject1"
+  ],
+  "cohort_order_per_checkpoint": [
+    "nominal",
+    "noise_seed11",
+    "noise_seed22",
+    "noise_seed33"
+  ],
+  "noise_scale": 0.1,
+  "failures": [
+    {
+      "cohort": 4,
+      "clip": "fallAndGetUp1_subject5",
+      "terminal": {
+        "step": 1299,
+        "reference_frame": 94262,
+        "height_error_m": 0.2706906199455261,
+        "tilt_error": 0.760758101940155,
+        "root_xyz": [
+          -3.9049458503723145,
+          5.412598609924316,
+          0.2477899193763733
+        ],
+        "finite": true
+      }
+    },
+    {
+      "cohort": 1,
+      "clip": "fallAndGetUp1_subject5",
+      "terminal": {
+        "step": 1307,
+        "reference_frame": 94270,
+        "height_error_m": 0.255045086145401,
+        "tilt_error": 0.7415246367454529,
+        "root_xyz": [
+          -4.664682388305664,
+          4.807997226715088,
+          0.36893078684806824
+        ],
+        "finite": true
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "iteration": 200,
+      "sha256": "9f9c398d0c5af3049a8e6fb6b641b9cfe17aea1f1343bc3d49513f23d154f62c"
+    },
+    {
+      "iteration": 300,
+      "sha256": "0feded79df0d62fcdc1098b74453a8e15aae32a62befd9711cac4b572c7f5fad"
+    }
+  ]
+}

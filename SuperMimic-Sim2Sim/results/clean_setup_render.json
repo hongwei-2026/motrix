@@ -1,0 +1,60 @@
+{
+  "graphics": {
+    "renderer": "b'NVIDIA RTX PRO 6000 Blackwell Workstation Edition/PCIe/SSE2'",
+    "vendor": "b'NVIDIA Corporation'"
+  },
+  "clips": [
+    {
+      "clip": "dance1_subject1",
+      "frames": 25,
+      "fps": 25,
+      "metrics": {
+        "normalized_return": 0.014764820225536823,
+        "steps": 100,
+        "expected_steps": 6573,
+        "failed": false,
+        "incomplete": true,
+        "root_rmse_m": 0.02179350145161152,
+        "joint_rmse_rad": 0.0604342482984066,
+        "height_margin_m": 0.23252803087234497,
+        "tilt_margin": 0.797538697719574,
+        "terminal": null
+      }
+    },
+    {
+      "clip": "jumps1_subject1",
+      "frames": 25,
+      "fps": 25,
+      "metrics": {
+        "normalized_return": 0.007911610417068005,
+        "steps": 100,
+        "expected_steps": 12221,
+        "failed": false,
+        "incomplete": true,
+        "root_rmse_m": 0.02155015431344509,
+        "joint_rmse_rad": 0.07897232472896576,
+        "height_margin_m": 0.23613595962524414,
+        "tilt_margin": 0.7986079454421997,
+        "terminal": null
+      }
+    },
+    {
+      "clip": "walk1_subject1",
+      "frames": 25,
+      "fps": 25,
+      "metrics": {
+        "normalized_return": 0.007378249429166317,
+        "steps": 100,
+        "expected_steps": 13065,
+        "failed": false,
+        "incomplete": true,
+        "root_rmse_m": 0.028309369459748268,
+        "joint_rmse_rad": 0.10342850536108017,
+        "height_margin_m": 0.23389071226119995,
+        "tilt_margin": 0.7989489436149597,
+        "terminal": null
+      }
+    }
+  ],
+  "reference_ghost": "XY aligned for display only; never applied to physical simulation"
+}

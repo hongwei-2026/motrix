@@ -1,0 +1,46 @@
+{
+  "checkpoint_sha256": "2c90ca9a20cd80b481a550fd00348d95000e540609867145876d3512c93fe802",
+  "completed_training": true,
+  "accepted_for_deployment": false,
+  "evaluation_status": "pending",
+  "iteration": 750,
+  "transitions": 1920000,
+  "ppo_config": {
+    "checkpoint": "../checkpoints/lafan1/pretrained.pt",
+    "warm_start": "../outputs/line_search/actor_alpha_0p05.pt",
+    "output": "../outputs/ppo_fp32_v4",
+    "iterations": 750,
+    "num_envs": 160,
+    "rollout": 16,
+    "epochs": 3,
+    "minibatch": 1280,
+    "critic_warmup": 100,
+    "actor_lr": 1e-06,
+    "value_lr": 0.0003,
+    "action_std": 0.04,
+    "teacher_kl": 0.05,
+    "target_kl": 0.02,
+    "observation_noise": 0.3,
+    "focus_fraction": 0.5,
+    "focus_start": 0.7,
+    "focus_end": 0.9,
+    "action_gain": 1.02,
+    "anchor_warm_start": true,
+    "backbone_precision": "fp32",
+    "focus_window": [
+      "jumps1_subject2:0.90:0.99",
+      "fallAndGetUp1_subject5:0.40:0.52",
+      "fallAndGetUp3_subject1:0.0:0.4"
+    ],
+    "collision_geometry": "original",
+    "seed": 0,
+    "save_every": 100
+  },
+  "adaptation": {
+    "method": "PPO on native MotrixLab transitions; frozen backbone; teacher KL; FP32 final decoder",
+    "collision_geometry": "original",
+    "action_gain": 1.02
+  },
+  "inference_head_precision": "fp32",
+  "inference_backbone_precision": "fp32"
+}

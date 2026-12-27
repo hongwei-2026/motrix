@@ -1,0 +1,36 @@
+{
+  "checkpoint_sha256": "3aa72b2789e9c6e1b181ac0dc1cfe9e2c0786fc58a0ed3377b9d9db04dd07b8e",
+  "checkpoint_bytes": 72178515,
+  "completed_training": true,
+  "accepted_for_deployment": false,
+  "evaluation_status": "rejected_early: nominal floor/get-up hard failure at step 1301; no full score assigned",
+  "evaluation_evidence": "ppo_native_final_rejected_incomplete.json",
+  "iteration": 1000,
+  "transitions": 4096000,
+  "ppo_config": {
+    "checkpoint": "../checkpoints/lafan1/pretrained.pt",
+    "warm_start": null,
+    "output": "../outputs/ppo_native_v2",
+    "iterations": 1000,
+    "num_envs": 256,
+    "rollout": 16,
+    "epochs": 3,
+    "minibatch": 1024,
+    "critic_warmup": 100,
+    "actor_lr": 1e-06,
+    "value_lr": 0.0003,
+    "action_std": 0.04,
+    "teacher_kl": 0.02,
+    "target_kl": 0.02,
+    "observation_noise": 0.1,
+    "focus_fraction": 0.5,
+    "collision_geometry": "compound-hulls",
+    "seed": 0,
+    "save_every": 100
+  },
+  "adaptation": {
+    "method": "PPO on native MotrixLab transitions; frozen backbone; teacher KL; FP32 final decoder",
+    "collision_geometry": "compound-hulls"
+  },
+  "inference_head_precision": "fp32"
+}

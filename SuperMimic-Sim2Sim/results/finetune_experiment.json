@@ -1,0 +1,10 @@
+{
+  "initial_actor": "../checkpoints/lafan1/pretrained_local.pt",
+  "final_checkpoint": "../outputs/finetune_seed0/final.pt",
+  "iterations": 300,
+  "num_envs": 256,
+  "seed": 0,
+  "method": "SuperMimic actor warm-start; fresh world model and critic; native MotrixLab simulation",
+  "policy_updates_start_after_iteration": 100,
+  "promotion_rule": "Evaluate final and initial actors on the same complete clips before selecting a winner."
+}

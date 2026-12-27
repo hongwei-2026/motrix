@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "errors": [],
+  "runs": [
+    {
+      "file": "/root/autodl-tmp/supermimic_repro_v2/outputs/fixed40_correct_eval/candidate_00/metrics.json",
+      "passed": true,
+      "errors": [],
+      "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+      "action_gain": 1.02,
+      "seed": 0,
+      "noise_scale": 0.0,
+      "normalized_return": 0.7977392047643661
+    }
+  ],
+  "noise_seeds": []
+}

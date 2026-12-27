@@ -1,0 +1,334 @@
+{
+  "mirror_rule": {
+    "head": {
+      "source": "head",
+      "sign": -1.0
+    },
+    "right_shoulder_pitch": {
+      "source": "left_shoulder_pitch",
+      "sign": 1.0
+    },
+    "right_shoulder_roll": {
+      "source": "left_shoulder_roll",
+      "sign": -1.0
+    },
+    "right_elbow": {
+      "source": "left_elbow",
+      "sign": -1.0
+    },
+    "right_hip_pitch": {
+      "source": "left_hip_pitch",
+      "sign": 1.0
+    },
+    "right_hip_roll": {
+      "source": "left_hip_roll",
+      "sign": -1.0
+    },
+    "right_hip_yaw": {
+      "source": "left_hip_yaw",
+      "sign": -1.0
+    },
+    "right_knee": {
+      "source": "left_knee",
+      "sign": 1.0
+    },
+    "right_ankle_pitch": {
+      "source": "left_ankle_pitch",
+      "sign": 1.0
+    },
+    "right_ankle_roll": {
+      "source": "left_ankle_roll",
+      "sign": -1.0
+    },
+    "left_shoulder_pitch": {
+      "source": "right_shoulder_pitch",
+      "sign": 1.0
+    },
+    "left_shoulder_roll": {
+      "source": "right_shoulder_roll",
+      "sign": -1.0
+    },
+    "left_elbow": {
+      "source": "right_elbow",
+      "sign": -1.0
+    },
+    "left_hip_pitch": {
+      "source": "right_hip_pitch",
+      "sign": 1.0
+    },
+    "left_hip_roll": {
+      "source": "right_hip_roll",
+      "sign": -1.0
+    },
+    "left_hip_yaw": {
+      "source": "right_hip_yaw",
+      "sign": -1.0
+    },
+    "left_knee": {
+      "source": "right_knee",
+      "sign": 1.0
+    },
+    "left_ankle_pitch": {
+      "source": "right_ankle_pitch",
+      "sign": 1.0
+    },
+    "left_ankle_roll": {
+      "source": "right_ankle_roll",
+      "sign": -1.0
+    }
+  },
+  "tempos": [
+    1.15
+  ],
+  "clips": {
+    "freestyle_dance": {
+      "frames": 971,
+      "source_fk_vs_body_pos_mm": 1.4900778666504522e-05,
+      "mirror": {
+        "frames": 971,
+        "fk_vs_body_pos_mm": 0.07499998325415785,
+        "max_joint_speed_rad_s": 3.000413656234741,
+        "fk_vs_reflected_original_mm": 0.0749998463393936
+      },
+      "t115": {
+        "frames": 844,
+        "fk_vs_body_pos_mm": 0.18840250809015052,
+        "max_joint_speed_rad_s": 3.4421336464584895
+      },
+      "mirror_t115": {
+        "frames": 844,
+        "fk_vs_body_pos_mm": 0.18840250809015052,
+        "max_joint_speed_rad_s": 3.4421336464584895,
+        "fk_vs_reflected_original_mm": 0.07499999308345495
+      }
+    },
+    "gouxiong_duosuomao": {
+      "frames": 501,
+      "source_fk_vs_body_pos_mm": 1.4899103784049572e-05,
+      "mirror": {
+        "frames": 501,
+        "fk_vs_body_pos_mm": 0.07500050406463593,
+        "max_joint_speed_rad_s": 3.107919216156006,
+        "fk_vs_reflected_original_mm": 0.07499999684870348
+      },
+      "t115": {
+        "frames": 436,
+        "fk_vs_body_pos_mm": 0.2587688495545512,
+        "max_joint_speed_rad_s": 3.5697204526513993
+      },
+      "mirror_t115": {
+        "frames": 436,
+        "fk_vs_body_pos_mm": 0.32689305075428443,
+        "max_joint_speed_rad_s": 3.5697204526513993,
+        "fk_vs_reflected_original_mm": 0.07499999833020243
+      }
+    },
+    "hiphop_dance": {
+      "frames": 965,
+      "source_fk_vs_body_pos_mm": 1.4890754351792879e-05,
+      "mirror": {
+        "frames": 965,
+        "fk_vs_body_pos_mm": 0.07500038175768664,
+        "max_joint_speed_rad_s": 2.9911532402038574,
+        "fk_vs_reflected_original_mm": 0.0749999984218791
+      },
+      "t115": {
+        "frames": 839,
+        "fk_vs_body_pos_mm": 0.06390870169281637,
+        "max_joint_speed_rad_s": 3.439638465643033
+      },
+      "mirror_t115": {
+        "frames": 839,
+        "fk_vs_body_pos_mm": 0.1312927934877528,
+        "max_joint_speed_rad_s": 3.439638465643033,
+        "fk_vs_reflected_original_mm": 0.0749997832408672
+      }
+    },
+    "jazz_dance": {
+      "frames": 756,
+      "source_fk_vs_body_pos_mm": 1.4900183087362961e-05,
+      "mirror": {
+        "frames": 756,
+        "fk_vs_body_pos_mm": 0.07499973623154715,
+        "max_joint_speed_rad_s": 2.9893107414245605,
+        "fk_vs_reflected_original_mm": 0.07499998605562178
+      },
+      "t115": {
+        "frames": 657,
+        "fk_vs_body_pos_mm": 0.09909799347874657,
+        "max_joint_speed_rad_s": 3.43721710145473
+      },
+      "mirror_t115": {
+        "frames": 657,
+        "fk_vs_body_pos_mm": 0.1596522724368471,
+        "max_joint_speed_rad_s": 3.43721710145473,
+        "fk_vs_reflected_original_mm": 0.07499996641701853
+      }
+    },
+    "langzi_tiqiu": {
+      "frames": 461,
+      "source_fk_vs_body_pos_mm": 1.4897860112217387e-05,
+      "mirror": {
+        "frames": 461,
+        "fk_vs_body_pos_mm": 0.0750007875127516,
+        "max_joint_speed_rad_s": 2.9891185760498047,
+        "fk_vs_reflected_original_mm": 0.07499999993431164
+      },
+      "t115": {
+        "frames": 401,
+        "fk_vs_body_pos_mm": 0.09305279986952797,
+        "max_joint_speed_rad_s": 3.4369133412838146
+      },
+      "mirror_t115": {
+        "frames": 401,
+        "fk_vs_body_pos_mm": 0.15640480431745873,
+        "max_joint_speed_rad_s": 3.4369133412838146,
+        "fk_vs_reflected_original_mm": 0.07499999990783629
+      }
+    },
+    "popping_dance": {
+      "frames": 879,
+      "source_fk_vs_body_pos_mm": 1.4892730659799014e-05,
+      "mirror": {
+        "frames": 879,
+        "fk_vs_body_pos_mm": 0.07500078213886971,
+        "max_joint_speed_rad_s": 2.9890260696411133,
+        "fk_vs_reflected_original_mm": 0.07499999457115727
+      },
+      "t115": {
+        "frames": 764,
+        "fk_vs_body_pos_mm": 0.08767522383554271,
+        "max_joint_speed_rad_s": 3.437086693011241
+      },
+      "mirror_t115": {
+        "frames": 764,
+        "fk_vs_body_pos_mm": 0.14989835233993054,
+        "max_joint_speed_rad_s": 3.437086693011241,
+        "fk_vs_reflected_original_mm": 0.07499999898824897
+      }
+    },
+    "shanshenbu": {
+      "frames": 633,
+      "source_fk_vs_body_pos_mm": 1.4893551836259178e-05,
+      "mirror": {
+        "frames": 633,
+        "fk_vs_body_pos_mm": 0.07500078208734148,
+        "max_joint_speed_rad_s": 2.993037223815918,
+        "fk_vs_reflected_original_mm": 0.07499999999012116
+      },
+      "t115": {
+        "frames": 550,
+        "fk_vs_body_pos_mm": 0.08233781600355122,
+        "max_joint_speed_rad_s": 3.4368557482958
+      },
+      "mirror_t115": {
+        "frames": 550,
+        "fk_vs_body_pos_mm": 0.15695645304747777,
+        "max_joint_speed_rad_s": 3.4368557482958,
+        "fk_vs_reflected_original_mm": 0.07499999525367035
+      }
+    },
+    "waacking_dance": {
+      "frames": 689,
+      "source_fk_vs_body_pos_mm": 1.4900984779409043e-05,
+      "mirror": {
+        "frames": 689,
+        "fk_vs_body_pos_mm": 0.07500071286664287,
+        "max_joint_speed_rad_s": 2.988769769668579,
+        "fk_vs_reflected_original_mm": 0.07499999969174526
+      },
+      "t115": {
+        "frames": 599,
+        "fk_vs_body_pos_mm": 0.05731211899240307,
+        "max_joint_speed_rad_s": 3.436963632702845
+      },
+      "mirror_t115": {
+        "frames": 599,
+        "fk_vs_body_pos_mm": 0.09165165584084506,
+        "max_joint_speed_rad_s": 3.436963632702845,
+        "fk_vs_reflected_original_mm": 0.07499999969959315
+      }
+    },
+    "yaotouhuangnao": {
+      "frames": 399,
+      "source_fk_vs_body_pos_mm": 1.484954997854615e-05,
+      "mirror": {
+        "frames": 399,
+        "fk_vs_body_pos_mm": 0.07500065610454437,
+        "max_joint_speed_rad_s": 2.990149736404419,
+        "fk_vs_reflected_original_mm": 0.07499999940294502
+      },
+      "t115": {
+        "frames": 347,
+        "fk_vs_body_pos_mm": 0.07383470025993169,
+        "max_joint_speed_rad_s": 3.4384807944297964
+      },
+      "mirror_t115": {
+        "frames": 347,
+        "fk_vs_body_pos_mm": 0.14225134913140383,
+        "max_joint_speed_rad_s": 3.4384807944297964,
+        "fk_vs_reflected_original_mm": 0.0749999970778327
+      }
+    }
+  },
+  "manifests": {
+    "train_v11_18": [
+      "freestyle_dance",
+      "gouxiong_duosuomao",
+      "hiphop_dance",
+      "jazz_dance",
+      "langzi_tiqiu",
+      "popping_dance",
+      "shanshenbu",
+      "waacking_dance",
+      "yaotouhuangnao",
+      "freestyle_dance_mirror",
+      "gouxiong_duosuomao_mirror",
+      "hiphop_dance_mirror",
+      "jazz_dance_mirror",
+      "langzi_tiqiu_mirror",
+      "popping_dance_mirror",
+      "shanshenbu_mirror",
+      "waacking_dance_mirror",
+      "yaotouhuangnao_mirror"
+    ],
+    "train_v11_36": [
+      "freestyle_dance",
+      "gouxiong_duosuomao",
+      "hiphop_dance",
+      "jazz_dance",
+      "langzi_tiqiu",
+      "popping_dance",
+      "shanshenbu",
+      "waacking_dance",
+      "yaotouhuangnao",
+      "freestyle_dance_mirror",
+      "gouxiong_duosuomao_mirror",
+      "hiphop_dance_mirror",
+      "jazz_dance_mirror",
+      "langzi_tiqiu_mirror",
+      "popping_dance_mirror",
+      "shanshenbu_mirror",
+      "waacking_dance_mirror",
+      "yaotouhuangnao_mirror",
+      "freestyle_dance_t115",
+      "gouxiong_duosuomao_t115",
+      "hiphop_dance_t115",
+      "jazz_dance_t115",
+      "langzi_tiqiu_t115",
+      "popping_dance_t115",
+      "shanshenbu_t115",
+      "waacking_dance_t115",
+      "yaotouhuangnao_t115",
+      "freestyle_dance_mirror_t115",
+      "gouxiong_duosuomao_mirror_t115",
+      "hiphop_dance_mirror_t115",
+      "jazz_dance_mirror_t115",
+      "langzi_tiqiu_mirror_t115",
+      "popping_dance_mirror_t115",
+      "shanshenbu_mirror_t115",
+      "waacking_dance_mirror_t115",
+      "yaotouhuangnao_mirror_t115"
+    ]
+  }
+}

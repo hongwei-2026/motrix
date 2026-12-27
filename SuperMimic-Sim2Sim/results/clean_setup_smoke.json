@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "folder": "candidate_00",
+      "backend": "motrixlab",
+      "checkpoint_sha256": "2ee3cb2a4e4c12518087bd595a23e6ab9a0e47e2f53170d14dc449539f8a8ff3",
+      "checkpoint": "../checkpoints/lafan1/pretrained.pt",
+      "action_gain": 1.0,
+      "seed": 0,
+      "noise_scale": 0.0,
+      "noise_distribution": "uniform +/- scaled training observation half-widths",
+      "start_fraction": 0.0,
+      "control_hz": 50,
+      "physics_hz": 200,
+      "clips": 40,
+      "failed_clips": 0,
+      "incomplete_clips": 40,
+      "success_rate": 0.0,
+      "normalized_return": 0.00923318964196369
+    }
+  ],
+  "elapsed_seconds": 9.777694100048393,
+  "selection_rule": "Full-clip success first, then mean normalized return; calibration is on the training motion library, not unseen-motion generalization."
+}

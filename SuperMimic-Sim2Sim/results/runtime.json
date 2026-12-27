@@ -1,0 +1,21 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "numpy": "2.5.4",
+    "mujoco": "4.0.1",
+    "mujoco-core": "4.0.1",
+    "unilab": "1.6.4",
+    "unisim-core": "2.9.0",
+    "motrixsim-core": "1.0.1.dev143439+nightly",
+    "motrix-env-core": "0.5.0",
+    "motrix-env-motrixsim": "0.5.0",
+    "imageio": "2.38.1",
+    "imageio-ffmpeg": "0.6.0"
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_runtime": "12.8",
+  "driver": "620.70.06",
+  "upstream_commit": "da1f0a57e23d0dc59f52365c46cfbce9c8db2be3"
+}

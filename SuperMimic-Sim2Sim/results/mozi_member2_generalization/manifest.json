@@ -1,0 +1,584 @@
+{
+  "task": "supermimic",
+  "contract_version": "mozi-supermimic-v1",
+  "recipe": {
+    "name": "gencoord-moziv1",
+    "representation": "gencoord",
+    "action_history_len": 4,
+    "actor_history_len": 8,
+    "actor_obs_mode": "proprio",
+    "anchor_ori_yaw_align": "current",
+    "joint_vel_source": "encoder_fd",
+    "include_velocity_task": false,
+    "slot_mix": {
+      "motion": 1.0
+    },
+    "wm_horizon": 12,
+    "policy_horizon": 16,
+    "wm_hidden_dims": [
+      512,
+      512,
+      512
+    ],
+    "actor_hidden_dims": [
+      512,
+      512
+    ],
+    "critic_hidden_dims": [
+      512,
+      512
+    ],
+    "latent_dim": 64,
+    "history_encoder_dim": 128,
+    "priv_aux_weight": 0.05,
+    "caps_spatial_weight": 0.35,
+    "caps_noise_scale": 0.5,
+    "latent_bc_weight": 1.0,
+    "anchor_pos_threshold": 0.12,
+    "anchor_ori_threshold": 0.8,
+    "termination_softness": 0.1,
+    "soft_limit_margin_deg": 5.0,
+    "use_mozi_reward_scale": true,
+    "reward_profile": "sim2real",
+    "kp_fw_legs": 16.0,
+    "kp_fw_others": 10.0,
+    "vin_range": [
+      7.2,
+      8.5
+    ],
+    "delay_min_lag": 4,
+    "delay_max_lag": 12,
+    "episode_constant_delay": true,
+    "delay_nominal_lag": 6,
+    "delay_nominal_prob": 0.25,
+    "delay_step_jitter_max": 1,
+    "kp_scale_legs_range": [
+      0.55,
+      1.2
+    ],
+    "kp_scale_others_range": [
+      0.75,
+      1.2
+    ],
+    "bam_friction_range": [
+      0.8,
+      1.65
+    ],
+    "foot_friction_bimodal": true,
+    "foot_solref_tc_range": [
+      0.005,
+      0.02
+    ],
+    "foot_solref_dr_range": [
+      0.4,
+      1.0
+    ],
+    "base_com_range_m": [
+      0.022,
+      0.015,
+      0.025
+    ],
+    "body_mass_scale_range": [
+      0.9,
+      1.2
+    ],
+    "body_inertia_scale_range": [
+      0.8,
+      2.2
+    ],
+    "knee_ankle_slop_dr": true,
+    "push_interval_s": [
+      1.5,
+      3.0
+    ],
+    "push_vel_xy_m_s": 0.16,
+    "cold_start_prob": 0.15,
+    "wm_action_drop_prob": 0.12,
+    "wm_frame_skip_prob": 0.05,
+    "actor_imu_lag_max": 1,
+    "actor_gyro_gain_range": [
+      0.85,
+      1.25
+    ],
+    "actor_imu_mount_tilt_deg": 3.0,
+    "actor_gyro_bias_rad_s": 0.05,
+    "actor_yaw_drift_rad": 0.35,
+    "actor_proprio_noise_scale": 1.6,
+    "actor_jvel_lag_max": 0,
+    "actor_jvel_scale_range": [
+      0.95,
+      1.05
+    ],
+    "sections": {
+      "asset": {
+        "model_id": "moziv1.1-1128",
+        "xml_rel_path": "model/mjcf/robot_moziv1.1.xml",
+        "bam_json_rel_path": "bam/hd1910M.json",
+        "action_clip": 3.0,
+        "action_scale": {
+          "head": 0.25,
+          "right_shoulder_pitch": 1.05,
+          "right_shoulder_roll": 1.05,
+          "right_elbow": 0.55,
+          "right_hip_yaw": 0.55,
+          "right_hip_roll": 0.6,
+          "right_hip_pitch": 0.55,
+          "right_knee": 0.75,
+          "right_ankle_pitch": 0.35,
+          "right_ankle_roll": 0.2,
+          "left_shoulder_pitch": 1.05,
+          "left_shoulder_roll": 1.05,
+          "left_elbow": 0.55,
+          "left_hip_yaw": 0.55,
+          "left_hip_roll": 0.6,
+          "left_hip_pitch": 0.55,
+          "left_knee": 0.75,
+          "left_ankle_pitch": 0.35,
+          "left_ankle_roll": 0.2
+        },
+        "dt": 0.004,
+        "decimation": 5,
+        "policy_dt": 0.02,
+        "soft_joint_pos_limit_factor": 0.95,
+        "soft_limit_margin_deg": 5.0
+      },
+      "actuator": {
+        "bam_json_rel_path": "bam/hd1910M.json",
+        "base_kp_fw": 5.0,
+        "kp_fw_legs": 16.0,
+        "kp_fw_others": 10.0,
+        "use_graded_kp": true,
+        "kp_fw_hip_roll": 20.0,
+        "kp_fw_hip_pitch_knee": 16.0,
+        "kp_fw_ankle": 14.0,
+        "kp_fw_hip_yaw": 14.0,
+        "kp_fw_head": 8.0,
+        "vin_nominal": 8.0,
+        "vin_range": [
+          7.2,
+          8.5
+        ],
+        "vin_min": 7.0,
+        "sag_nominal": 0.12,
+        "sag_range": [
+          0.05,
+          0.2
+        ],
+        "delay_min_lag": 4,
+        "delay_max_lag": 12,
+        "episode_constant_delay": true,
+        "delay_nominal_lag": 6,
+        "delay_nominal_prob": 0.25,
+        "delay_step_jitter_max": 1
+      },
+      "randomization": {
+        "physics": {
+          "kp_scale_legs_range": [
+            0.55,
+            1.2
+          ],
+          "kp_scale_hip_roll_range": [
+            0.65,
+            1.85
+          ],
+          "kp_scale_others_range": [
+            0.75,
+            1.2
+          ],
+          "kp_scale_nominal_prob": 0.2,
+          "bam_friction_range": [
+            0.8,
+            1.65
+          ],
+          "foot_friction": {
+            "bimodal": true,
+            "uniform_range": [
+              0.45,
+              1.8
+            ],
+            "bimodal_range": [
+              0.45,
+              1.8
+            ],
+            "peak1_mean": 0.8,
+            "peak1_std": 0.08,
+            "peak1_clamp": [
+              0.6,
+              1.0
+            ],
+            "peak1_prob": 0.4,
+            "peak2_mean": 1.3,
+            "peak2_std": 0.1,
+            "peak2_clamp": [
+              1.2,
+              1.8
+            ],
+            "peak2_prob": 0.4,
+            "torsional_range": [
+              0.002,
+              0.03
+            ],
+            "torsional_nominal": 0.01,
+            "torsional_nominal_prob": 0.2
+          },
+          "foot_solref_tc_range": [
+            0.005,
+            0.02
+          ],
+          "foot_solref_dr_range": [
+            0.4,
+            1.0
+          ],
+          "foot_solref_nominal_prob": 0.2,
+          "base_com_range_m": [
+            0.022,
+            0.015,
+            0.025
+          ],
+          "body_mass_scale_range": [
+            0.9,
+            1.2
+          ],
+          "body_inertia_scale_range": [
+            0.8,
+            2.2
+          ],
+          "body_inertia_nominal_prob": 0.2,
+          "slop": {
+            "enabled": true,
+            "simple_bias_range_rad": [
+              -0.02,
+              0.02
+            ],
+            "default_bias_half_rad": 0.045,
+            "hip_pitch_shared_range_rad": [
+              -0.055,
+              0.055
+            ],
+            "hip_pitch_side_half_rad": 0.025,
+            "hip_pitch_clamp_rad": [
+              -0.075,
+              0.075
+            ],
+            "hip_yaw_half_rad": 0.075,
+            "hip_yaw_symmetric_prob": 0.5,
+            "knee_ankle_shared_range_rad": [
+              -0.085,
+              0.07
+            ],
+            "knee_ankle_side_half_rad": 0.025,
+            "knee_ankle_clamp_rad": [
+              -0.105,
+              0.095
+            ],
+            "ankle_roll_half_rad": 0.075,
+            "hip_roll_half_rad": 0.15,
+            "hip_roll_symmetric_prob": 0.5,
+            "nominal_prob": 0.15,
+            "nominal_bias_half_rad": 0.012
+          },
+          "push_interval_s": [
+            1.5,
+            3.0
+          ],
+          "push_vel_xy_m_s": 0.16
+        },
+        "reset": {
+          "pose_x": [
+            -0.03,
+            0.03
+          ],
+          "pose_y": [
+            -0.03,
+            0.03
+          ],
+          "pose_z": [
+            -0.01,
+            0.01
+          ],
+          "pose_roll": [
+            -0.2,
+            0.2
+          ],
+          "pose_pitch": [
+            -0.2,
+            0.2
+          ],
+          "pose_yaw": [
+            -0.2,
+            0.2
+          ],
+          "vel_x": [
+            -0.1,
+            0.1
+          ],
+          "vel_y": [
+            -0.1,
+            0.1
+          ],
+          "vel_z": [
+            -0.05,
+            0.05
+          ],
+          "vel_roll": [
+            -0.55,
+            0.55
+          ],
+          "vel_pitch": [
+            -0.55,
+            0.55
+          ],
+          "vel_yaw": [
+            -0.3,
+            0.3
+          ],
+          "joint_position_range": [
+            -0.08,
+            0.08
+          ],
+          "cold_start_prob": 0.15
+        },
+        "deployment": {
+          "wm_action_drop_prob": 0.12,
+          "wm_frame_skip_prob": 0.05,
+          "actor_imu_lag_max": 1,
+          "actor_gyro_gain_range": [
+            0.85,
+            1.25
+          ],
+          "actor_imu_mount_tilt_deg": 3.0,
+          "actor_gyro_bias_rad_s": 0.05,
+          "actor_yaw_drift_rad": 0.35,
+          "actor_proprio_noise_scale": 1.6,
+          "actor_jvel_lag_max": 0,
+          "actor_jvel_scale_range": [
+            0.95,
+            1.05
+          ]
+        }
+      },
+      "reward": {
+        "anchor_pos_weight": 0.5,
+        "anchor_pos_std": 0.11,
+        "anchor_ori_weight": 0.5,
+        "anchor_ori_std": 0.35,
+        "body_pos_weight": 1.0,
+        "body_pos_std": 0.1,
+        "foot_pos_weight": 1.0,
+        "foot_pos_std": 0.038,
+        "body_ori_weight": 1.0,
+        "body_ori_std": 0.35,
+        "body_lin_vel_weight": 1.0,
+        "body_lin_vel_std": 0.45,
+        "body_ang_vel_weight": 1.0,
+        "body_ang_vel_std": 2.5,
+        "joint_pos_weight": 0.9,
+        "joint_pos_std": 0.25,
+        "arm_joint_pos_weight": 0.22,
+        "arm_joint_pos_std": 0.15,
+        "action_rate_weight": 0.28,
+        "use_scaled_action_rate": true,
+        "action_accel_weight": 0.2,
+        "foot_slip_weight": 0.3,
+        "foot_slip_height_thresh": 0.035,
+        "foot_slip_ref_vel_thresh": 0.08,
+        "torque_proxy_weight": 0.04,
+        "joint_limit_weight": 2.0,
+        "joint_limit_quad_coeff": 20.0,
+        "action_bounds_weight": 2.0
+      },
+      "algo": {
+        "representation": "gencoord",
+        "action_history_len": 4,
+        "actor_history_len": 8,
+        "actor_obs_mode": "proprio",
+        "anchor_ori_yaw_align": "current",
+        "joint_vel_source": "encoder_fd",
+        "include_velocity_task": false,
+        "slot_mix": {
+          "motion": 1.0
+        },
+        "wm_horizon": 12,
+        "policy_horizon": 16,
+        "wm_hidden_dims": [
+          512,
+          512,
+          512
+        ],
+        "actor_hidden_dims": [
+          512,
+          512
+        ],
+        "critic_hidden_dims": [
+          512,
+          512
+        ],
+        "latent_dim": 64,
+        "history_encoder_dim": 128,
+        "priv_aux_weight": 0.05,
+        "caps_spatial_weight": 0.35,
+        "caps_noise_scale": 0.5,
+        "latent_bc_weight": 1.0,
+        "anchor_pos_threshold": 0.12,
+        "anchor_ori_threshold": 0.8,
+        "termination_softness": 0.1,
+        "soft_limit_margin_deg": 5.0,
+        "use_mozi_reward_scale": true,
+        "reward_profile": "sim2real"
+      }
+    }
+  },
+  "cli_args": {
+    "motion_name": null,
+    "motion": "/root/autodl-tmp/mozi_manifests/train_v11_36.json",
+    "demo_motion": false,
+    "recipe": "gencoord-moziv1",
+    "cyclic": true,
+    "run_dir": "/root/autodl-tmp/runs/aug36_seed19_17000_e2048",
+    "run_name": "aug36_seed19_17000_e2048",
+    "num_envs": 2048,
+    "iterations": 17000,
+    "save_interval": 1000,
+    "log_interval": 100,
+    "seed": 19,
+    "wm_batch_size": 2048,
+    "wm_num_batches": 10,
+    "wm_horizon": null,
+    "policy_batch_size": 2048,
+    "policy_horizon": null,
+    "replay_ratio": 24.0,
+    "buffer_size": 500,
+    "action_history_len": null,
+    "delay_min_lag": null,
+    "delay_max_lag": null,
+    "delay_nominal_lag": null,
+    "delay_nominal_prob": null,
+    "wm_action_drop_prob": null,
+    "wm_frame_skip_prob": null,
+    "actor_imu_lag_max": null,
+    "actor_jvel_lag_max": null,
+    "kp_legs": null,
+    "kp_others": null,
+    "load_world_model": null,
+    "resume": null,
+    "no_randomization": false,
+    "use_wandb": false,
+    "tmux": false,
+    "min_free_vram_gb": 0.0,
+    "dry_run": false
+  },
+  "robot": "moziv1.1-1128",
+  "motion_name": "train_v11_36",
+  "motion_source": "/root/autodl-tmp/mozi_manifests/train_v11_36.json",
+  "motion_clips": [
+    "freestyle_dance",
+    "gouxiong_duosuomao",
+    "hiphop_dance",
+    "jazz_dance",
+    "langzi_tiqiu",
+    "popping_dance",
+    "shanshenbu",
+    "waacking_dance",
+    "yaotouhuangnao",
+    "freestyle_dance_mirror",
+    "gouxiong_duosuomao_mirror",
+    "hiphop_dance_mirror",
+    "jazz_dance_mirror",
+    "langzi_tiqiu_mirror",
+    "popping_dance_mirror",
+    "shanshenbu_mirror",
+    "waacking_dance_mirror",
+    "yaotouhuangnao_mirror",
+    "freestyle_dance_t115",
+    "gouxiong_duosuomao_t115",
+    "hiphop_dance_t115",
+    "jazz_dance_t115",
+    "langzi_tiqiu_t115",
+    "popping_dance_t115",
+    "shanshenbu_t115",
+    "waacking_dance_t115",
+    "yaotouhuangnao_t115",
+    "freestyle_dance_mirror_t115",
+    "gouxiong_duosuomao_mirror_t115",
+    "hiphop_dance_mirror_t115",
+    "jazz_dance_mirror_t115",
+    "langzi_tiqiu_mirror_t115",
+    "popping_dance_mirror_t115",
+    "shanshenbu_mirror_t115",
+    "waacking_dance_mirror_t115",
+    "yaotouhuangnao_mirror_t115"
+  ],
+  "motion_frames": 23382,
+  "motion_sha256": "6545fdc10c11e58de68809560241f083c2f723469399cedda9c0a846cf4bddbc",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "mujoco": "3.10.0",
+    "mujoco-warp": "3.8.1",
+    "warp-lang": "1.12.0",
+    "mjlab": "1.3.0",
+    "rsl-rl-lib": "5.0.1",
+    "better-actuator-models": "1.0.1",
+    "tensordict": "0.16.2",
+    "onnxruntime": "1.32.0"
+  },
+  "bam_source_sha256": {
+    "bam.mjlab": "af3de252939ca868712423979c2ab52e198d382d7aca613b5b33c77d74baa440",
+    "bam.mujoco": "62256992ef0d7a4d07e61aff19ff1b930b7e17deb522519f21687764ca02894d"
+  },
+  "source_sha256": {
+    "rl/tasks/supermimic/THIRD_PARTY_NOTICE.md": "1e621b3f632786d82b197935457f434c25e4c2cb6aefbc3e1f90075d97492d7c",
+    "rl/tasks/supermimic/__init__.py": "15c16ab2497076be931d52b3be182f73ca1a539e1350b5d6a964f00bb1eab181",
+    "rl/tasks/supermimic/actuator.py": "ad486efaaf7eabfa9e0084b5a07bd16e27e74b17e4112ecf9fe661fcc2e0a520",
+    "rl/tasks/supermimic/command.py": "c5f801e7fa2e70add8c9719b44a53e416788090219e0b877f2dcdaf30d98f00c",
+    "rl/tasks/supermimic/configs/__init__.py": "d916283b9c28c6f8bdbd9b8e435e44e490b54c53a7a1466bf0a6b2660d3eb6da",
+    "rl/tasks/supermimic/configs/actuator_cfg.py": "a2cc51bf272584f08d555f456a6c7b90577659a658c9c6a74b5061efe891debf",
+    "rl/tasks/supermimic/configs/asset_cfg.py": "9b19ca6fcd7fb1155daf34852235248dab9a2630ffadf74ecdad5214e1658226",
+    "rl/tasks/supermimic/configs/randomization_cfg.py": "0c930f69fc56c858e2b89a8da0e0eac4bd2e4f4557498a71886b555070c6b26a",
+    "rl/tasks/supermimic/configs/reward_cfg.py": "92473a619c4e0b40ad709129c3c19c93fadd5598797f7ad3f780a3b11805fa6c",
+    "rl/tasks/supermimic/configs/train_cfg.py": "2cb630b32034e541e2beccdc9e270bcc5031ac8c6041a20a9109fcc9224936c2",
+    "rl/tasks/supermimic/envs/__init__.py": "c9191bcc3a5b62635960ef88211edad1072bcaf9cf30e83ebff8a3cad9650eb1",
+    "rl/tasks/supermimic/envs/world_model_env.py": "a2f381ac9f88ccd6611deb0c65c742208533fce97346ca6fbea47c911e74baf8",
+    "rl/tasks/supermimic/eval_sim2real.py": "1318e961344afc217b232ae0b6a009dc0f7ceace0901c0e7a9b5f3519237561b",
+    "rl/tasks/supermimic/learners/__init__.py": "c22b4491ad296966c14817371801c12695c8a3dd3aeb2854071ec88abab74e00",
+    "rl/tasks/supermimic/learners/learner_utils.py": "1c4ed784c2b10204cd53e2912f2ed9be7ab6b1e068028782cf8254c7d89bfd2f",
+    "rl/tasks/supermimic/learners/policy_learner.py": "c0ad2a0d8c2f0c84d946b9dac572fae5869e965a395b18641673a149b8767dd3",
+    "rl/tasks/supermimic/learners/wm_learner.py": "d4e5236c0b35dba2f121b0f46a3cee844b7dff06674496e310bf37e709826019",
+    "rl/tasks/supermimic/models.py": "1cc4280eab5e779528b2bef76dc467590031db8d6202cde5be14b43e5988ba6b",
+    "rl/tasks/supermimic/motion.py": "3833c0d1b83362d646f0000db8c8dd19f0e64d6b4257ddcae927688befe854e5",
+    "rl/tasks/supermimic/randomization.py": "056cc01e25914db4bd1495c956aac6b9e524d8cbd1e902e06068bd8d80067cd1",
+    "rl/tasks/supermimic/recipes.py": "6dff86cbd56e7e28482f6e2d4e94e3e394e10e5934b757731391f87d839da637",
+    "rl/tasks/supermimic/release.py": "ba182469d2d3beafd98166ff595aa4686537d282fcb1ac408315816f13d3f0b1",
+    "rl/tasks/supermimic/replay_buffer.py": "01a568d500605954b0a26d2bfbe1f430bdce8ef77811a2df9bdc8db0aaf4ee1f",
+    "rl/tasks/supermimic/representations.py": "ba1f3ae520b83950211df1accc5da495b6d18b0fc3bdcab396848129b28c7ee5",
+    "rl/tasks/supermimic/rewards.py": "1d5a3db21b906df83e604dc33d4c0b3a7afbd6f55df73f96673379cab4ae9000",
+    "rl/tasks/supermimic/robot.py": "4c5f5e7babd76894dc005d0059d646afcf7c342e5da32ea3540e40040e70981e",
+    "rl/tasks/supermimic/runners/__init__.py": "0dd98a8abf7de840233e144c0e7f7d3d8f66c6c778cddfc31a9741386b8734d3",
+    "rl/tasks/supermimic/runners/exporter.py": "7d7c895633fba3dbfdfd00b8f8c6df53a939eeac84d991e71d3665258cc9542b",
+    "rl/tasks/supermimic/runners/reset_sampling.py": "806b8a878cd26140ca63118ed3bbadf7c91f99ad237f683d5eb1e6051e17f348",
+    "rl/tasks/supermimic/runners/run_config.py": "c9100c9bbb95e10f76caffefb4e6c60eb9383a799326f9489a3f4ed4c20a702f",
+    "rl/tasks/supermimic/runners/supermimic_runner.py": "f7761a09472de72f5f3420bdb07171976eca56798962127df1a08b49efbb7d88",
+    "rl/tasks/supermimic/sim_context.py": "afa3763773963ea84f6d64670b1aff3cf06082f2d9af2f8862abec6453a245f9",
+    "rl/tasks/supermimic/stress_scenarios.py": "3eb94a776e65a0072ce2160ac3a0826811e39ccca8c986932ef99dc0a0146603",
+    "rl/tasks/supermimic/tasks/__init__.py": "9b7db749b96e34c704a7d0a4933d1a71fa36ffa54e9e95ef113c05988b816547",
+    "rl/tasks/supermimic/tasks/env_cfgs.py": "9772f19da53964e043ccc3e04ac1f06d8cb41e6a332cb1aaf7a6012c6cceeaf0",
+    "rl/tasks/supermimic/tasks/task_spec.py": "ec16de59ca31730c62614ca3a576f0d200fe5a3cafc69a584a839230a3c3e6cd",
+    "rl/tasks/supermimic/train.py": "1cfa15a769ce4ff523a6c91b6a34f5ec6b4691957028222ad19c040f9598e00b",
+    "rl/tasks/supermimic/utils/__init__.py": "46eaec711da12aa1ec6505ea4eae9eaba105d5219eb4ddd89b037e567f80c357",
+    "rl/tasks/supermimic/utils/forward_kinematics.py": "d5a077d07afcbedb8f1259bd18cfc3ae17d1d885e06574a93cfebd13d26ed477",
+    "rl/tasks/supermimic/utils/gencoord_helpers.py": "2743931356822bc53960504c683cad1e265c64f1bb4c3701714c8f991af70c34",
+    "rl/tasks/supermimic/utils/helpers.py": "daf5b6c0e063a472d356a22f0a66de7c99ce96f812b5d96713d9cfdce228ad16",
+    "rl/tasks/supermimic/utils/logger.py": "5fa0e4b188ab45dea8c7d37e87da4053b5909717b521cd7275c7d13b34010d76",
+    "rl/tasks/supermimic/utils/tracking_reward.py": "670ae27fb682ae10cc94d15f3182198b21e98a57cd9a365e383b0fac721237e4",
+    "model/mjcf/mozi_motrixsim.xml": "3c84ee814c7a0aba8f1532341e0fa87c2796a2acc7ea7d9e3a379cc03b598f9e",
+    "model/mjcf/robot_moziv1.0.xml": "bee3889acd01be7439ec5e6265ecbced00f84103f0b320080a76bce98949e79c",
+    "model/mjcf/robot_moziv1.1.xml": "b15e5348b9bd47dce2de51cfde333394298be09440422c7347686bcd1c284241",
+    "model/mjcf/robot_walk.xml": "b109ed45c8e3cc87054d00479284450524a92f3437135a597c7a46b56d54c9ef",
+    "model/mjcf/scene_moziv1.0.xml": "56fc53a655a27112e8bfe315aa412e70233788f21da0a8ca5ef1812f74444f2b",
+    "model/mjcf/scene_moziv1.1.xml": "dc978de508392b18b1af3252d6e1f35cce1758f0ac26c56cc24c74b4fc237cf4",
+    "bam/hd1910M.json": "ce98d9d9fb107fc8cc103104252132ff491758180e9156fe134e6841a501fbd9",
+    "rl/policy_manifest.py": "339808988869ea4aa810527589f8869418bf9f44b1a3539356579594f80175ef",
+    "rl/core/actuator.py": "69c0d8dc6d11f6c655a13bd11d6de39e5bfbfa6d68638ec126b1dd0c311a640b",
+    "rl/core/hd1910m.py": "b4dd39d44303ecf1134156b051fb1ace59371e8c047138d7b8ddda9a82c52e73",
+    "rl/core/bam_hd1910m.py": "3d29ff7d4de5b366e8b7324d4a562ef3fde3c1dfb60fcd1e8500c69539a4dda6"
+  }
+}

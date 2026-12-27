@@ -1,0 +1,277 @@
+{
+  "freestyle_dance": {
+    "frames": 971,
+    "fps": 50.0,
+    "duration_s": 19.42,
+    "min_sole_z_mm": -0.16475896748744007,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 11.892415626369084,
+    "lowest_other_body": "left_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 3.000413656234741,
+    "max_joint_speed_joint": "left_knee",
+    "max_root_ang_vel_rad_s": 2.485614776611328,
+    "root_z_min_max_m": [
+      0.18567104637622833,
+      0.20976099371910095
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "gouxiong_duosuomao": {
+    "frames": 501,
+    "fps": 50.0,
+    "duration_s": 10.02,
+    "min_sole_z_mm": -0.29406558390249193,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 11.788149284174105,
+    "lowest_other_body": "right_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 3.107919216156006,
+    "max_joint_speed_joint": "right_hip_yaw",
+    "max_root_ang_vel_rad_s": 2.581451654434204,
+    "root_z_min_max_m": [
+      0.19111548364162445,
+      0.22168424725532532
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "hiphop_dance": {
+    "frames": 965,
+    "fps": 50.0,
+    "duration_s": 19.3,
+    "min_sole_z_mm": 0.0,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 12.685066967112853,
+    "lowest_other_body": "right_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 2.9911532402038574,
+    "max_joint_speed_joint": "left_hip_pitch",
+    "max_root_ang_vel_rad_s": 2.579838991165161,
+    "root_z_min_max_m": [
+      0.1886594444513321,
+      0.20954973995685577
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "jazz_dance": {
+    "frames": 756,
+    "fps": 50.0,
+    "duration_s": 15.12,
+    "min_sole_z_mm": -0.13358641883502198,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 12.80682328462054,
+    "lowest_other_body": "left_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 2.9893107414245605,
+    "max_joint_speed_joint": "left_knee",
+    "max_root_ang_vel_rad_s": 2.367750406265259,
+    "root_z_min_max_m": [
+      0.19243019819259644,
+      0.20969149470329285
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "langzi_tiqiu": {
+    "frames": 461,
+    "fps": 50.0,
+    "duration_s": 9.22,
+    "min_sole_z_mm": -0.14300276679717233,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 12.19563852812762,
+    "lowest_other_body": "left_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 2.9891185760498047,
+    "max_joint_speed_joint": "left_knee",
+    "max_root_ang_vel_rad_s": 2.295931816101074,
+    "root_z_min_max_m": [
+      0.18151883780956268,
+      0.20977327227592468
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "popping_dance": {
+    "frames": 879,
+    "fps": 50.0,
+    "duration_s": 17.58,
+    "min_sole_z_mm": -0.14652197797802685,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 12.595561046515664,
+    "lowest_other_body": "right_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 2.9890260696411133,
+    "max_joint_speed_joint": "left_knee",
+    "max_root_ang_vel_rad_s": 2.580369472503662,
+    "root_z_min_max_m": [
+      0.1873703896999359,
+      0.20971301198005676
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "shanshenbu": {
+    "frames": 633,
+    "fps": 50.0,
+    "duration_s": 12.66,
+    "min_sole_z_mm": 0.0,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 12.707840129223936,
+    "lowest_other_body": "right_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 2.993037223815918,
+    "max_joint_speed_joint": "right_knee",
+    "max_root_ang_vel_rad_s": 2.114670991897583,
+    "root_z_min_max_m": [
+      0.19561545550823212,
+      0.20946508646011353
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "tieshankao": {
+    "frames": 811,
+    "fps": 50.0,
+    "duration_s": 16.22,
+    "min_sole_z_mm": -0.1514305478578712,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 11.97781338513705,
+    "lowest_other_body": "left_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 2.989682674407959,
+    "max_joint_speed_joint": "right_knee",
+    "max_root_ang_vel_rad_s": 2.183091163635254,
+    "root_z_min_max_m": [
+      0.17979229986667633,
+      0.2097388356924057
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "tiktok": {
+    "frames": 1654,
+    "fps": 50.0,
+    "duration_s": 33.08,
+    "min_sole_z_mm": -1.1839561885860876,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 12.006365983365189,
+    "lowest_other_body": "right_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 3.3140387535095215,
+    "max_joint_speed_joint": "left_hip_yaw",
+    "max_root_ang_vel_rad_s": 2.7480080127716064,
+    "root_z_min_max_m": [
+      0.18035690486431122,
+      0.22645141184329987
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "waacking_dance": {
+    "frames": 689,
+    "fps": 50.0,
+    "duration_s": 13.78,
+    "min_sole_z_mm": 0.0,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 12.659049533593956,
+    "lowest_other_body": "right_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 2.988769769668579,
+    "max_joint_speed_joint": "right_hip_pitch",
+    "max_root_ang_vel_rad_s": 2.081955909729004,
+    "root_z_min_max_m": [
+      0.18087483942508698,
+      0.20946507155895233
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  },
+  "yaotouhuangnao": {
+    "frames": 399,
+    "fps": 50.0,
+    "duration_s": 7.98,
+    "min_sole_z_mm": -0.16072036376036347,
+    "frames_sole_below_red_line": 0,
+    "min_other_body_z_mm": 12.119521349991217,
+    "lowest_other_body": "right_ankle_pitch",
+    "max_joint_limit_violation_deg": 0.0,
+    "max_joint_speed_rad_s": 2.990149736404419,
+    "max_joint_speed_joint": "right_knee",
+    "max_root_ang_vel_rad_s": 2.3894529342651367,
+    "root_z_min_max_m": [
+      0.17071105539798737,
+      0.20971521735191345
+    ],
+    "red_lines": [],
+    "red_line_thresholds": {
+      "sole_m": -0.006,
+      "ground_m": -0.003,
+      "joint_speed_rad_s": 6.5,
+      "root_ang_vel_rad_s": 12.0
+    },
+    "engine": "mujoco 3.10.0"
+  }
+}

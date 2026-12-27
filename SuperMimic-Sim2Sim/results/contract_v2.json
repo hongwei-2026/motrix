@@ -1,0 +1,16 @@
+{
+  "reset_state_max_abs_error": 1.1920928955078125e-07,
+  "physical_parameters_bitwise_preserved": true,
+  "native_friction_min": 1.0,
+  "native_friction_max": 1.0,
+  "source_context_friction_min": 1.0,
+  "source_context_friction_max": 1.0,
+  "partial_reset_preserves_materials": true,
+  "codec_structured": false,
+  "observation_dim": 99,
+  "history_frames": 10,
+  "goal_dim": 730,
+  "control_hz": 50,
+  "physics_hz": 200,
+  "geoms_verified": 72
+}

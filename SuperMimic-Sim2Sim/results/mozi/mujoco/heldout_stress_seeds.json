@@ -1,0 +1,1359 @@
+{
+  "queue2": {
+    "run_id": "20261215_101233",
+    "motion": "hiphop_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "5e5ec1e58bf5cac7b5d928f51a5a03ec9f65af021003ac7d8eb1433ea60a7cf6"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "waacking_dance_10000": {
+    "run_id": "20261215_113750",
+    "motion": "waacking_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "8aab44febc262f5035ae437a2aa74c247eebee97c570dba9e3699570115a4aeb"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "gouxiong_duosuomao_10000": {
+    "run_id": "20261215_121444",
+    "motion": "gouxiong_duosuomao",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "9927dcff18576514092b6cbdbcdb1d0451959c792245b2903e330781ce8e1830"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "yaotouhuangnao_10000": {
+    "run_id": "20261215_131058",
+    "motion": "yaotouhuangnao",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "999b27d2edb2ffe9def3a70420fabe207718556062075c402222e02ca7ac9b3c"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "jazz_dance_8000": {
+    "run_id": "20261215_134408",
+    "motion": "jazz_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "4baf4e4908b64821b5760dfd5c86c73977006c2d6a85316a27c8f99fc9e761cd"
+    },
+    "full_pass_seeds": 2,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 10,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 11,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      }
+    ]
+  },
+  "popping_dance_5000": {
+    "run_id": "20261215_141145",
+    "motion": "popping_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "77c751aadd1aff356326666bd96b35b32cb8b52ae05f9d7a04116e7ab490c6cb"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "shanshenbu_9000": {
+    "run_id": "20261215_142010",
+    "motion": "shanshenbu",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "44fab7aec47f1eca1470d6674819c1108064369da62e2696d47e2222d3b19b37"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "freestyle_dance_10000_seed2": {
+    "run_id": "20261215_154501",
+    "motion": "freestyle_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "e8479dd23f225d1e3a9265295425e33e8d79562b7bea61da85f92b686a687af2"
+    },
+    "full_pass_seeds": 2,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 8,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 9,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "hiphop_dance_8000_seed1": {
+    "run_id": "20261215_162724",
+    "motion": "hiphop_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "eb78cd89407ba74153f47b5d19c318722f84694ac67c9c1e8325a04d3caec1ee"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "hiphop_dance_8000_seed2": {
+    "run_id": "20261215_164639",
+    "motion": "hiphop_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "af04f359177f7918924358c3e974a78ecfba50722adf7ce2d97a65ecf781ab34"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "langzi_tiqiu_10000_seed2": {
+    "run_id": "20261215_181310",
+    "motion": "langzi_tiqiu",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "8988f609f92729841738ab6622e10ed60cc198bcaabc1ac7ff8dd168ec039771"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "train_v11_9_17000_seed3saveinterval500": {
+    "run_id": "20261215_204811",
+    "motion": "train_v11_9",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "cae011a7bfc0fb124842e35354a119d61aa05673b3663bf65c18acb5aea894fb"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "train_v11_9_10000_seed3": {
+    "run_id": "20261215_212716",
+    "motion": "train_v11_9",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "04b7505451a7ce09c8135aeb3163d0dfb5ab3c3e7dd2d6b7a7dd5a1a061ae84e"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "jazz_dance_8000_seed2": {
+    "run_id": "20261215_215101",
+    "motion": "jazz_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "2bf5478b03e1fe746397931339b2958919534cd67361463b6121e8727a992edc"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "train_v11_9_17000_seed4saveinterval500": {
+    "run_id": "20261215_220956",
+    "motion": "train_v11_9",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "a72d3d088e6a06745e892eac3b3f2197f98d5908ffb03e766b27b3eedffe64b0"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "freestyle_dance_10000_seed4saveinterval500": {
+    "run_id": "20261216_004019",
+    "motion": "freestyle_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "f51b31e4253aa4ac45db016fede194d8cb933e268050324f4893a4925b8a49a9"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "jazz_dance_8000_seed3": {
+    "run_id": "20261218_092946",
+    "motion": "jazz_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "1cf57d93e8ce8b858a417a53294be9b080cd661a4365420167020e373d569b88"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "waacking_dance_10000_seed1": {
+    "run_id": "20261218_094424",
+    "motion": "waacking_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "57ec25d4cb6cd38636abe5225e396fdbeb1033c7b18d211eab81fe1e1e87ab68"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "gouxiong_duosuomao_10000_seed1": {
+    "run_id": "20261218_100200",
+    "motion": "gouxiong_duosuomao",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "7756d4a355de8861fb640cfc65e0aed5bdd6b06fb7cd27d506d1c5229b4dfea3"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "yaotouhuangnao_10000_seed1": {
+    "run_id": "20261218_101937",
+    "motion": "yaotouhuangnao",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "ee250bab17f114f6640c8cd8b68aabed7c17338fb319a648f1bf9ea8e748da2e"
+    },
+    "full_pass_seeds": 2,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 11,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      }
+    ]
+  },
+  "popping_dance_5000_seed1": {
+    "run_id": "20261218_103721",
+    "motion": "popping_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "8e9407a5d9c2e0cbe75404c598b14c9e99d46237e740f8dc2ab1d62be9197e7b"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "shanshenbu_9000_seed1": {
+    "run_id": "20261218_104729",
+    "motion": "shanshenbu",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "b20305ff41b7efa025fb936231ba278908f70b22f0a12f0646c0bea03764f7ef"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "train_v11_9_17000_seed8saveinterval500": {
+    "run_id": "20261218_112013",
+    "motion": "train_v11_9",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "8a5f4580ad9cfc9922a685b5d8f3d31c261dcf3bd8c127c51d4b0bf015befabb"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "freestyle_dance_10000_seed5saveinterval500": {
+    "run_id": "20261218_114829",
+    "motion": "freestyle_dance",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "36e5e738400ff6576a8a38a19be48c0b3491fe07cd9f9ef4ba217fc3acdbef8a"
+    },
+    "full_pass_seeds": 2,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 8,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 9,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "yaotouhuangnao_10000_seed2": {
+    "run_id": "20261218_120622",
+    "motion": "yaotouhuangnao",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "46366fa121aff558137c1e56b5029ce2b34f7de782ea85294e9b87c1334f9603"
+    },
+    "full_pass_seeds": 5,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      }
+    ]
+  },
+  "langzi_tiqiu_10000_seed4": {
+    "run_id": "20261218_122410",
+    "motion": "langzi_tiqiu",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "36e35691bac48fe0b761fe210b8a138dbc242ce16f9e3177038ac6e655eb2f00"
+    },
+    "full_pass_seeds": 3,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      }
+    ]
+  },
+  "langzi_tiqiu_10000_seed5": {
+    "run_id": "20261218_125821",
+    "motion": "langzi_tiqiu",
+    "note": "Held-out stress seeds; none was used to choose checkpoints or iteration counts.",
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "verified_release": {
+      "strict_release": true,
+      "onnx_sha256": "10917823228c3475cd8cae6453dea3de7ce6331ec5dc8191200511c5a8e0a45e"
+    },
+    "full_pass_seeds": 2,
+    "rows": [
+      {
+        "seed": 7,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 8,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 9,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      },
+      {
+        "seed": 10,
+        "passed": 13,
+        "total": 13,
+        "failing": []
+      },
+      {
+        "seed": 11,
+        "passed": 12,
+        "total": 13,
+        "failing": [
+          "S3d_real_combo_tilt"
+        ]
+      }
+    ]
+  }
+}

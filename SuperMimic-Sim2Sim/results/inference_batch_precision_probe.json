@@ -1,0 +1,51 @@
+{
+  "checkpoint_sha256": "026be43a322cff6f36ab99600e6043261303cea28a3523679624b88d5e6b95ab",
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "input_protocol": "40 reference states at 46% of each motion; zero previous action; repeated observation history; identical first 40 inputs in batch 40 versus batch 160. This is an inference numerical probe, not an episode success test.",
+  "rows": [
+    {
+      "mode": "checkpoint_bf16",
+      "batch_sizes": [
+        40,
+        160
+      ],
+      "max_abs_action_difference": 0.0625,
+      "mean_abs_action_difference": 0.002088612411171198,
+      "finite": true
+    },
+    {
+      "mode": "bf16_backbone_fp32_head",
+      "batch_sizes": [
+        40,
+        160
+      ],
+      "max_abs_action_difference": 0.03117990493774414,
+      "mean_abs_action_difference": 0.0019324662862345576,
+      "finite": true
+    },
+    {
+      "mode": "full_fp32",
+      "batch_sizes": [
+        40,
+        160
+      ],
+      "max_abs_action_difference": 2.384185791015625e-06,
+      "mean_abs_action_difference": 2.3929371195663407e-07,
+      "finite": true
+    },
+    {
+      "mode": "fixed40_batch40_vs160",
+      "max_abs_action_difference": 0.0,
+      "mean_abs_action_difference": 0.0,
+      "finite": true
+    },
+    {
+      "mode": "fixed40_batch1_vs40",
+      "max_abs_action_difference": 0.0,
+      "mean_abs_action_difference": 0.0,
+      "finite": true
+    }
+  ],
+  "interpretation_limit": "A numerical difference does not alone prove the unique physical cause of a rollout failure."
+}

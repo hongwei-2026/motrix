@@ -1,0 +1,29 @@
+| clip | frames | fps | duration (s) | lowest sole point (mm) | frames below -6 mm | lowest other body point (mm) | joint limit violation (deg) | max joint speed (rad/s) | max root ang. speed (rad/s) | red lines |
+|---|---|---|---|---|---|---|---|---|---|---|
+| freestyle_dance_mirror | 971 | 50 | 19.4 | -0.2 | 0 | 11.9 (right_ankle_pitch) | 0.00 | 3.00 (right_knee) | 2.5 | none |
+| freestyle_dance_mirror_t115 | 844 | 50 | 16.9 | -0.3 | 0 | 12.0 (right_ankle_pitch) | 0.00 | 3.44 (right_knee) | 2.8 | none |
+| freestyle_dance_t115 | 844 | 50 | 16.9 | -0.2 | 0 | 11.9 (left_ankle_pitch) | 0.00 | 3.44 (left_knee) | 2.8 | none |
+| gouxiong_duosuomao_mirror | 501 | 50 | 10.0 | -0.2 | 0 | 11.8 (left_ankle_pitch) | 0.00 | 3.11 (left_hip_yaw) | 2.6 | none |
+| gouxiong_duosuomao_mirror_t115 | 436 | 50 | 8.7 | -0.1 | 0 | 11.8 (left_ankle_pitch) | 0.00 | 3.57 (right_hip_yaw) | 3.0 | none |
+| gouxiong_duosuomao_t115 | 436 | 50 | 8.7 | -0.2 | 0 | 11.8 (right_ankle_pitch) | 0.00 | 3.57 (left_hip_yaw) | 3.0 | none |
+| hiphop_dance_mirror | 965 | 50 | 19.3 | 0.0 | 0 | 12.6 (left_ankle_pitch) | 0.00 | 2.99 (right_hip_pitch) | 2.6 | none |
+| hiphop_dance_mirror_t115 | 839 | 50 | 16.8 | 0.0 | 0 | 12.6 (left_ankle_pitch) | 0.00 | 3.44 (right_hip_pitch) | 3.0 | none |
+| hiphop_dance_t115 | 839 | 50 | 16.8 | 0.0 | 0 | 12.7 (right_ankle_pitch) | 0.00 | 3.44 (left_hip_pitch) | 3.0 | none |
+| jazz_dance_mirror | 756 | 50 | 15.1 | -0.2 | 0 | 12.7 (left_ankle_pitch) | 0.00 | 2.99 (right_knee) | 2.4 | none |
+| jazz_dance_mirror_t115 | 657 | 50 | 13.1 | -0.2 | 0 | 12.7 (left_ankle_pitch) | 0.00 | 3.44 (left_knee) | 2.7 | none |
+| jazz_dance_t115 | 657 | 50 | 13.1 | -0.1 | 0 | 12.8 (left_ankle_pitch) | 0.00 | 3.44 (right_knee) | 2.7 | none |
+| langzi_tiqiu_mirror | 461 | 50 | 9.2 | -0.2 | 0 | 12.2 (right_ankle_pitch) | 0.00 | 2.99 (right_knee) | 2.3 | none |
+| langzi_tiqiu_mirror_t115 | 401 | 50 | 8.0 | -0.2 | 0 | 12.2 (right_ankle_pitch) | 0.00 | 3.44 (left_knee) | 2.6 | none |
+| langzi_tiqiu_t115 | 401 | 50 | 8.0 | -0.2 | 0 | 12.2 (left_ankle_pitch) | 0.00 | 3.44 (right_knee) | 2.6 | none |
+| popping_dance_mirror | 879 | 50 | 17.6 | -0.1 | 0 | 12.6 (left_ankle_pitch) | 0.00 | 2.99 (right_knee) | 2.6 | none |
+| popping_dance_mirror_t115 | 764 | 50 | 15.3 | -0.1 | 0 | 12.6 (left_ankle_pitch) | 0.00 | 3.44 (right_hip_yaw) | 3.0 | none |
+| popping_dance_t115 | 764 | 50 | 15.3 | -0.2 | 0 | 12.6 (right_ankle_pitch) | 0.00 | 3.44 (left_hip_yaw) | 3.0 | none |
+| shanshenbu_mirror | 633 | 50 | 12.7 | 0.0 | 0 | 12.7 (left_ankle_pitch) | 0.00 | 2.99 (left_knee) | 2.1 | none |
+| shanshenbu_mirror_t115 | 550 | 50 | 11.0 | 0.0 | 0 | 12.7 (left_ankle_pitch) | 0.00 | 3.44 (right_hip_pitch) | 2.4 | none |
+| shanshenbu_t115 | 550 | 50 | 11.0 | 0.0 | 0 | 12.7 (left_ankle_pitch) | 0.00 | 3.44 (left_hip_pitch) | 2.4 | none |
+| waacking_dance_mirror | 689 | 50 | 13.8 | 0.0 | 0 | 12.6 (left_ankle_pitch) | 0.00 | 2.99 (left_hip_pitch) | 2.1 | none |
+| waacking_dance_mirror_t115 | 599 | 50 | 12.0 | 0.0 | 0 | 12.6 (left_ankle_pitch) | 0.00 | 3.44 (left_hip_pitch) | 2.4 | none |
+| waacking_dance_t115 | 599 | 50 | 12.0 | 0.0 | 0 | 12.7 (right_ankle_pitch) | 0.00 | 3.44 (right_hip_pitch) | 2.4 | none |
+| yaotouhuangnao_mirror | 399 | 50 | 8.0 | -0.2 | 0 | 12.1 (left_ankle_pitch) | 0.00 | 2.99 (left_knee) | 2.4 | none |
+| yaotouhuangnao_mirror_t115 | 347 | 50 | 6.9 | -0.3 | 0 | 12.1 (left_ankle_pitch) | 0.00 | 3.44 (left_knee) | 2.7 | none |
+| yaotouhuangnao_t115 | 347 | 50 | 6.9 | -0.2 | 0 | 12.1 (right_ankle_pitch) | 0.00 | 3.44 (right_knee) | 2.7 | none |
