@@ -43,6 +43,19 @@ Only the final export of a run counts; snapshots are reported for information
 (`results/mozi/mujoco/snapshot_sweeps.json`). Seeds 7–11 and the unseen clips were never used to choose a checkpoint
 or an iteration count.
 
+## 2026-12-27 augmentation experiment
+
+`mozi_member2_tools/augment_motions.py` produces MJCF-validated sagittal mirrors and tempo variants from the nine
+training clips only. Legacy claw bodies are removed from both the copied originals and generated variants so the
+strict `MotionLibrary` body contract remains active. The selected run used `train_v11_36` (original, mirror, 1.15x,
+mirror+1.15x), seed 19, 17,000 iterations and 2,048 environments with PyTorch 2.11.0+cu128. The two unseen clips
+were absent from all manifest paths.
+
+Raw results and the frozen ONNX are in `results/mozi_member2_generalization/`. Training clips passed 9/9 and the
+stress gate passed 78/78 across seeds 42, 7, 8, 9, 10 and 11. Unseen tracking improved substantially but remained
+0/2 under the unchanged strict gate (MAE 0.1269 / 0.1107 rad), so this experiment is not reported as successful
+unseen generalization.
+
 ## What to expect when re-running
 
 - 50 full runs so far: 27 pass the stress gate (54 %), 21 are robust (42 %). The failed ones are all listed.

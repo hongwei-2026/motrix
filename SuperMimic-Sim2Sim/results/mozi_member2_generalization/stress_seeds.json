@@ -1,0 +1,50 @@
+{
+  "policy": "/root/autodl-tmp/runs/aug36_seed19_17000_e2048/policy.onnx",
+  "motion_npz": "/root/autodl-tmp/mozi_rl/rl/tasks/supermimic/motion_reference/freestyle_dance/freestyle_dance.npz",
+  "seeds": [
+    42,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "passed": 13,
+      "total": 13,
+      "failing": []
+    },
+    {
+      "seed": 7,
+      "passed": 13,
+      "total": 13,
+      "failing": []
+    },
+    {
+      "seed": 8,
+      "passed": 13,
+      "total": 13,
+      "failing": []
+    },
+    {
+      "seed": 9,
+      "passed": 13,
+      "total": 13,
+      "failing": []
+    },
+    {
+      "seed": 10,
+      "passed": 13,
+      "total": 13,
+      "failing": []
+    },
+    {
+      "seed": 11,
+      "passed": 13,
+      "total": 13,
+      "failing": []
+    }
+  ]
+}

@@ -120,6 +120,15 @@ def metadata_of(d, name, speed, note):
     return json.dumps(meta, ensure_ascii=False)
 
 
+def current_body_view(d, body_idx):
+    """Drop legacy bodies that are absent from the pinned Mozi MJCF."""
+    out = dict(d)
+    out["body_names"] = d["body_names"][body_idx]
+    for key in ("body_pos_w", "body_quat_w", "body_lin_vel_w", "body_ang_vel_w"):
+        out[key] = d[key][:, body_idx]
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", type=Path, required=True)
@@ -128,6 +137,10 @@ def main() -> int:
     ap.add_argument("--tempos", type=float, nargs="*", default=[1.15])
     ap.add_argument("--report", type=Path, required=True)
     args = ap.parse_args()
+    args.src = args.src.expanduser().resolve()
+    args.out = args.out.expanduser().resolve()
+    args.manifests = args.manifests.expanduser().resolve()
+    args.report = args.report.expanduser().resolve()
     model = mujoco.MjModel.from_xml_path(str(robot.XML))
     data = mujoco.MjData(model)
     with np.load(args.src / TRAIN[0] / f"{TRAIN[0]}.npz", allow_pickle=True) as z:
@@ -135,11 +148,18 @@ def main() -> int:
         body_names = [str(x) for x in z["body_names"].tolist()]
     src, sign, rules = mirror_rule(model, data, joint_names)
     bmap = np.array([body_names.index(swap(n)) for n in body_names])
-    body_ids = np.array([model.body(n).id for n in body_names])
-    swapped_ids = np.array([model.body(swap(n)).id for n in body_names])
+    # Some source exports retain legacy claw bodies that are no longer part of
+    # the active Mozi MJCF. Validate and export only bodies in the pinned model;
+    # MotionLibrary intentionally rejects extra names to catch asset drift.
+    model_body_names = {model.body(i).name for i in range(model.nbody)}
+    fk_body_idx = np.array(
+        [i for i, n in enumerate(body_names) if n in model_body_names and swap(n) in model_body_names]
+    )
+    body_ids = np.array([model.body(body_names[i]).id for i in fk_body_idx])
+    swapped_ids = np.array([model.body(swap(body_names[i])).id for i in fk_body_idx])
     qadr = np.array([model.jnt_qposadr[model.joint(n).id] for n in joint_names])
     report = {"mirror_rule": rules, "tempos": args.tempos, "clips": {}}
-    made, orig = {}, [str(args.src / c / f"{c}.npz") for c in TRAIN]
+    made, orig = {}, []
     for clip in TRAIN:
         with np.load(args.src / clip / f"{clip}.npz", allow_pickle=True) as z:
             d = {k: z[k] for k in z.files}
@@ -147,7 +167,15 @@ def main() -> int:
         assert [str(x) for x in d["joint_names"].tolist()] == joint_names, clip
         base_fk = fk(model, data, qadr, d["root_pos_w"], d["root_quat_w"], d["joint_pos"].astype(np.float64), body_ids)
         report["clips"][clip] = {"frames": int(d["joint_pos"].shape[0]),
-                                 "source_fk_vs_body_pos_mm": float(np.abs(base_fk - d["body_pos_w"]).max() * 1000)}
+                                 "fk_validated_bodies": [body_names[i] for i in fk_body_idx],
+                                 "source_fk_vs_body_pos_mm": float(
+                                     np.abs(base_fk - d["body_pos_w"][:, fk_body_idx]).max() * 1000
+                                 )}
+        clean = current_body_view(d, fk_body_idx)
+        clean_path = args.out / clip / f"{clip}.npz"
+        clean_path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(clean_path, **clean)
+        orig.append(str(clean_path))
         variants = {"mirror": (mirror(d, src, sign, bmap), 1.0)}
         for s in args.tempos:
             tag = f"t{int(round(s * 100))}"
@@ -158,19 +186,24 @@ def main() -> int:
             v_fk = fk(model, data, qadr, v["root_pos_w"], v["root_quat_w"], v["joint_pos"].astype(np.float64), body_ids)
             row = {
                 "frames": int(v["joint_pos"].shape[0]),
-                "fk_vs_body_pos_mm": float(np.abs(v_fk - v["body_pos_w"]).max() * 1000),
+                "fk_vs_body_pos_mm": float(
+                    np.abs(v_fk - v["body_pos_w"][:, fk_body_idx]).max() * 1000
+                ),
                 "max_joint_speed_rad_s": float(np.abs(v["joint_vel"]).max()),
             }
             if label.startswith("mirror"):
                 ref = tempo(d, speed, fps) if speed != 1.0 else d
                 ref_fk = fk(model, data, qadr, ref["root_pos_w"], ref["root_quat_w"], ref["joint_pos"].astype(np.float64), swapped_ids)
-                row["fk_vs_reflected_original_mm"] = float(np.abs(v_fk - ref_fk * MIRROR).max() * 1000)
+                row["fk_vs_reflected_original_mm"] = float(
+                    np.abs(v_fk - ref_fk * MIRROR).max() * 1000
+                )
             report["clips"][clip][label] = row
             out = {k: (d[k] if k in ("joint_names", "body_names", "fps", "metadata") else v[k].astype(d[k].dtype)) for k in d}
             out["metadata"] = np.array(metadata_of(
                 d, name, speed, {"type": label, "source_clip": f"{clip}.npz", "speed": speed,
                                  "text": f"{label} copy of the training clip {clip}; hold-out clips are never augmented"}
             ))
+            out = current_body_view(out, fk_body_idx)
             path = args.out / name / f"{name}.npz"
             path.parent.mkdir(parents=True, exist_ok=True)
             np.savez(path, **out)
@@ -178,16 +211,18 @@ def main() -> int:
             print(f"{name:34s} frames={row['frames']:5d} fk_vs_body={row['fk_vs_body_pos_mm']:.3f} mm "
                   f"fk_vs_original={row.get('fk_vs_reflected_original_mm', float('nan')):.3f} mm "
                   f"speed={row['max_joint_speed_rad_s']:.2f} rad/s", flush=True)
-    tag = f"t{int(round(args.tempos[0] * 100))}"
-    sets = {
-        "train_v11_18": orig + [made[(c, "mirror")] for c in TRAIN],
-        "train_v11_36": orig + [made[(c, "mirror")] for c in TRAIN] + [made[(c, tag)] for c in TRAIN]
-                       + [made[(c, f"mirror_{tag}")] for c in TRAIN],
-    }
+    base = orig + [made[(c, "mirror")] for c in TRAIN]
+    expanded = list(base)
+    for speed in args.tempos:
+        tag = f"t{int(round(speed * 100))}"
+        expanded += [made[(c, tag)] for c in TRAIN]
+        expanded += [made[(c, f"mirror_{tag}")] for c in TRAIN]
+    sets = {"train_v11_18": base, f"train_v11_{len(expanded)}": expanded}
     report["manifests"] = {}
     for name, paths in sets.items():
+        tempos = ", ".join(f"x{x:g}" for x in args.tempos)
         body = {"description": f"MOZI SuperMimic training clips (moziv1.1), set {name}: the 9 original training clips plus "
-                               f"augmented copies of the same clips (sagittal mirror, tempo x{args.tempos[0]}); "
+                               f"augmented copies of the same clips (sagittal mirror, tempo {tempos}); "
                                f"hold-out tiktok/tieshankao are excluded",
                 "clips": [{"path": p} for p in paths]}
         (args.manifests / f"{name}.json").write_text(json.dumps(body, indent=1) + "\n", encoding="utf-8")

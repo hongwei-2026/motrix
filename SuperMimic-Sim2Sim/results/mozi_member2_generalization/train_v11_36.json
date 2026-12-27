@@ -1,0 +1,113 @@
+{
+ "description": "MOZI SuperMimic training clips (moziv1.1), set train_v11_36: the 9 original training clips plus augmented copies of the same clips (sagittal mirror, tempo x1.15); hold-out tiktok/tieshankao are excluded",
+ "clips": [
+  {
+   "path": "/root/autodl-tmp/mozi_aug/freestyle_dance/freestyle_dance.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/gouxiong_duosuomao/gouxiong_duosuomao.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/hiphop_dance/hiphop_dance.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/jazz_dance/jazz_dance.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/langzi_tiqiu/langzi_tiqiu.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/popping_dance/popping_dance.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/shanshenbu/shanshenbu.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/waacking_dance/waacking_dance.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/yaotouhuangnao/yaotouhuangnao.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/freestyle_dance_mirror/freestyle_dance_mirror.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/gouxiong_duosuomao_mirror/gouxiong_duosuomao_mirror.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/hiphop_dance_mirror/hiphop_dance_mirror.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/jazz_dance_mirror/jazz_dance_mirror.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/langzi_tiqiu_mirror/langzi_tiqiu_mirror.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/popping_dance_mirror/popping_dance_mirror.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/shanshenbu_mirror/shanshenbu_mirror.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/waacking_dance_mirror/waacking_dance_mirror.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/yaotouhuangnao_mirror/yaotouhuangnao_mirror.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/freestyle_dance_t115/freestyle_dance_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/gouxiong_duosuomao_t115/gouxiong_duosuomao_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/hiphop_dance_t115/hiphop_dance_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/jazz_dance_t115/jazz_dance_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/langzi_tiqiu_t115/langzi_tiqiu_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/popping_dance_t115/popping_dance_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/shanshenbu_t115/shanshenbu_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/waacking_dance_t115/waacking_dance_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/yaotouhuangnao_t115/yaotouhuangnao_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/freestyle_dance_mirror_t115/freestyle_dance_mirror_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/gouxiong_duosuomao_mirror_t115/gouxiong_duosuomao_mirror_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/hiphop_dance_mirror_t115/hiphop_dance_mirror_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/jazz_dance_mirror_t115/jazz_dance_mirror_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/langzi_tiqiu_mirror_t115/langzi_tiqiu_mirror_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/popping_dance_mirror_t115/popping_dance_mirror_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/shanshenbu_mirror_t115/shanshenbu_mirror_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/waacking_dance_mirror_t115/waacking_dance_mirror_t115.npz"
+  },
+  {
+   "path": "/root/autodl-tmp/mozi_aug/yaotouhuangnao_mirror_t115/yaotouhuangnao_mirror_t115.npz"
+  }
+ ]
+}
