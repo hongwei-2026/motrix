@@ -1,0 +1,27 @@
+{
+  "task": "supermimic",
+  "python": "/root/autodl-tmp/mozi_rl/.venv/bin/python",
+  "cuda_available": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "model_id": "moziv1.1-1128",
+  "mass_kg": 1.111,
+  "dof": 19,
+  "action_dof": 19,
+  "policy_dt": 0.02,
+  "bam_json": "bam/hd1910M.json",
+  "bam_module": "/root/.cache/mozi/bam-62bd8ce12154340be97e06f7f41a0ca8f116d967/bam/mjlab.py",
+  "bam_api_compatible": true,
+  "bam_missing_params": [],
+  "versions": {
+    "numpy": "2.3.2",
+    "mujoco": "3.10.0",
+    "onnxruntime-gpu": null,
+    "onnxruntime": "1.32.0",
+    "torch": "2.8.0+cu128",
+    "mujoco-warp": "3.8.1",
+    "warp-lang": "1.12.0",
+    "mjlab": "1.3.0",
+    "rsl-rl-lib": "5.0.1",
+    "better-actuator-models": "1.0.1"
+  }
+}
