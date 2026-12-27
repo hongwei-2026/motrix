@@ -2,6 +2,17 @@
 
 > **赛道一已更新为 Mozi 构型。** 当前页面保留已完成的 G1 技术基线；新版三人协作目标、学习路线、成功标准和具体分工见 [Mozi SuperMimic 项目总说明](docs/mozi-team/README.md)。
 
+## Mozi 最新成果
+
+成员 2 的推荐 Mozi 策略已在全新云机用种子 7–11、42 独立复现，六组均通过 13/13 Sim2Real 压力场景且 0 跌倒。成员 3 已将同一冻结 ONNX 接入 MotrixLab + MotrixSim：1050 步闭环 0 跌倒，joint MAE 0.05069 rad，并生成真实 MotrixSim 状态的离屏录像。
+
+- [成员 2 / 3 最终复现报告](docs/mozi-team/member-2-3-final-report.md)
+- [MotrixSim 复现命令](mozi_member3_tools/README.md)
+- [MotrixSim 原始结果](results/mozi_member3_motrixsim/report.json)
+- [Mozi MotrixSim 演示视频](media/mozi_motrixsim.mp4)
+
+![Mozi MotrixSim](media/mozi_motrixsim_middle.png)
+
 **按放宽后的验收口径，成果已完成：最终固定批量配置名义回放 40/40；三组噪声回放分别 40/40、39/40、39/40（总计 118/120），达到每组至少 97.5% 的标准。仍有长跳跃动作偶发失败，因此将其标为带稳定性限制的 v2-preview。**
 
 将官方 G1 预训练策略迁移到 MotrixLab / MotrixSim，恢复历史输入与世界模型契约，开展真实物理评测、保守微调和 3D 录像。选题聚焦跨引擎迁移与可验证的控制器改进。
